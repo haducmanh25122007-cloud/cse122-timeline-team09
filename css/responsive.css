@@ -102,3 +102,11 @@ html[data-reduce="1"], [data-reduce="1"] *, [data-reduce="1"] *::before, [data-r
   .vertical .year { font-size: 1.02rem; }
   .vertical .milestone > i::after { height: calc(var(--tile) * .5 + 97px); }
 }
+
+@media(max-width:680px) {
+  .graph-tools .field { flex: 1 1 100%; }
+  .graph-tools .controls { width: 100%; }
+  .graph-key { gap: 8px 12px; font-size: .77rem; }
+  .canvas-scroll { max-height: 435px; }
+  .graph-details .note { padding: 13px; }
+}

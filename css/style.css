@@ -246,3 +246,32 @@ body:has(dialog[open]) { overflow: hidden; }
 .saved-note { padding-block: 12px; border-bottom: 1px solid var(--line); }
 .saved-note p { white-space: pre-line; margin-top: 12px; }
 #ai-review textarea { min-height: 140px; }
+
+/* Đồ thị SVG */
+.graph-tools { align-items: end; }
+.graph-tools .field { flex: 0 1 350px; }
+.graph-key { font-size: .84rem; gap: 18px; }
+.graph-key > span { display: flex; align-items: center; gap: 7px; }
+.graph-key > span::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
+.graph-key > span:nth-child(2)::before { background: var(--accent); }
+.graph-key > span:nth-child(3)::before { background: var(--ok); }
+.canvas-scroll { max-height: 545px; min-height: 200px; position: relative; overflow: auto; border-radius: 12px; border: 1px solid var(--line); background: radial-gradient(var(--line) 1px, transparent 1.2px) 0 0/18px 18px, var(--paper); user-select: none; cursor: grab; }
+.canvas-scroll:active { cursor: grabbing; }
+.canvas-scroll > svg { display: block; margin: auto; max-width: none; }
+.canvas-scroll g { cursor: pointer; transition: opacity .28s; }
+.canvas-scroll g:focus-visible { outline-offset: 2px; }
+.node { font: 600 14px var(--sans); fill: var(--ink); }
+.node > rect:first-child { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.node-year { fill: white; font-size: 14px; }
+.node.prior > rect:first-child { stroke: var(--gold); }
+.node.later > rect:first-child { stroke: var(--ok); }
+.node.chosen > rect:first-child, .node:hover > rect:first-child { stroke: var(--accent); stroke-width: 3px; fill: color-mix(in srgb,var(--accent) 10%,var(--card)); }
+.edge { color: var(--muted); font: 500 12px var(--sans); text-anchor: middle; }
+.edge path { fill: none; stroke: currentColor; stroke-width: 2; }
+.edge.upstream { color: var(--gold); }
+.edge.downstream { color: var(--ok); }
+.edge rect { fill: var(--card); stroke: currentColor; }
+.edge text { fill: var(--ink); }
+.edge:hover rect { fill: var(--tint); }
+.faint:not(:hover,:focus-visible) { opacity: .48; }
+.graph-details { padding: 8px 0; gap: 10px; }
