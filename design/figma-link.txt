@@ -1,0 +1,14 @@
+SỬ KÝ SỐ · BTL-09 · VJZUD4
+
+Chưa có URL tệp Figma được xác minh. Nhóm bàn giao giao diện HTML/CSS, bảng mẫu vector và ảnh chụp từ trình duyệt.
+
+Bảng mẫu SVG có thể nhập vào Figma
+https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/design/figma-kit.svg
+
+Trải nghiệm giao diện
+https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/
+
+Hệ thống thiết kế và ảnh chụp
+https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/tree/main/design
+
+Để chỉnh sửa, kéo tệp figma-kit.svg vào một trang thiết kế trống. Dùng Merriweather và Be Vietnam Pro cho mẫu chữ. Thư mục mockups/ chứa ảnh tham chiếu của 23 màn hình.
