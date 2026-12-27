@@ -313,3 +313,16 @@ blockquote { margin: 0; padding: 14px 16px; background: var(--tint); border-left
 .work-choice.selected { background: var(--tint); border-color: var(--accent); }
 #f-text { min-height: 220px; }
 .pre-line { white-space: pre-line; }
+
+/* Xưởng học liệu */
+#ordered, #track-list, #relations { overflow: auto; max-height: 520px; padding-right: 6px; }
+#track-list { max-height: 745px; }
+#track-form .icon-btn { width: 34px; height: 34px; min-height: 34px; }
+#ordered .row-item { font-size: .875rem; }
+#ordered .actions { gap: 5px; }
+#editor textarea { min-height: 100px; }
+#bank small { margin-bottom: 4px; }
+#grade-rows, #task-rows { min-height: 200px; }
+#relation-form textarea { min-height: 80px; height: 88px; }
+#f-color { padding: 4px; }
+#ordered { max-height: 290px; }
