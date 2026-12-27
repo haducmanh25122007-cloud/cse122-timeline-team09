@@ -65,3 +65,4 @@ for (const name of fs.readdirSync('js', { recursive: true }).filter(n => n.endsW
   execFileSync(process.execPath, ['--check', 'js/' + name]);
 }
 console.log('PASS • 9 thực thể, ' + seen.size + ' khóa, liên kết, đồ thị, điểm mẫu, cú pháp và bản sao.');
+import './scoring.mjs';

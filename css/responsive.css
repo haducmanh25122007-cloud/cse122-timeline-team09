@@ -110,3 +110,19 @@ html[data-reduce="1"], [data-reduce="1"] *, [data-reduce="1"] *::before, [data-r
   .canvas-scroll { max-height: 435px; }
   .graph-details .note { padding: 13px; }
 }
+
+@media(max-width:960px) {
+  .question-index { position: static; }
+  .number { aspect-ratio: auto; min-height: 39px; }
+  .quiz-header:has(#timer:not(:empty)) { position: sticky; top: 0; z-index: 3; background: var(--paper); padding-block: 10px; }
+}
+@media(max-width:800px) {
+  .work-grid { grid-template-columns: minmax(0,1fr); }
+  .work-grid aside { max-height: 315px; overflow: auto; }
+  .quiz-header h1 { font-size: 1.15rem; }
+  .quiz-header { gap: 8px; }
+  #timer { font-size: 1.1rem; }
+  .quiz-header .compact { padding: 7px 9px; font-size: .8rem; }
+  .choice { padding: 12px; font-size: .9rem; }
+  #question .compact { padding-inline: 11px; }
+}
