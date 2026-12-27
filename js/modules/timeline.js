@@ -1,3 +1,4 @@
+import { assistant } from './ai-assistant.js';
 import { active, byId, save } from '../api.js';
 import { current, role } from '../auth.js';
 import { $, $$, page, link, icon, iconButton, heading, esc, select, input, options, opt, norm, events, periodName, param, pic, byTime, empty, modal, dragScroll, toast } from '../ui.js';
@@ -92,5 +93,45 @@ export function render(main) {
     }
   }, { passive: false });
   draw();
+  if (!preview) { gallery(rows); assistant(document.getElementById('assistant'),'summary',{getId: () => target?.id || filtered[0]?.id}); }
   if (target) { jump(target.id); detail(target); }
+}
+
+function gallery(rows) {
+  const host = $('#gallery');
+  let period = '', visible = [];
+  $('#view-tabs').innerHTML = `<div class="tabs"><button id="time-tab" class="active">${icon('time')} Trục thời gian</button><button id="gallery-tab">${icon('photo')} Thư viện tranh</button></div>`;
+  function switchTab(show) {
+    host.hidden = !show; $('#time-view').hidden = show;
+    $('#gallery-tab').classList.toggle('active',show); $('#time-tab').classList.toggle('active',!show);
+    if (show) draw();
+  }
+  $('#gallery-tab').onclick = () => switchTab(true);
+  $('#time-tab').onclick = () => switchTab(false);
+  host.innerHTML = `<section class="stack"><div class="spread"><h2>Tranh minh họa lịch sử</h2>${input('gallery-search','Tìm tranh','','placeholder="Tên tranh hoặc năm…"','search')}</div>
+  <div id="gallery-filters" class="actions">${[{id:'',title:'Tất cả'},...active('periods')].map(p => `<button class="chip" data-period="${p.id}">${esc(p.title)}</button>`).join('')}</div>
+  <div class="exhibits" id="artworks"></div></section>`;
+  function draw() {
+    const key = norm($('#f-gallery-search').value);
+    visible = rows.filter(e => (!period || e.periodId === period) && norm(e.title + e.year).includes(key));
+    $$('[data-period]').forEach(b => { b.classList.toggle('active',b.dataset.period === period);b.setAttribute('aria-pressed', b.dataset.period === period); });
+    $('#artworks').innerHTML = visible.map((e,i) => `<button class="exhibit" data-art="${i}"><div>${pic(e)}</div><article><div><span>${displayDate(e)}</span><h3>${esc(e.title)}</h3></div></article></button>`).join('') || empty('Chưa có tranh khớp bộ lọc.');
+    $$('[data-art]').forEach(b => b.onclick = () => lightbox(Number(b.dataset.art)));
+  }
+  function lightbox(i) {
+    const box = modal('Thư viện tranh', `<figure class="stack" id="lightbox"></figure><div class="actions">${iconButton('art-prev','prev','Ảnh trước')}<span id="art-num"></span>${iconButton('art-next','next','Ảnh sau')}<button class="soft" id="enlarge">${icon('fit')} Phóng to</button></div>`,'lightbox');
+    function show(delta) {
+      i = (i+delta+visible.length)%visible.length;const e = visible[i];
+      $('#lightbox').innerHTML = `<div class="art-frame">${pic(e,'',true)}</div><figcaption><h3>${displayDate(e)} · ${esc(e.title)}</h3><p>${esc(e.meaning)}</p><small>Nguồn · ${esc(e.credit || 'Sử Ký Ngày Nay · Tranh minh họa SVG')}</small></figcaption>`;
+      $('#art-num').textContent = (i+1) + ' / ' + visible.length;
+      $('#enlarge').textContent = 'Phóng to';
+    }
+    $('#art-prev').onclick = () => show(-1);$('#art-next').onclick = () => show(1);
+    $('#enlarge').onclick = e => { e.currentTarget.textContent = $('.art-frame').classList.toggle('enlarged') ? 'Thu nhỏ' : 'Phóng to'; };
+    box.onkeydown = e => { if (e.key === 'ArrowRight') show(1); if (e.key === 'ArrowLeft') show(-1); };
+    show(0);
+  }
+  $$('[data-period]').forEach(b => b.onclick = () => { period = b.dataset.period;draw(); });
+  $('#f-gallery-search').oninput = draw;
+  if (param('view') === 'gallery') switchTab(true);
 }

@@ -225,3 +225,24 @@ body:has(dialog[open]) { overflow: hidden; }
 .overview .milestone > i, .overview .history-card img, .overview .history-card small { display: none; }
 .detail-art { max-height: 315px; width: 100%; border-radius: 12px; }
 .detail h3 { margin-bottom: 5px; color: var(--accent); }
+
+.study-banner { overflow: hidden; position: relative; isolation: isolate; display: flex; align-items: center; min-height: 228px; color: white; padding: clamp(20px, 3vw, 45px); border-radius: var(--radius); }
+.study-banner > img, .study-banner::before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.study-banner::before { content: ''; background: linear-gradient(90deg,#142e31 2%,#163437cb 37%,transparent); z-index: -1; }
+.study-banner small { color: #ffe095; font-weight: 600; letter-spacing: .06em; }
+.study-banner .stack { align-items: start; max-width: 75%; }
+#artworks .exhibit { text-align: left; }
+.lightbox { background: #171615; border-color: #433d35; color: #fff5e7; width: 100vw; height: 100dvh; max-height: 100dvh; max-width: none; border-radius: 0; }
+.lightbox .dialog-heading { background: inherit; border-color: #433d35; }
+.lightbox .dialog-body, .lightbox .actions { display: grid; justify-items: center; gap: 16px; }
+.lightbox .actions { display: flex; justify-content: center; }
+#lightbox { width: min(1110px, 100%); min-width: 0; }
+.art-frame { overflow: auto; max-height: 58dvh; }
+.art-frame img { max-height: 58dvh; object-fit: contain; margin: auto; }
+.art-frame.enlarged img { max-width: none; max-height: none; width: max(1200px,150%); }
+.lightbox figcaption { max-width: 920px; margin: auto; text-align: center; }
+.lightbox :is(small,p) { color: #e0d6c8; }
+.ai-open .ico { color: var(--accent); }
+.saved-note { padding-block: 12px; border-bottom: 1px solid var(--line); }
+.saved-note p { white-space: pre-line; margin-top: 12px; }
+#ai-review textarea { min-height: 140px; }
