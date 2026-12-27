@@ -4,9 +4,13 @@ import { $, shell, page, url, applyPrefs, empty, esc, toast, confirmAction } fro
 
 const main = $('#main');
 const modules = {
-  index: 'home', 'visitor-preview': 'timeline', 'student-timeline': 'timeline',
-  'student-dashboard': 'student', 'student-causality': 'causality', 'student-quiz': 'quiz',
-  'student-submission': 'submission'
+  index: 'home',
+  'visitor-preview': 'timeline',
+  'student-timeline': 'timeline',
+  'student-dashboard': 'student',
+  'student-causality': 'causality',
+  'student-quiz': 'quiz',
+  'student-submission': 'submission',
 };
 async function start() {
   applyPrefs();
@@ -22,7 +26,10 @@ async function start() {
       if (sim === 'slow') await wait(1200);
       else {
         main.innerHTML = `<h1>${sim === 'empty' ? 'Chưa có dữ liệu' : 'Không thể tải dữ liệu'}</h1>${empty('Đang mô phỏng trạng thái giao diện. Dữ liệu của bạn vẫn được giữ nguyên.', '<button class="action" id="retry">Thử lại</button>')}`;
-        $('#retry').onclick = () => { setSimulation('normal'); location.reload(); };
+        $('#retry').onclick = () => {
+          setSimulation('normal');
+          location.reload();
+        };
         return;
       }
     }
@@ -37,11 +44,16 @@ async function start() {
     $('#reload').onclick = () => location.reload();
     $('#reset').onclick = async () => {
       if (await confirmAction('Đặt lại dữ liệu?', 'Dữ liệu minh họa trong trình duyệt sẽ trở về ban đầu.')) {
-        await restore(); location.reload();
+        await restore();
+        location.reload();
       }
     };
   }
 }
-window.addEventListener('unhandledrejection', e => toast(e.reason?.message || 'Thao tác chưa hoàn tất.', true));
-window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+window.addEventListener('unhandledrejection', (e) =>
+  toast(e.reason?.message || 'Thao tác chưa hoàn tất.', true)
+);
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) location.reload();
+});
 start();
