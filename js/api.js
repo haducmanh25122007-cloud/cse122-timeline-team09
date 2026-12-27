@@ -1,40 +1,58 @@
 // Để trống khi chạy Pages. Có thể đổi trong Cài đặt mà không cần sửa mã.
 export const API_BASE_URL = '';
-export const collections = ['users', 'periods', 'events', 'timelines', 'causalityLinks',
-  'quizQuestions', 'quizResults', 'assignments', 'submissions'];
-const dbKey = 'sk.data.v1';
-const baseKey = 'sk.api';
+export const collections = [
+  'users',
+  'periods',
+  'events',
+  'timelines',
+  'causalityLinks',
+  'quizQuestions',
+  'quizResults',
+  'assignments',
+  'submissions',
+];
+const dbKey = 'sk09.data.v1';
+const baseKey = 'sk09.api';
 const seed = new URL('../assets/data/db.json', import.meta.url);
 let base = '';
 let offline = false;
 export const db = {};
-export const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-export const byId = (name, id) => db[name]?.find(row => String(row.id) === String(id));
-export const active = name => (db[name] || []).filter(row => row.status === 'active');
+export const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+export const byId = (name, id) => db[name]?.find((row) => String(row.id) === String(id));
+export const active = (name) => (db[name] || []).filter((row) => row.status === 'active');
 export const getBase = () => localStorage.getItem(baseKey) ?? API_BASE_URL;
 export const isRemote = () => Boolean(base);
 export const usingFallback = () => offline;
-export const simulation = () => localStorage.getItem('sk.sim') || 'normal';
-export const setSimulation = mode => localStorage.setItem('sk.sim', mode);
-export const clone = obj => JSON.parse(JSON.stringify(obj));
+export const simulation = () => localStorage.getItem('sk09.sim') || 'normal';
+export const setSimulation = (mode) => localStorage.setItem('sk09.sim', mode);
+export const clone = (obj) => JSON.parse(JSON.stringify(obj));
 export function setBase(value) {
   value = value.trim().replace(/\/+$/, '');
   if (value && !/^https?:\/\//i.test(value)) throw Error('Địa chỉ cần bắt đầu bằng http:// hoặc https://.');
   if (value) {
     const url = new URL(value);
-    if (url.username || url.password || url.search || url.hash) throw Error('Nhập URL gốc, không kèm tài khoản hoặc tham số.');
+    if (url.username || url.password || url.search || url.hash)
+      throw Error('Nhập URL gốc, không kèm tài khoản hoặc tham số.');
   }
   localStorage.setItem(baseKey, value);
 }
 async function request(url, method = 'GET', data) {
-  const res = await fetch(url, { method, signal: AbortSignal.timeout(6000), cache: 'no-store',
-    ...(data && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }) });
-  if (!res.ok) throw Error(`Máy chủ phản hồi ${res.status}. Kiểm tra nguồn dữ liệu.${method !== 'GET' ? ' Thay đổi chưa lưu.' : ''}`);
+  const res = await fetch(url, {
+    method,
+    signal: AbortSignal.timeout(6000),
+    cache: 'no-store',
+    ...(data && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
+  });
+  if (!res.ok)
+    throw Error(
+      `Máy chủ phản hồi ${res.status}. Kiểm tra nguồn dữ liệu.${method !== 'GET' ? ' Thay đổi chưa lưu.' : ''}`
+    );
   return res.json();
 }
 function assertData(data) {
   for (const key of collections) {
-    if (!Array.isArray(data[key]) || data[key].some(row => row.id == null)) throw Error(`Thiếu dữ liệu ${key}.`);
+    if (!Array.isArray(data[key]) || data[key].some((row) => row.id == null))
+      throw Error(`Thiếu dữ liệu ${key}.`);
   }
   return data;
 }
@@ -43,7 +61,7 @@ export async function init() {
   offline = false;
   if (base) {
     try {
-      const rows = await Promise.all(collections.map(name => request(`${base}/${name}`)));
+      const rows = await Promise.all(collections.map((name) => request(`${base}/${name}`)));
       Object.assign(db, assertData(Object.fromEntries(collections.map((key, i) => [key, rows[i]]))));
       return;
     } catch {
@@ -60,7 +78,7 @@ export async function restore() {
   const data = assertData(await request(seed));
   localStorage.setItem(dbKey, JSON.stringify(data));
   for (const key of Object.keys(localStorage)) {
-    if (/^sk\.(draft|attempt|ai|notes|log|sim)\b/.test(key)) localStorage.removeItem(key);
+    if (/^sk09\.(draft|attempt|ai|notes|log|sim)\b/.test(key)) localStorage.removeItem(key);
   }
   setBase('');
   base = '';
@@ -68,12 +86,17 @@ export async function restore() {
   Object.assign(db, data);
 }
 export function logAction(action, label) {
-  const items = JSON.parse(localStorage.getItem('sk.log') || '[]');
-  items.unshift({ action, label, date: new Date().toISOString(), user: sessionStorage.getItem('sk.session') });
-  localStorage.setItem('sk.log', JSON.stringify(items.slice(0, 80)));
+  const items = JSON.parse(localStorage.getItem('sk09.log') || '[]');
+  items.unshift({
+    action,
+    label,
+    date: new Date().toISOString(),
+    user: sessionStorage.getItem('sk09.session'),
+  });
+  localStorage.setItem('sk09.log', JSON.stringify(items.slice(0, 80)));
 }
 export function uid() {
-  return Array.from(crypto.getRandomValues(new Uint32Array(3)), n => n.toString(36)).join('');
+  return Array.from(crypto.getRandomValues(new Uint32Array(3)), (n) => n.toString(36)).join('');
 }
 // Truyền id để sửa, bỏ qua id để tạo mới. Không xóa dữ liệu đang được tham chiếu.
 export async function save(name, values, id) {
@@ -82,16 +105,25 @@ export async function save(name, values, id) {
   const prev = id != null && byId(name, id);
   if (id != null && !prev) throw Error('Không tìm thấy bản ghi. Hãy tải lại trang.');
   const now = new Date().toISOString();
-  let item = { status: 'active', ...prev, ...values, id: prev ? prev.id : uid(),
-    createdAt: prev ? prev.createdAt : now, updatedAt: now };
-  if (name === 'users' && db.users.some(u => u.id !== item.id && u.email.toLowerCase() === item.email.toLowerCase())) {
+  let item = {
+    status: 'active',
+    ...prev,
+    ...values,
+    id: prev ? prev.id : uid(),
+    createdAt: prev ? prev.createdAt : now,
+    updatedAt: now,
+  };
+  if (
+    name === 'users' &&
+    db.users.some((u) => u.id !== item.id && u.email.toLowerCase() === item.email.toLowerCase())
+  ) {
     throw Error('Email này đã được sử dụng.');
   }
   if (base) {
     const path = `${base}/${name}` + (prev ? '/' + encodeURIComponent(prev.id) : '');
-    item = { ...item, ...await request(path, prev ? 'PUT' : 'POST', item) };
+    item = { ...item, ...(await request(path, prev ? 'PUT' : 'POST', item)) };
   }
-  const rows = prev ? db[name].map(r => r.id === prev.id ? item : r) : [...db[name], item];
+  const rows = prev ? db[name].map((r) => (r.id === prev.id ? item : r)) : [...db[name], item];
   if (!base) localStorage.setItem(dbKey, JSON.stringify({ ...db, [name]: rows }));
   db[name] = rows;
   logAction(prev ? 'Cập nhật' : 'Tạo mới', item.title || item.name || item.label || name);

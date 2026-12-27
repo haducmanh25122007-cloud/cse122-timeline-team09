@@ -1,9 +1,9 @@
 import { byId, db, logAction, uid } from './api.js';
 
 export const roles = { student: 'Học sinh', teacher: 'Giáo viên', admin: 'Quản trị viên', visitor: 'Khách' };
-export const current = () => byId('users', sessionStorage.getItem('sk.session'));
-export const role = () => current()?.status === 'active' ? current().role : 'visitor';
-export const dashboard = () => role() === 'visitor' ? 'index' : role() + '-dashboard';
+export const current = () => byId('users', sessionStorage.getItem('sk09.session'));
+export const role = () => (current()?.status === 'active' ? current().role : 'visitor');
+export const dashboard = () => (role() === 'visitor' ? 'index' : role() + '-dashboard');
 export function allowed(page) {
   const prefix = page.split('-')[0];
   if (['student', 'teacher', 'admin'].includes(prefix)) return prefix === role();
@@ -13,18 +13,23 @@ export function allowed(page) {
 export function login(id) {
   const user = byId('users', id);
   if (!user || user.status !== 'active') throw Error('Tài khoản không khả dụng.');
-  sessionStorage.setItem('sk.session', id);
+  sessionStorage.setItem('sk09.session', id);
   logAction('Đăng nhập', roles[user.role]);
 }
 export function logout() {
-  sessionStorage.removeItem('sk.session');
+  sessionStorage.removeItem('sk09.session');
 }
-export const findEmail = email => db.users.find(u => u.email.toLowerCase() === email.trim().toLowerCase());
+export const findEmail = (email) =>
+  db.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
 // Chỉ sử dụng tài khoản minh họa. Quyền và phiên ở phía trình duyệt phục vụ bài tập giao diện.
 export async function passwordFields(password, salt = uid()) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 100000 }, key, 256);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations: 100000 },
+    key,
+    256
+  );
   return { salt, passwordHash: btoa(String.fromCharCode(...new Uint8Array(bits))) };
 }
 export async function matches(user, password) {
