@@ -7,8 +7,12 @@
   "scripts": {
     "start": "python -m http.server 8000 --bind 127.0.0.1",
     "api": "json-server --watch db.json --port 3001 --host 127.0.0.1",
-    "check": "node tests/check.mjs",
-    "qa": "node tests/browser.mjs"
+    "check": "node tests/check.mjs && node tests/documents.mjs",
+    "qa": "node tests/browser.mjs",
+    "test:flows": "node tests/flows.mjs",
+    "test:api": "node tests/server.mjs",
+    "test": "npm run check && npm run qa && npm run test:flows && npm run test:journeys && npm run test:api",
+    "test:journeys": "node tests/journeys.mjs"
   },
   "devDependencies": {
     "json-server": "0.17.4",
