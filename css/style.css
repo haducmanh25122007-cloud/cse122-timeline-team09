@@ -1,3 +1,4 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css") layer(bootstrap);
 @import url('./fonts.css');
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 32px; }
@@ -126,3 +127,101 @@ body:has(dialog[open]) { overflow: hidden; }
 .dialog-body > p { margin-bottom: 20px; }
 .loader { width: 36px; height: 36px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--accent); display: inline-block; animation: spin .85s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Không gian trưng bày và phòng đọc */
+.hero { isolation: isolate; position: relative; overflow: hidden; background: var(--paper); }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('../assets/icons/dong-son.svg') no-repeat -230px center / 600px; opacity: .075; }
+.hero::after { content: ''; position: absolute; inset: 0; opacity: .42; background: url('../assets/images/grain.png'); pointer-events: none; }
+.hero-art { position: absolute; inset: 0 0 0 40%; z-index: -2; mask-image: linear-gradient(90deg, transparent, #000 32%); }
+.hero-art img { width: 100%; height: 100%; object-position: 55% center; }
+[data-theme=dark] .hero-art { filter: brightness(.77); }
+.hero-inner { min-height: clamp(470px, 37vw, 600px); display: flex; align-items: center; padding-block: 48px; }
+.hero-text { width: 53%; }
+.hero h1 { font-size: clamp(2.6rem,4.55vw,4.55rem); line-height: 1.26; font-weight: 900; letter-spacing: -.055em; text-wrap: initial; }
+.hero em { font-style: normal; color: var(--accent); }
+.hero .overline { margin-bottom: 18px; font-size: .81rem; letter-spacing: .14em; }
+.lead-in { max-width: 485px; line-height: 1.75; margin-block: 20px 30px; font-size: 1.06rem; }
+.hero .actions { gap: 14px; }
+.hero .actions > * { min-height: 52px; padding-inline: 22px; }
+.hero .soft { background: var(--paper); border-color: color-mix(in srgb,var(--ink) 35%,var(--line)); }
+.home-track { background: #751d20; color: #fff3d8; border-block: 1px solid #812527; }
+.home-track .wrap { display: flex; align-items: center; height: 82px; }
+.home-track .wrap > span { font: 700 1.03rem var(--serif); flex: none; display: flex; align-items: center; gap: 10px; padding-right: 4%; }
+.home-track .ico { color: var(--shine); }
+.home-track a, .mini-map button { flex: 1; display: grid; justify-items: center; gap: 6px; position: relative; font: 700 1rem var(--serif); }
+.home-track a::before, .mini-map button::before { content: ''; position: absolute; top: 5px; width: 100%; left: 0; height: 1px; background: #f2cc805e; }
+.home-track i, .mini-map i, .milestone > i { display: block; width: 11px; height: 11px; border: 2px solid #ffdf91; background: #751d20; border-radius: 50%; position: relative; }
+.home-track a:hover, .home-track a:focus-visible { color: var(--shine); }
+.home-track a:hover i, .home-track a:nth-child(3) i { background: var(--shine); box-shadow: 0 0 0 5px #ffdc752c, 0 0 16px #ffcc4c; }
+.period-section { padding-block: 46px 70px; }
+.section-intro { margin-bottom: 24px; }
+.exhibits { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px; }
+.exhibit { display: block; background: var(--card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.exhibit > div { overflow: hidden; }
+.exhibit > div img { aspect-ratio: 1.9; width: 100%; transition: transform .55s; }
+.exhibit:hover > div img { transform: scale(1.06); }
+.exhibit article { display: flex; padding: 18px 14px; gap: 10px; align-items: center; }
+.exhibit article > img { flex: none; }
+.exhibit h3 { font-size: 1rem; margin-top: 4px; }
+.exhibit span { font-size: .83rem; color: var(--accent); font-weight: 600; }
+.exam-sample { background: #183b40; color: white; padding-block: 55px; position: relative; isolation: isolate; }
+.exam-sample::before { content: ''; position: absolute; inset: 0; background: url('../assets/icons/dong-son.svg') no-repeat -210px center / 700px; opacity: .17; z-index: -1; }
+.exam-sample .split { grid-template-columns: 1fr 1.1fr; gap: 7%; align-items: center; }
+.exam-sample .overline { color: #ffda87; margin: 0; }
+.exam-sample h2 { font-size: clamp(1.7rem,3.2vw,2.7rem); }
+.exam-sample .stack:first-child > p:not(.overline) { color: #fff8e9; }
+.exam-sample article { color: var(--ink); }
+.sample-options { gap: 10px; }
+.sample-options button { justify-content: start; text-align: left; }
+#sample-result:empty { display: none; }
+.auth-page { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 46% minmax(0,1fr); border-radius: 22px; border: 1px solid var(--line); background: var(--card); overflow: hidden; box-shadow: var(--shadow); }
+.auth-page > section { padding: clamp(26px, 3.4vw, 56px); }
+.auth-page h1 { font-size: 2rem; margin-bottom: 8px; }
+.auth-page .field small:empty { display: none; }
+.auth-page .field input[aria-invalid=true] { border-color: var(--error); }
+.auth-art { position: relative; color: white; min-height: 410px; display: grid; align-content: end; padding: 36px; isolation: isolate; }
+.auth-art img, .auth-art::after { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -2; object-position: 66% center; }
+.auth-art::after { content: ''; background: linear-gradient(transparent 38%, #112c30 100%); z-index: -1; }
+.auth-art span { font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; color: #ffe1a3; }
+.auth-art h2 { margin-top: 10px; font-size: 2.15rem; }
+.quick { gap: 10px; }
+.quick .soft { padding: 12px; justify-content: start; }
+.quick .ico { color: var(--accent); }
+.divider { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: .84rem; }
+.divider::before, .divider::after { content: ''; height: 1px; background: var(--line); flex: 1; }
+.lost { text-align: center; padding: 10vh 0; align-items: center; }
+.seal { background: url('../assets/icons/dong-son.svg') center/contain no-repeat; width: 215px; aspect-ratio: 1; display: grid; place-items: center; font: 900 4rem var(--serif); color: var(--accent); text-shadow: 1px 2px 0 var(--paper), 0 0 17px var(--paper); }
+/* Trục thời gian dùng chung */
+.timeline-panel { overflow: hidden; }
+.track-area { overflow: auto; position: relative; scrollbar-color: var(--line) transparent; padding: 4px 3px 16px; cursor: grab; user-select: none; }
+.track-area:active { cursor: grabbing; }
+.track { display: flex; gap: 20px; width: max-content; min-width: 100%; }
+.milestone { text-align: left; position: relative; width: var(--tile,235px); display: flex; flex-direction: column; align-items: start; gap: 15px; }
+.milestone > i { border: 3px solid var(--card); width: 15px; height: 15px; background: var(--red); margin-left: 5px; box-shadow: 0 0 0 2px var(--red), 0 0 0 6px #c6921427; }
+.milestone > i::after { content: ''; width: calc(var(--tile,235px) + 5px); height: 2px; top: 4px; background: var(--line); position: absolute; left: 13px; }
+.milestone:last-child > i::after { display: none; }
+.year { font: 700 1.42rem var(--serif); color: var(--accent); }
+.history-card { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; display: block; background: var(--paper); width: 100%; flex: 1; }
+.milestone:hover .history-card { border-color: var(--accent); }
+.history-card img { width: 100%; aspect-ratio: 1.85; pointer-events: none; }
+.history-info { display: grid; gap: 5px; padding: 14px; }
+.history-info strong { font: 700 1.02rem/1.5 var(--serif); }
+.history-info > .small { display: flex; justify-content: space-between; gap: 5px; align-items: center; color: var(--accent); }
+.mini-map { display: flex; padding-top: 6px; }
+.mini-map button { font: 500 .8rem var(--sans); }
+.mini-map button::before { background: var(--line); }
+.mini-map i { background: var(--gold); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--gold); }
+.mini-map button:hover { color: var(--accent); }
+.mini-map button:hover i { background: var(--red); }
+.vscroll { max-height: 530px; }
+.track.vertical { flex-direction: column; width: 100%; }
+.vertical .milestone { flex-direction: row; width: 100%; align-items: center; }
+.vertical .milestone > i { flex: none; }
+.vertical .milestone > i::after { height: calc(var(--tile) * .53 + 20px); width: 2px; left: 3px; top: 15px; }
+.vertical .history-card { display: flex; align-items: center; }
+.vertical .history-card img { width: min(var(--tile), 46%); }
+.overview .track { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(155px,100%),1fr)); width: 100%; gap: 13px; }
+.overview .milestone { width: 100%; gap: 6px; }
+.overview .milestone > i, .overview .history-card img, .overview .history-card small { display: none; }
+.detail-art { max-height: 315px; width: 100%; border-radius: 12px; }
+.detail h3 { margin-bottom: 5px; color: var(--accent); }
