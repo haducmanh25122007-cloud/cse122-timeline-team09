@@ -8,6 +8,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
   <link rel="preload" as="image" href="assets/images/museum/ngo-mon-cut.webp">
   <link rel="preload" as="image" href="assets/images/museum/thung-nham.webp">
+  <link rel="modulepreload" href="js/modules/home.js">
+  <link rel="preload" href="assets/fonts/playfair-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-normal-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -17,9 +20,28 @@
 <body data-page="index">
   <a class="skip" href="#main">Đến nội dung chính</a>
   <header id="site"></header>
-  <main id="main" class="wrap content" tabindex="-1">
-    <section class="empty" aria-live="polite"><h1>Bảo tàng lịch sử tương tác</h1><span class="loader" aria-label="Đang tải"></span></section>
-    <noscript>Bạn cần bật JavaScript để sử dụng bảo tàng tương tác.</noscript>
+  <main id="main" class="home" tabindex="-1">
+    <section class="panorama paused" data-scene="0" aria-label="Khám phá di sản Việt Nam" aria-roledescription="Trình chiếu">
+      <div class="scenery" aria-hidden="true">
+        <div class="scene selected" data-scene="0">
+          <img class="mountain" src="assets/images/museum/thung-nham.webp" width="2080" height="1381" fetchpriority="high" alt="" draggable="false">
+          <div class="halo"></div>
+          <img class="gate" src="assets/images/museum/ngo-mon-cut.webp" width="1800" height="1094" fetchpriority="high" alt="" draggable="false">
+        </div>
+      </div>
+      <div class="wrap panorama-inner">
+        <div class="intro-copy">
+          <p class="eyebrow"><span></span>Bảo tàng lịch sử tương tác</p>
+          <h1>Dòng chảy<br>lịch sử <em>Việt Nam</em></h1>
+          <p class="intro-text">Khám phá lịch sử Việt Nam và thế giới qua ảnh tư liệu, tranh minh họa và sơ đồ nhân quả.</p>
+          <div class="actions intro-actions">
+            <span class="loader" role="status" aria-label="Đang tải hành trình"></span>
+            <noscript>Bật JavaScript để khám phá bảo tàng tương tác.</noscript>
+          </div>
+        </div>
+        <div class="scene-footer"></div>
+      </div>
+    </section>
   </main>
   <footer id="foot"></footer>
   <div id="toasts" role="status" aria-live="polite"></div>

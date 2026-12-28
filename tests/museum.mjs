@@ -93,7 +93,36 @@ async function swipe(p, selector, dx) {
 }
 try {
   const p = await newPage(1440);
-  await open(p);
+  // Giữ phản hồi dữ liệu để kiểm tra ngay lần đầu tải trang, kể cả khi mạng chậm.
+  const seed = new URL('assets/data/db.json', base).href;
+  let release;
+  const pending = new Promise((resolve) => (release = resolve));
+  await p.route(seed, async (route) => {
+    await pending;
+    await route.continue();
+  });
+  const request = p.waitForRequest(seed);
+  await p.goto(base.href, { waitUntil: 'domcontentloaded' });
+  await request;
+  try {
+    assert.equal(await p.locator('main[data-ready]').count(), 0);
+    assert(await p.locator('.intro-actions .loader').isVisible());
+    assert.match(await p.innerText('h1'), /Việt Nam/);
+    await p.locator('.gate').evaluate((image) => image.decode());
+    await p.evaluate(() => document.fonts.ready);
+    const heading = await p.locator('h1').elementHandle();
+    await heading.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    const before = await heading.boundingBox();
+    release();
+    await p.waitForSelector('main[data-ready]');
+    await p.evaluate(() => document.fonts.ready);
+    const after = await heading.boundingBox();
+    assert(after && Math.abs(after.y - before.y) < 4, `Tiêu đề di chuyển từ ${before.y} tới ${after?.y}`);
+    assert.equal(await p.locator('.intro-actions .loader').count(), 0);
+  } finally {
+    release();
+    await p.unroute(seed);
+  }
   await audit(p);
   assert.equal(await p.locator('.chapter').count(), 4);
   assert.equal(await p.locator('[data-year]').count(), 7);
@@ -197,7 +226,7 @@ try {
   await audit(p);
   await p.keyboard.press('Escape');
   console.log(
-    'PASS • 4 cảnh, hiệu ứng nhiều lớp, tự chuyển, tạm dừng, 7 mốc, so sánh tranh với ảnh, hồ sơ và nguồn ảnh.'
+    'PASS • Chờ dữ liệu, 4 cảnh nhiều lớp, tự chuyển, tạm dừng, 7 mốc, so sánh tranh với ảnh, hồ sơ và nguồn ảnh.'
   );
   await open(p, 'pages/visitor-preview.html?view=photos');
   assert.equal(await p.locator('.photo-grid button').count(), count);
@@ -207,9 +236,28 @@ try {
   await p.click('[data-kind="Tư liệu"]');
   await p.fill('#photo-query', 'dien bien');
   assert.equal(await p.locator('.photo-grid button').count(), 1);
-  await p.click('[data-photo="dien-bien"]');
-  assert(await p.isDisabled('#photo-next'));
-  await p.locator('#photo-view img').evaluate((img) => img.decode());
+  const fullImage = new URL('assets/images/museum/dien-bien.webp', base).href;
+  let showFull;
+  const delayed = new Promise((resolve) => (showFull = resolve));
+  await p.route(fullImage, async (route) => {
+    await delayed;
+    await route.continue();
+  });
+  try {
+    await p.click('[data-photo="dien-bien"]');
+    assert(await p.isDisabled('#photo-next'));
+    const image = p.locator('#photo-view img');
+    assert.match(await image.evaluate((i) => getComputedStyle(i).backgroundImage), /dien-bien-sm[.]webp/);
+    assert.equal(await image.getAttribute('aria-busy'), 'true');
+    showFull();
+    await image.evaluate((img) => img.decode());
+    await p.waitForSelector('#photo-view img:not([aria-busy])');
+    assert.equal(await image.evaluate((i) => getComputedStyle(i).backgroundImage), 'none');
+    assert.equal(await image.evaluate((i) => i.naturalWidth), photos['dien-bien'].width);
+  } finally {
+    showFull();
+    await p.unroute(fullImage);
+  }
   await p.click('#photo-zoom');
   assert.equal(await p.evaluate(() => document.activeElement.id), 'photo-view');
   assert.equal(await p.getAttribute('#photo-zoom', 'aria-pressed'), 'true');
@@ -255,7 +303,7 @@ try {
   await p.click('#a-1');
   assert.equal(await p.locator('#answer-progress').evaluate((el) => el.value), 1);
   await p.context().close();
-  console.log('PASS • Thư viện khách, lọc, phóng to, kéo ảnh, vòng ảnh, 35 tranh, sơ đồ và tiến độ thi.');
+  console.log('PASS • Thư viện khách, lọc, xem trước khi ảnh lớn đang tải, phóng to, kéo ảnh, vòng ảnh, 35 tranh, sơ đồ và tiến độ thi.');
   const mobile = await newPage(390, true);
   await open(mobile);
   assert.equal(await mobile.evaluate(() => document.getAnimations().length), 0);

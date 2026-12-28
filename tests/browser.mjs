@@ -61,9 +61,6 @@ p.on('response', (r) => {
   if (r.status() >= 400) issue(r.status() + ' ' + r.url());
 });
 try {
-  await p.goto(html('index'), { waitUntil: 'load', timeout: 35000 });
-  await p.waitForSelector('main[data-ready]');
-  await p.evaluate(() => document.fonts.ready);
   for (const width of [1440, 768, 390])
     for (const theme of ['light', 'dark']) {
       await p.setViewportSize({ width, height: width === 1440 ? 960 : width === 768 ? 1024 : 844 });
@@ -72,14 +69,17 @@ try {
         label = `${name} ${width} ${theme}`;
         const prev = issues.length;
         try {
-          await p.evaluate(
-            ([theme, user]) => {
-              localStorage.setItem('sk09.theme', theme);
-              if (user) sessionStorage.setItem('sk09.session', user);
-              else sessionStorage.removeItem('sk09.session');
-            },
-            [theme, user(name)]
-          );
+          // Lần đầu dùng hồ sơ trống và chủ đề hệ thống. Mở lại ngay sẽ hủy các ảnh đang tải.
+          if (p.url() !== 'about:blank') {
+            await p.evaluate(
+              ([theme, user]) => {
+                localStorage.setItem('sk09.theme', theme);
+                if (user) sessionStorage.setItem('sk09.session', user);
+                else sessionStorage.removeItem('sk09.session');
+              },
+              [theme, user(name)]
+            );
+          }
           await p.goto(html(name), { waitUntil: 'load', timeout: 35000 });
           await p.waitForSelector('main[data-ready]');
           const audit = await p.evaluate(async () => {
