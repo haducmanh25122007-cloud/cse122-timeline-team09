@@ -72,6 +72,7 @@ export function viewPhoto(ids, first = 0) {
     zoom.innerHTML = icon(large ? 'minus' : 'fit');
   };
   function change(delta) {
+    if (delta && ids.length === 1) return;
     pos = (pos + delta + ids.length) % ids.length;
     const id = ids[pos],
       item = photos[id];
@@ -80,6 +81,22 @@ export function viewPhoto(ids, first = 0) {
     reset(false);
     frame.scrollTo(0, 0);
     frame.innerHTML = photo(id, 'photo-focus', true, true);
+    // Dùng đúng ảnh thu nhỏ của thẻ trong lúc chờ bản lớn, kể cả khi vuốt nhanh.
+    const image = $('img', frame);
+    const preview = photoPath(id, true);
+    if (!image.complete) {
+      image.setAttribute('aria-busy', 'true');
+      image.style.background = `center / contain no-repeat url("${preview}")`;
+    }
+    image.onload = () => {
+      image.removeAttribute('aria-busy');
+      image.style.removeProperty('background');
+    };
+    image.onerror = () => {
+      image.onerror = null;
+      image.removeAttribute('aria-busy');
+      image.src = preview;
+    };
     frame.setAttribute('aria-label', item.title + '. Nhấn Enter để phóng to hoặc thu nhỏ.');
     $('#photo-count', box).textContent = pos + 1 + ' / ' + ids.length;
     $('#photo-copy', box).innerHTML =
