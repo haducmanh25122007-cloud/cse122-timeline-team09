@@ -1,0 +1,186 @@
+/* Hành trình có điều khiển cho khách và lớp học */
+.guided-tour {
+  --gold-light: #f4d290;
+  background: #111f1e;
+}
+.guided-tour .dialog-heading {
+  border-bottom: 1px solid #fff8e633;
+}
+.guided-tour .dialog-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  min-height: calc(100dvh - 76px);
+}
+.tour-stage {
+  flex: 1;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  position: relative;
+  min-height: 460px;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.tour-stage::after,
+.tour-stage .tour-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.tour-stage .tour-art {
+  object-position: center 40%;
+}
+.tour-stage::after {
+  z-index: -1;
+  content: '';
+  background:
+    linear-gradient(90deg, #0d1918ee 3%, #0c1c19a8 36%, #0b111000 85%),
+    linear-gradient(0deg, #0e1917b3, transparent 35%);
+}
+.tour-text {
+  width: min(55%, 760px);
+  padding: 58px 10px 70px max(var(--gutter), (100vw - 1360px) / 2);
+}
+.tour-text > span {
+  font-size: 0.83rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #fbd58b;
+  text-transform: uppercase;
+}
+.tour-text h3 {
+  font: 580 clamp(2.4rem, 4.2vw, 5rem)/1.15 var(--display);
+  letter-spacing: -0.025em;
+  margin-block: 16px 22px;
+}
+.tour-text p {
+  max-width: 48ch;
+  font-size: clamp(0.96rem, 1.26vw, 1.18rem);
+  color: #fff5df;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+.tour-stage small {
+  position: absolute;
+  right: 4vw;
+  bottom: 16px;
+  color: #ffefcf;
+}
+.tour-console {
+  padding: 18px 4vw 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6vw;
+}
+.tour-rail {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.tour-rail button {
+  padding: 12px 4px 4px;
+  flex: 1;
+  min-width: 66px;
+  color: #ffeed1;
+  font: 550 1rem var(--serif);
+  border-radius: 0;
+}
+.tour-rail i {
+  display: block;
+  height: 3px;
+  background: #fff7e74a;
+  margin-bottom: 12px;
+}
+.tour-rail button[aria-pressed='true'],
+.tour-rail button:hover {
+  color: #ffcf76;
+}
+.tour-rail button[aria-pressed='true'] i {
+  background: #ffcf76;
+}
+.tour-rail button:focus-visible {
+  outline-offset: -3px;
+}
+#tour-play {
+  width: 50px;
+  height: 50px;
+  background: #f5d392;
+  color: #1e2118;
+}
+@media (max-width: 780px) {
+  .guided-tour .dialog-heading h2 {
+    font-size: 1.22rem;
+  }
+  .guided-tour .dialog-body {
+    min-height: calc(100dvh - 64px);
+  }
+  .tour-stage {
+    min-height: 460px;
+    align-items: end;
+  }
+  .tour-stage::after {
+    background: linear-gradient(0deg, #091816fe 3%, #0d1c19db 40%, #09191926 82%);
+  }
+  .tour-stage .tour-art {
+    height: 76%;
+    object-position: 54% center;
+  }
+  .tour-text {
+    padding: 190px 21px 44px;
+    width: 100%;
+  }
+  .tour-text h3 {
+    font-size: 2rem;
+    margin: 9px 0 13px;
+  }
+  .tour-text > span {
+    font-size: 0.68rem;
+  }
+  .tour-text p {
+    font-size: 0.91rem;
+    margin-bottom: 17px;
+  }
+  .tour-text .gold-btn {
+    min-height: 41px;
+    padding: 9px 16px;
+  }
+  .tour-stage small {
+    bottom: 12px;
+    left: 21px;
+    font-size: 0.7rem;
+  }
+  .tour-console {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 16px 18px;
+  }
+  .tour-rail button {
+    font-size: 0.8rem;
+    min-width: 46px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce='1']) .tour-text {
+    animation: enter-title 0.62s ease-out;
+  }
+  html:not([data-reduce='1']) .tour-art {
+    animation:
+      enter-image 0.6s ease-out,
+      drift 13s ease-out forwards;
+  }
+  html:not([data-reduce='1']) .guided-tour:not(.playing-tour) .tour-art {
+    animation-play-state: running, paused;
+  }
+  html:not([data-reduce='1']) .playing-tour [aria-pressed='true'] i {
+    animation: roll-out 10.5s linear;
+    transform-origin: left center;
+  }
+}

@@ -46,9 +46,25 @@ export const textarea = (name, label, value = '', attrs = '') =>
   `<div class="field"><label for="f-${name}">${label}</label><textarea id="f-${name}" name="${name}" rows="4" ${attrs}>${esc(value)}</textarea></div>`;
 export const select = (name, label, items, attrs = '') =>
   `<div class="field"><label for="f-${name}">${label}</label><select id="f-${name}" name="${name}" ${attrs}>${items}</select></div>`;
+// Chỉ các tranh gốc mới có bản thu nhỏ. Hồ sơ và trình xem lớn luôn dùng SVG.
+export function artwork(item, small = false) {
+  const file = /^[\w-]+\.svg$/.test(item.image) ? item.image : 'heritage.svg';
+  if (small && /^e(0[1-9]|[12]\d|3[0-5])\.svg$/.test(file))
+    return asset('images/thumbs/' + file.replace('.svg', '.webp'));
+  return asset('images/' + file);
+}
 export const pic = (item, cls = '', eager = false) =>
-  `<img class="${cls}" src="${asset('images/' + (/^[\w-]+\.svg$/.test(item.image) ? item.image : 'heritage.svg'))}" alt="Minh họa ${esc(item.title)}" width="1000" height="600" loading="${eager ? 'eager' : 'lazy'}">`;
+  `<img class="${cls}" src="${artwork(item, cls === 'thumb' || cls === 'preview-art')}" alt="Minh họa ${esc(item.title)}" width="1000" height="600" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 const paths = {
+  compare: 'M8 6l-6 6 6 6m8-12 6 6-6 6M2 12h20',
+  pause: 'M8 5v14M16 5v14',
+  pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  external: 'M5 19 19 5M6 5h13v13',
+  users:
+    'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17 4a4 4 0 0 1 0 7M18 14a5 5 0 0 1 4 5v2',
+  medal: 'M19 9a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM7 15l-1 7 6-3 6 3-1-7',
+  list: 'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
+  up: 'm5 12 7-7 7 7M12 5v15',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   back: 'M20 12H4m6-6-6 6 6 6',
   next: 'm9 6 6 6-6 6',
@@ -84,10 +100,35 @@ export const iconButton = (id, name, title) =>
   `<button type="button" class="icon-btn" id="${id}" title="${title}" aria-label="${title}">${icon(name)}</button>`;
 export const link = (target, text, cls = 'action', query = '') =>
   `<a href="${url(target, query)}" class="${cls}">${text}</a>`;
+// Ảnh nền theo phòng, phần chữ và thao tác luôn ở lớp trên.
+const rooms = {
+  'visitor-preview': 'doan-mon',
+  'student-dashboard': 'tam-coc',
+  'student-timeline': 'doan-mon',
+  'student-causality': 'long-bien',
+  'student-quiz': 'van-mieu',
+  'student-submission': 'dai-thanh',
+  'teacher-dashboard': 'van-mieu',
+  'teacher-event-manage': 'thang-tam',
+  'teacher-timeline-build': 'kinh-thanh',
+  'teacher-causality-build': 'long-bien',
+  'teacher-assignment': 'dai-thanh',
+  'admin-dashboard': 'cot-co',
+  'admin-user-management': 'dau-the-ky',
+  'admin-config': 'kinh-thanh',
+  profile: 'mu-cang-chai',
+  notifications: 'ha-noi',
+  settings: 'trang-an',
+};
+export const decoration = (id, cls) =>
+  `<img class="${cls}" src="${asset('images/museum/' + id + '-sm.webp')}" alt="" width="700" height="460" draggable="false">`;
 export const heading = (title, subtitle = '', actions = '', eyebrow = '') =>
-  `<header class="page-heading spread"><div>${eyebrow ? `<p class="overline">${eyebrow}</p>` : ''}<h1>${title}</h1>${subtitle ? `<p>${subtitle}</p>` : ''}</div><div class="actions">${actions}</div></header>`;
+  `<header class="page-heading spread room-banner${page.endsWith('-dashboard') ? ' dashboard-cover' : ''}">
+    ${rooms[page] ? decoration(rooms[page], 'room-photo') : ''}
+    <div class="room-copy">${eyebrow ? `<p class="overline">${eyebrow}</p>` : ''}<h1>${title}</h1>${subtitle ? `<p>${subtitle}</p>` : ''}</div>
+    ${actions ? `<div class="actions room-actions">${actions}</div>` : ''}</header>`;
 export const empty = (message = 'Chưa có dữ liệu.', action = '') =>
-  `<div class="empty">${icon('book', 33)}<p>${esc(message)}</p>${action}</div>`;
+  `<div class="empty"><img class="empty-art" src="${asset('icons/reading.svg')}" width="150" height="79" loading="lazy" alt=""><p>${esc(message)}</p>${action}</div>`;
 export const status = (s) =>
   `<span class="tag ${s === 'graded' || s === 'active' ? 'good' : s === 'revision_requested' || s === 'archived' ? 'warning' : ''}">${esc({ active: 'Đang dùng', archived: 'Đã lưu trữ', submitted: 'Chờ chấm', graded: 'Đã chấm', revision_requested: 'Cần sửa', draft: 'Bản nháp', due: 'Chưa nộp' }[s] || s)}</span>`;
 export function toast(message, isError = false) {
@@ -106,8 +147,17 @@ export function modal(title, content, cls = '') {
   box.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) box.close();
   });
-  box.addEventListener('close', () => box.remove(), { once: true });
+  const notify = () => document.dispatchEvent(new Event('museum-dialog'));
+  box.addEventListener(
+    'close',
+    () => {
+      box.remove();
+      notify();
+    },
+    { once: true }
+  );
   box.showModal();
+  notify();
   return box;
 }
 export function confirmAction(title, text, accept = 'Xác nhận') {
@@ -196,7 +246,9 @@ export function applyPrefs() {
     localStorage.getItem('sk09.theme') ||
     (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   html.dataset.reduce = localStorage.getItem('sk09.reduce') || '0';
-  html.style.fontSize = (Number(localStorage.getItem('sk09.size')) || 100) + '%';
+  const size = Number(localStorage.getItem('sk09.size')) || 100;
+  html.dataset.textSize = size > 100 ? 'large' : 'normal';
+  html.style.fontSize = size + '%';
   if ($('#theme')) $('#theme').innerHTML = icon(html.dataset.theme === 'dark' ? 'sun' : 'moon');
 }
 export function notifications() {
@@ -205,7 +257,15 @@ export function notifications() {
   const items = [];
   const add = (row, text, target, query = '') => {
     const id = row.id + '-' + row.updatedAt;
-    items.push({ id, text, target, query, at: row.updatedAt, read: u.readIds?.includes(id) });
+    items.push({
+      id,
+      text,
+      target,
+      query,
+      event: row.image ? row : byId('events', row.relatedEventId),
+      at: row.updatedAt,
+      read: u.readIds?.includes(id),
+    });
   };
   if (role() === 'student') {
     active('assignments')
@@ -251,6 +311,7 @@ const nav = {
   visitor: [
     ['index', 'Trang chủ'],
     ['visitor-preview', 'Trục thời gian'],
+    ['visitor-preview?view=photos', 'Thư viện'],
     ['index#periods', 'Giai đoạn'],
     ['index#exam', 'Ôn thi THPT'],
   ],
@@ -283,22 +344,29 @@ export function shell() {
   );
   const links = nav[who]
     .map(([key, label]) => {
-      const [name, hash] = key.split('#');
-      return `<a href="${url(name, hash ? '#' + hash : '')}" ${page === key ? 'aria-current="page"' : ''}>${label}</a>`;
+      const [name] = key.split(/[?#]/);
+      const album = page === 'visitor-preview' && ['gallery', 'photos'].includes(param('view'));
+      const currentPage = album ? key.endsWith('?view=photos') : page === key;
+      return `<a href="${url(name, key.slice(name.length))}" ${currentPage ? 'aria-current="page"' : ''}>${label}</a>`;
     })
     .join('');
   $('#site').innerHTML =
-    `<div class="wrap topbar">${brand}<nav id="navigation" aria-label="Điều hướng chính">${links}</nav>
+    `<div class="wrap topbar">${brand}<nav id="navigation" aria-label="Điều hướng chính">${links}${who === 'visitor' ? link('register', 'Đăng ký', 'mobile-register') : ''}</nav>
     <div class="account">${iconButton('theme', 'moon', 'Chuyển sáng hoặc tối')}
     ${
       who === 'visitor'
-        ? link('login', 'Đăng nhập', 'login-link') + link('register', 'Đăng ký', 'action compact')
+        ? link('login', 'Đăng nhập', 'login-link') +
+          link('register', 'Đăng ký ' + icon('external', 15), 'action compact')
         : `<a class="icon-btn bell" aria-label="Thông báo" href="${url('notifications')}">${icon('bell')}${notifications().some((n) => !n.read) ? '<i></i>' : ''}</a>
       <details class="profile-menu"><summary aria-label="Tài khoản"><b>${esc(current().name.split(' ').at(-1).charAt(0))}</b>${icon('down', 15)}</summary><div><strong>${esc(current().name)}</strong><small>${roles[who]}</small>${link(dashboard(), 'Tổng quan', '')}${link('profile', 'Hồ sơ', '')}${link('settings', 'Cài đặt', '')}<button id="logout">Đăng xuất</button></div></details>`
     }
     ${iconButton('nav-open', 'menu', 'Mở điều hướng')}</div></div>`;
   $('#foot').innerHTML =
-    `<div class="wrap spread">${brand}<span>TimeLine · Sử Ký Ngày Nay · CSE122-67ANM01</span><div class="actions">${link('settings', 'Cài đặt', '')}${link(who === 'visitor' ? 'login' : 'profile', who === 'visitor' ? 'Đăng nhập' : 'Hồ sơ', '')}<small>${isRemote() ? 'API' : 'Dữ liệu mẫu'}</small></div></div>`;
+    `<div class="wrap spread">${brand}<span>TimeLine · Sử Ký Ngày Nay · CSE122-67ANM01</span><div class="actions">${link('settings', 'Cài đặt', '')}${link(who === 'visitor' ? 'login' : 'profile', who === 'visitor' ? 'Đăng nhập' : 'Hồ sơ', '')}<button id="credits" type="button">Nguồn ảnh</button><small>${isRemote() ? 'API' : 'Dữ liệu mẫu'}</small></div></div>`;
+  $('#credits').onclick = async () => {
+    const { showCredits } = await import('./modules/photos.js');
+    showCredits();
+  };
   $('#theme').addEventListener('click', () => {
     localStorage.setItem('sk09.theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     applyPrefs();
@@ -307,19 +375,42 @@ export function shell() {
   const menu = $('#nav-open');
   menu.setAttribute('aria-controls', 'navigation');
   menu.setAttribute('aria-expanded', 'false');
-  menu.onclick = () => menu.setAttribute('aria-expanded', String($('#navigation').classList.toggle('open')));
-  $('#navigation').onclick = () => {
-    $('#navigation').classList.remove('open');
-    menu.setAttribute('aria-expanded', 'false');
+  const setMenu = (open) => {
+    $('#navigation').classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.title = open ? 'Đóng điều hướng' : 'Mở điều hướng';
+    menu.setAttribute('aria-label', menu.title);
+    menu.innerHTML = icon(open ? 'close' : 'menu');
   };
+  menu.onclick = (event) => {
+    const open = !$('#navigation').classList.contains('open');
+    setMenu(open);
+    if (open && event.detail === 0) $('#navigation a').focus();
+  };
+  $('#navigation').addEventListener('focusout', (event) => {
+    if (
+      event.relatedTarget &&
+      !$('#navigation').contains(event.relatedTarget) &&
+      event.relatedTarget !== menu
+    )
+      closeMenu();
+  });
+  matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
+  const closeMenu = () => {
+    if ($('#navigation').classList.contains('open')) setMenu(false);
+  };
+  $('#navigation').onclick = closeMenu;
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.profile-menu')) $('.profile-menu')?.removeAttribute('open');
-    if (!e.target.closest('#site')) $('#navigation').onclick();
+    // Đường dẫn gốc còn giữ nút menu sau khi biểu tượng SVG đã được thay.
+    if (!e.composedPath().includes(menu) && !e.composedPath().includes($('#navigation'))) closeMenu();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if ($('#navigation').classList.contains('open')) menu.focus();
+      if ($('.profile-menu[open]')) $('.profile-menu summary').focus();
       $('.profile-menu')?.removeAttribute('open');
-      $('#navigation').onclick();
+      closeMenu();
     }
   });
   if ($('#logout'))
@@ -327,6 +418,7 @@ export function shell() {
       logout();
       go('index');
     };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPrefs);
   if (usingFallback()) toast('Không kết nối được API. Đang dùng dữ liệu lưu trên máy.', true);
   applyPrefs();
 }

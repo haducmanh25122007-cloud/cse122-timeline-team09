@@ -1,3 +1,4 @@
+import { photo } from './photos.js';
 import { db, active, getBase, setBase, simulation, setSimulation, restore, save } from '../api.js';
 import {
   login,
@@ -18,6 +19,7 @@ import {
   esc,
   link,
   icon,
+  pic,
   go,
   heading,
   input,
@@ -26,7 +28,6 @@ import {
   submit,
   toast,
   param,
-  asset,
   empty,
   notifications,
   date,
@@ -96,7 +97,12 @@ function afterLogin() {
   else go(dashboard());
 }
 function authPage(main, title, details, html) {
-  main.innerHTML = `<div class="auth-page"><aside class="auth-art"><img src="${asset('images/heritage.svg')}" width="1000" height="600" alt="Minh họa cổng thành bên sông"><div><span>TimeLine · Sử Ký Số</span><h2>Mỗi dấu mốc,<br>một câu chuyện.</h2></div></aside>
+  const [id, location, caption] = {
+    login: ['ngo-mon', 'Ngọ Môn · Huế', 'Mỗi dấu mốc,<br>một câu chuyện.'],
+    register: ['thung-nham', 'Thung Nham · Ninh Bình', 'Bắt đầu hành trình<br>khám phá lịch sử.'],
+    'forgot-password': ['ha-long', 'Vịnh Hạ Long · Quảng Ninh', 'Trở lại<br>phòng học của bạn.'],
+  }[page];
+  main.innerHTML = `<div class="auth-page"><aside class="auth-art">${photo(id, 'auth-picture', true, true)}<div><span>${icon('pin', 16)} ${location}</span><h2>${caption}</h2></div></aside>
   <section class="stack"><div><h1>${title}</h1><p>${details}</p></div>${html}</section></div>`;
   if ($('form')) validateFields($('form'));
 }
@@ -310,7 +316,7 @@ function inbox(main) {
       list
         .map(
           (n) =>
-            `<article class="row-item"><div>${link(n.target, esc(n.text), n.read ? 'muted' : 'text-link', n.query)}<small>${date(n.at)}</small></div>${n.read ? '<small>Đã đọc</small>' : `<button class="chip" data-read="${esc(n.id)}">Đánh dấu đã đọc</button>`}</article>`
+            `<article class="row-item message${n.read ? ' is-read' : ''}"><div class="with-thumb">${n.event ? pic(n.event, 'thumb') : `<span class="message-icon">${icon('book')}</span>`}<div>${link(n.target, esc(n.text), n.read ? 'muted' : 'text-link', n.query)}<small>${date(n.at)}</small></div></div>${n.read ? '<small>Đã đọc</small>' : `<button class="chip" data-read="${esc(n.id)}">Đánh dấu đã đọc</button>`}</article>`
         )
         .join('') || empty('Không còn thông báo.');
     $$('[data-read]').forEach((b) => (b.onclick = () => mark([b.dataset.read])));
@@ -330,5 +336,5 @@ export function render(main) {
   };
   if (views[page]) return views[page](main);
   const forbidden = page === '403';
-  main.innerHTML = `<section class="lost stack"><p class="seal">${forbidden ? '403' : '404'}</p><h1>${forbidden ? 'Bạn chưa có quyền truy cập' : 'Trang này đã lạc khỏi dòng thời gian'}</h1><p>${forbidden ? 'Hãy quay lại không gian của bạn hoặc đổi tài khoản.' : 'Kiểm tra lại đường dẫn hoặc tiếp tục khám phá bảo tàng.'}</p><div class="actions">${link(dashboard(), 'Về trang chính')}${link(forbidden ? 'login' : 'visitor-preview', forbidden ? 'Đổi tài khoản' : 'Xem trục thời gian', 'soft')}</div></section>`;
+  main.innerHTML = `<section class="lost stack">${photo(forbidden ? 'doan-mon' : 'ha-long', 'lost-back', true, true)}<p class="seal">${forbidden ? '403' : '404'}</p><h1>${forbidden ? 'Bạn chưa có quyền truy cập' : 'Trang này đã lạc khỏi dòng thời gian'}</h1><p>${forbidden ? 'Hãy quay lại không gian của bạn hoặc đổi tài khoản.' : 'Kiểm tra lại đường dẫn hoặc tiếp tục khám phá bảo tàng.'}</p><div class="actions">${link(dashboard(), 'Về trang chính')}${link(forbidden ? 'login' : 'visitor-preview', forbidden ? 'Đổi tài khoản' : 'Xem trục thời gian', 'soft')}</div></section>`;
 }

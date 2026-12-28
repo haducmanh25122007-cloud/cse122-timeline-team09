@@ -6,11 +6,11 @@ Mỗi hàng dẫn đến mã HTML và hai ảnh chụp thật. Để thao tác t
 
 | STT | Quyền · phụ trách | Tên và tệp mã nguồn | Cách kiểm tra | Ảnh theo chiều rộng (px) |
 | ---: | --- | --- | --- | --- |
-| 1 | Khách · SV1 | **Trang chủ**<br>[`index.html`](../index.html) | Bốn giai đoạn, các năm nổi bật, thử câu hỏi và xem phản hồi. | [1440](../design/mockups/index-1440-light.jpg) · [390](../design/mockups/index-390-light.jpg) |
-| 2 | Khách · SV1 | **Trục công khai**<br>[`pages/visitor-preview.html`](../pages/visitor-preview.html) | Tìm mốc theo tên, năm hoặc nhân vật. Xoay dọc, chọn năm rồi mở hồ sơ. | [1440](../design/mockups/visitor-preview-1440-light.jpg) · [390](../design/mockups/visitor-preview-390-light.jpg) |
+| 1 | Khách · SV1 | **Trang chủ**<br>[`index.html`](../index.html) | Dừng cảnh, mở hành trình, chọn năm 1954, kéo thanh so sánh và thử câu hỏi. | [1440](../design/mockups/index-1440-light.jpg) · [390](../design/mockups/index-390-light.jpg) |
+| 2 | Khách · SV1 | **Trục công khai**<br>[`pages/visitor-preview.html`](../pages/visitor-preview.html) | Tìm mốc, xoay dọc, mở hồ sơ, chuyển sang thư viện tranh hoặc thư viện ảnh. | [1440](../design/mockups/visitor-preview-1440-light.jpg) · [390](../design/mockups/visitor-preview-390-light.jpg) |
 | 3 | Khách · SV1 | **Đăng ký**<br>[`pages/register.html`](../pages/register.html) | Thử email trùng, xác nhận mật khẩu, chọn lớp và một trong hai vai trò học tập. | [1440](../design/mockups/register-1440-light.jpg) · [390](../design/mockups/register-390-light.jpg) |
 | 4 | Học sinh · SV1 | **Góc học tập**<br>[`pages/student-dashboard.html`](../pages/student-dashboard.html) | Xem tiến độ từng giai đoạn, điểm trung bình, bài cần làm, lịch sử và ghi chú. | [1440](../design/mockups/student-dashboard-1440-light.jpg) · [390](../design/mockups/student-dashboard-390-light.jpg) |
-| 5 | Học sinh · SV1 | **Trục và thư viện tranh**<br>[`pages/student-timeline.html`](../pages/student-timeline.html) | Lọc, thu phóng, đánh dấu đã học, dùng AI-1, mở tranh và chuyển bằng phím mũi tên. | [1440](../design/mockups/student-timeline-1440-light.jpg) · [390](../design/mockups/student-timeline-390-light.jpg) |
+| 5 | Học sinh · SV1 | **Trục, tranh và ảnh**<br>[`pages/student-timeline.html`](../pages/student-timeline.html) | Lọc, thu phóng, đánh dấu đã học, dùng AI-1, mở tranh và chuyển bằng phím mũi tên. | [1440](../design/mockups/student-timeline-1440-light.jpg) · [390](../design/mockups/student-timeline-390-light.jpg) |
 | 6 | Học sinh · SV1 | **Sơ đồ nhân quả**<br>[`pages/student-causality.html`](../pages/student-causality.html) | Phóng, kéo, chọn mốc và nhãn, xem hai chiều, chạy từng bước và dùng AI-2. | [1440](../design/mockups/student-causality-1440-light.jpg) · [390](../design/mockups/student-causality-390-light.jpg) |
 | 7 | Học sinh · SV1 | **Ôn thi THPT**<br>[`pages/student-quiz.html`](../pages/student-quiz.html) | Thi 0801, luyện theo năm hoặc chủ đề, ôn câu sai và xem lời giải gắn với mốc. | [1440](../design/mockups/student-quiz-1440-light.jpg) · [390](../design/mockups/student-quiz-390-light.jpg) |
 | 8 | Học sinh · SV1 | **Bài tập của tôi**<br>[`pages/student-submission.html`](../pages/student-submission.html) | Soạn, đếm từ, lưu nháp, nộp, nhận yêu cầu sửa hoặc xem điểm và nhận xét. | [1440](../design/mockups/student-submission-1440-light.jpg) · [390](../design/mockups/student-submission-390-light.jpg) |
@@ -30,12 +30,23 @@ Mỗi hàng dẫn đến mã HTML và hai ảnh chụp thật. Để thao tác t
 | 22 | Dùng chung · SV3 | **Sai vai trò**<br>[`pages/403.html`](../pages/403.html) | Dùng tài khoản học sinh mở URL quản trị, quay về đúng bảng học tập. | [1440](../design/mockups/403-1440-light.jpg) · [390](../design/mockups/403-390-light.jpg) |
 | 23 | Dùng chung · SV3 | **Không tìm thấy**<br>[`pages/404.html`](../pages/404.html) | Chuyển về trang chính hoặc xem trục khi đường dẫn không tồn tại. | [1440](../design/mockups/404-1440-light.jpg) · [390](../design/mockups/404-390-light.jpg) |
 
+## Các trạng thái trưng bày
+
+| Thao tác | Máy tính | Điện thoại |
+| --- | --- | --- |
+| Mở hành trình | [1954](../design/mockups/tour-1440-flow.jpg) | [1945](../design/mockups/tour-390-flow.jpg) |
+| Kéo thanh đối chiếu | [Điện Biên Phủ](../design/mockups/comparison-1440-flow.jpg) | [Tháng Tám](../design/mockups/comparison-390-flow.jpg) |
+| Mở ảnh | [Ngọ Môn](../design/mockups/photo-view-1440-flow.jpg) | [Thung Nham](../design/mockups/photo-view-390-flow.jpg) |
+
 ## Liên kết có tham số
 
 Các đường dẫn dưới đây tính từ thư mục gốc. Mở sau khi chọn đúng vai trò ở trang đăng nhập.
 
 | Đích | Tác dụng |
 | --- | --- |
+| `index.html#milestones` | Đến thanh năm và khung đối chiếu |
+| `pages/visitor-preview.html?view=photos` | Mở [thư viện ảnh công khai](../design/mockups/photos-1440-flow.jpg) |
+| `pages/student-timeline.html?view=photos` | Mở thư viện ảnh trong phòng học |
 | `pages/visitor-preview.html?period=p2` | Lọc sự kiện Việt Nam 1945–1954 |
 | `pages/student-timeline.html?event=e16` | Mở hồ sơ Điện Biên Phủ |
 | `pages/student-timeline.html?view=gallery` | Hiện thư viện tranh |

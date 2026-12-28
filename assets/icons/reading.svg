@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="96" viewBox="0 0 180 96">
+  <title>Trang sách mở dưới mặt trời</title>
+  <circle cx="91" cy="43" r="38" fill="#dca242" opacity=".17"/>
+  <circle cx="91" cy="36" r="19" fill="#c66540"/>
+  <path d="M18 60 48 39 62 46 78 37 102 53 127 29 165 60" fill="#9c8970" opacity=".55"/>
+  <path d="m17 63 26-11 26 7 32-15 29 12 16-10 24 17" fill="#365750"/>
+  <path d="M9 70h162M35 76h110M20 40h26m85-21h17M29 31h25" stroke="#c69214" stroke-linecap="round"/>
+  <g stroke="#71302b" stroke-width="2" stroke-linejoin="round"><path d="M46 57h88v28H46z" fill="#a42c28"/><path d="M90 58Q73 46 51 51v28q24-4 39 6 15-10 39-6V51Q107 46 90 58Z" fill="#fff1d2"/><path d="M90 58v27"/></g>
+  <path d="M58 58q14-2 25 4m-25 3q14-2 25 4m-25 3q14-2 25 4m14-14q10-6 25-4m-25 11q10-6 25-4m-25 11q10-6 25-4" fill="none" stroke="#b78849"/>
+</svg>

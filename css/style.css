@@ -720,106 +720,6 @@ body:has(dialog[open]) {
 }
 
 /* Không gian trưng bày và phòng đọc */
-.hero {
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  background: var(--paper);
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url('../assets/icons/dong-son.svg') no-repeat -230px center / 600px;
-  opacity: 0.075;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.42;
-  background: url('../assets/images/grain.png');
-  pointer-events: none;
-}
-.hero-art {
-  position: absolute;
-  inset: 0 0 0 40%;
-  z-index: -2;
-  mask-image: linear-gradient(90deg, transparent, #000 32%);
-}
-.hero-art img {
-  width: 100%;
-  height: 100%;
-  object-position: 55% center;
-}
-[data-theme='dark'] .hero-art {
-  filter: brightness(0.77);
-}
-.hero-inner {
-  min-height: clamp(470px, 37vw, 600px);
-  display: flex;
-  align-items: center;
-  padding-block: 48px;
-}
-.hero-text {
-  width: 53%;
-}
-.hero h1 {
-  font-size: clamp(2.6rem, 4.55vw, 4.55rem);
-  line-height: 1.26;
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  text-wrap: initial;
-}
-.hero em {
-  font-style: normal;
-  color: var(--accent);
-}
-.hero .overline {
-  margin-bottom: 18px;
-  font-size: 0.81rem;
-  letter-spacing: 0.14em;
-}
-.lead-in {
-  max-width: 485px;
-  line-height: 1.75;
-  margin-block: 20px 30px;
-  font-size: 1.06rem;
-}
-.hero .actions {
-  gap: 14px;
-}
-.hero .actions > * {
-  min-height: 52px;
-  padding-inline: 22px;
-}
-.hero .soft {
-  background: var(--paper);
-  border-color: color-mix(in srgb, var(--ink) 35%, var(--line));
-}
-.home-track {
-  background: #751d20;
-  color: #fff3d8;
-  border-block: 1px solid #812527;
-}
-.home-track .wrap {
-  display: flex;
-  align-items: center;
-  height: 82px;
-}
-.home-track .wrap > span {
-  font: 700 1.03rem var(--serif);
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-right: 4%;
-}
-.home-track .ico {
-  color: var(--shine);
-}
-.home-track a,
 .mini-map button {
   flex: 1;
   display: grid;
@@ -828,7 +728,6 @@ body:has(dialog[open]) {
   position: relative;
   font: 700 1rem var(--serif);
 }
-.home-track a::before,
 .mini-map button::before {
   content: '';
   position: absolute;
@@ -838,7 +737,6 @@ body:has(dialog[open]) {
   height: 1px;
   background: #f2cc805e;
 }
-.home-track i,
 .mini-map i,
 .milestone > i {
   display: block;
@@ -848,20 +746,6 @@ body:has(dialog[open]) {
   background: #751d20;
   border-radius: 50%;
   position: relative;
-}
-.home-track a:hover,
-.home-track a:focus-visible {
-  color: var(--shine);
-}
-.home-track a:hover i,
-.home-track a:nth-child(3) i {
-  background: var(--shine);
-  box-shadow:
-    0 0 0 5px #ffdc752c,
-    0 0 16px #ffcc4c;
-}
-.period-section {
-  padding-block: 46px 70px;
 }
 .section-intro {
   margin-bottom: 24px;

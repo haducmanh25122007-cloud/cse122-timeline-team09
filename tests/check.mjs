@@ -35,6 +35,7 @@ const has = (table, id) =>
 for (const e of db.events) {
   has('periods', e.periodId);
   assert(fs.existsSync('assets/images/' + e.image) && e.detail && e.summary && e.figures && e.meaning);
+  assert(fs.existsSync('assets/images/thumbs/' + e.image.replace('.svg', '.webp')), e.image);
 }
 for (const t of db.timelines) t.eventIds.forEach((id) => has('events', id));
 for (const link of db.causalityLinks) {

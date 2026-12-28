@@ -11,4 +11,4 @@ https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/
 Hệ thống thiết kế và ảnh chụp
 https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/tree/main/design
 
-Để chỉnh sửa, kéo tệp figma-kit.svg vào một trang thiết kế trống. Dùng Merriweather và Be Vietnam Pro cho mẫu chữ. Thư mục mockups/ chứa ảnh tham chiếu của 23 màn hình.
+Để chỉnh sửa, kéo tệp figma-kit.svg vào một trang thiết kế trống. Dùng Playfair Display, Merriweather và Be Vietnam Pro cho mẫu chữ. Các nhóm panorama, typography, palette, source-comparison và tour-controls có thể chỉnh sửa riêng. Ảnh nhúng giữ quyền sử dụng nêu trong docs/photo-credits.md. Thư mục mockups/ chứa 72 ảnh chụp của 23 màn hình và các trạng thái tương tác.

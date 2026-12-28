@@ -11,6 +11,7 @@ const files = [
   'docs/ai-usage-report.md',
   'docs/obs-video-script-guide.md',
   'docs/exam-sources.md',
+  'docs/photo-credits.md',
   'docs/qa-report.md',
 ];
 let count = 0;
@@ -32,6 +33,23 @@ for (const file of ['index.html', ...fs.readdirSync('pages').filter((f) => f.end
     assert(screens.includes(image) && fs.statSync(image).size > 1024, image);
   }
 }
+const kit = fs.readFileSync('design/figma-kit.svg', 'utf8');
+for (const id of ['panorama', 'typography', 'palette', 'source-comparison', 'tour-controls']) {
+  assert(kit.includes('id="' + id + '"'), id);
+}
+const gallery = fs.readdirSync('design/mockups').filter((name) => name.endsWith('.jpg'));
+const report = fs.readFileSync('docs/qa-report.md', 'utf8');
+assert(report.includes('bộ ' + gallery.length + ' ảnh'));
+assert(fs.existsSync('favicon.ico'));
+for (const file of gallery) assert(fs.statSync('design/mockups/' + file).size > 1024, file);
 assert(fs.existsSync('design/figma-link.txt'));
-assert(fs.readFileSync('design/figma-kit.svg', 'utf8').includes('<svg'));
-console.log('PASS • ' + files.length + ' tài liệu, ' + count + ' liên kết nội bộ và 23 cặp ảnh màn hình.');
+assert(kit.includes('<svg'));
+console.log(
+  'PASS • ' +
+    files.length +
+    ' tài liệu, ' +
+    count +
+    ' liên kết nội bộ, 23 cặp ảnh màn hình và ' +
+    gallery.length +
+    ' ảnh tổng cộng.'
+);

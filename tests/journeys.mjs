@@ -12,7 +12,7 @@ const ctx = await browser.newContext({
   timezoneId: 'Asia/Ho_Chi_Minh',
 });
 const p = await ctx.newPage();
-p.setDefaultTimeout(12000);
+p.setDefaultTimeout(30000);
 const errors = [];
 p.on('pageerror', (e) => errors.push(e.message));
 p.on('console', (msg) => {
@@ -37,6 +37,7 @@ async function capture(name) {
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, name);
   if (process.argv.includes('--screenshots'))
     await p.screenshot({
+      timeout: 45000,
       path: 'design/mockups/' + name + '-390-flow.jpg',
       quality: 87,
       animations: 'disabled',

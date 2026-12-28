@@ -1,3 +1,4 @@
+import { revealSections } from './modules/motion.js';
 import { init, simulation, setSimulation, wait, restore } from './api.js';
 import { allowed, role } from './auth.js';
 import { $, shell, page, url, applyPrefs, empty, esc, toast, confirmAction } from './ui.js';
@@ -37,6 +38,7 @@ async function start() {
     const name = modules[page] || (['teacher', 'admin'].includes(group) ? group : 'common-pages');
     const { render } = await import(`./modules/${name}.js`);
     await render(main);
+    revealSections(main);
     main.dataset.ready = 'true';
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } catch (err) {
