@@ -41,10 +41,12 @@ Kiểm tra bổ sung dùng cỡ chữ 120% ở 320, 375, 568, 768, 961, 1101 và
 
 ## Lỗi phát hiện trong quá trình kiểm tra
 
+- Trên mạng chậm, tiêu đề và ảnh đầu trang từng phải chờ dữ liệu, khiến chân trang xuất hiện rồi dịch xuống. Hai lớp ảnh và tiêu đề nay nằm ngay trong HTML. Bài thử giữ phản hồi dữ liệu, kiểm tra ảnh Ngọ Môn đã giải mã và vị trí tiêu đề vẫn ổn định sau khi mở các nút điều khiển.
+- Khi xem ảnh lớn, thư viện dùng ảnh thu nhỏ trong lúc chờ. Bài thử giữ phản hồi ảnh Điện Biên Phủ, kiểm tra bản xem trước rồi đối chiếu chiều rộng thực của ảnh sau khi tải xong.
+- Bài đo cũ mở trang chủ hai lần liền, làm Chrome hủy những ảnh đang tải ở lượt đầu. Ma trận nay đo thẳng lần truy cập đầu trong hồ sơ trống và vẫn ghi nhận tất cả yêu cầu mạng thất bại.
 - Nhấp vào nét SVG của menu di động từng khiến nút mở rồi đóng ngay. Dùng đường dẫn sự kiện ban đầu và thử bằng chuột, chạm, Enter và Escape. Kiểm tra riêng trường hợp đóng hộp ảnh bằng chuột để tiếp tục phát và Escape để giữ cảnh khi điều hướng bằng phím.
 - Chrome gặp lỗi chụp khi phải dựng đồng thời nhiều tranh SVG ở kích thước nhỏ. Các thẻ và nút đồ thị nay tải bản WebP. Trình xem lớn giữ nguyên SVG. Tách thời gian chờ chụp ảnh khỏi thao tác.
 - Bộ lọc hẹp cắt chữ và số thứ tự cảnh xuống hai dòng. Rút gọn nhãn mặc định và giữ số cảnh trên cùng dòng.
-
 - Lớp nhãn trùng tên với Bootstrap làm chữ bị cắt. Đổi tên thành `check-label` và kiểm tra kích thước thật của nhãn sau khi tải phông.
 - Khi chọn giảm chuyển động, lệnh cuộn bằng JavaScript vẫn chạy hiệu ứng. Điều chỉnh hành vi theo cả tùy chọn cá nhân và hệ thống, kiểm tra mốc được căn giữa khi xoay dọc.
 - Sơ đồ tất cả sự kiện chưa vừa khung điện thoại do giới hạn thu nhỏ ban đầu. Cho phép theo tỉ lệ của chính vùng nhìn và kiểm tra cả hai chiều.

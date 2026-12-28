@@ -2,7 +2,7 @@ import { guidedTour } from './tour.js';
 import { active } from '../api.js';
 import { role } from '../auth.js';
 import { $, $$, url, link, pic, icon, iconButton, esc, events, scrollBehavior } from '../ui.js';
-import { photo, photoCard, photoPath, viewPhoto, photoIds, bindAlbum, swipe, eventPhotos } from './photos.js';
+import { photo, photoCard, viewPhoto, photoIds, bindAlbum, swipe, eventPhotos } from './photos.js';
 import { photos } from './photo-data.js';
 
 const scenes = ['ngo-mon', 'ha-long', 'ho-guom', 'thung-nham'];
@@ -24,31 +24,22 @@ const gallery = [
 ];
 const two = (n) => String(n).padStart(2, '0');
 
-function cover(timeline) {
-  return `<section class="panorama" data-scene="0" aria-label="Khám phá di sản Việt Nam" aria-roledescription="Trình chiếu">
-    <div class="scenery" aria-hidden="true">
-      <div class="scene selected" data-scene="0">
-        <img class="mountain" src="${photoPath('thung-nham')}" width="2080" height="1381" fetchpriority="high" alt="" draggable="false">
-        <div class="halo"></div><img class="gate" src="${photoPath('ngo-mon-cut')}" width="1800" height="1094" fetchpriority="high" alt="" draggable="false">
-      </div>
-      ${scenes
-        .slice(1)
-        .map((key, i) => `<div class="scene" data-scene="${i + 1}"></div>`)
-        .join('')}
-      <div class="ambient">${Array.from({ length: 18 }, (_, i) => `<i style="left:${(27 + i * 31) % 98}%;top:${(35 + i * 47) % 96}%;animation-delay:-${i * 1.43}s;animation-duration:${10 + (i % 8)}s"></i>`).join('')}</div>
-    </div>
-    <div class="wrap panorama-inner"><div class="intro-copy">
-      <p class="eyebrow"><span></span>Bảo tàng lịch sử tương tác</p>
-      <h1>Dòng chảy<br>lịch sử <em>Việt Nam</em></h1>
-      <p class="intro-text">Khám phá lịch sử Việt Nam và thế giới qua ảnh tư liệu, tranh minh họa và sơ đồ nhân quả.</p>
-      <div class="actions intro-actions">${link(timeline, 'Khám phá trục thời gian ' + icon('arrow', 20), 'gold-btn')}<button class="tour-link" type="button"><span>${icon('play', 17)}</span> Xem hành trình</button></div>
-    </div>
-    <div class="scene-footer"><div class="scene-controls" role="group" aria-label="Chuyển cảnh">
+// Cảnh mở đầu đã có trong HTML. Chỉ thêm nút điều khiển khi dữ liệu sẵn sàng.
+function completeCover(timeline) {
+  $('.scenery').insertAdjacentHTML(
+    'beforeend',
+    `${scenes
+      .slice(1)
+      .map((_, i) => `<div class="scene" data-scene="${i + 1}"></div>`)
+      .join('')}
+      <div class="ambient">${Array.from({ length: 18 }, (_, i) => `<i style="left:${(27 + i * 31) % 98}%;top:${(35 + i * 47) % 96}%;animation-delay:-${i * 1.43}s;animation-duration:${10 + (i % 8)}s"></i>`).join('')}</div>`
+  );
+  $('.intro-actions').innerHTML = `${link(timeline, 'Khám phá trục thời gian ' + icon('arrow', 20), 'gold-btn')}<button class="tour-link" type="button"><span>${icon('play', 17)}</span> Xem hành trình</button>`;
+  $('.scene-footer').innerHTML = `<div class="scene-controls" role="group" aria-label="Chuyển cảnh">
       ${iconButton('scene-prev', 'prev', 'Cảnh trước')}${iconButton('scene-next', 'next', 'Cảnh sau')}
       <span id="scene-number">01</span><span class="scene-progress"><span></span></span><span>${two(scenes.length)}</span>
       ${iconButton('scene-play', 'pause', 'Tạm dừng chuyển cảnh')}
-    </div><button id="scene-info" class="scene-location" title="Xem ảnh gốc và nguồn">${icon('pin', 18)}<span>Ngọ Môn, Huế</span>${icon('external', 15)}</button></div></div>
-  </section>`;
+    </div><button id="scene-info" class="scene-location" title="Xem ảnh gốc và nguồn">${icon('pin', 18)}<span>Ngọ Môn, Huế</span>${icon('external', 15)}</button>`;
 }
 function controlScenes(stops, timeline) {
   const host = $('.panorama'),
@@ -252,9 +243,9 @@ export function render(main) {
   const rows = events();
   const bank = active('quizQuestions');
   const q = bank.find((q) => q.id === 'q25-11') || bank.find((q) => q.type === 'mcq');
-  main.className = 'home';
-  main.innerHTML =
-    cover(timeline) +
+  completeCover(timeline);
+  main.insertAdjacentHTML(
+    'beforeend',
     `<section class="wrap period-section" id="periods">
     <div class="spread section-intro"><h2>Giai đoạn nổi bật</h2>${link(timeline, 'Xem tất cả ' + icon('arrow', 18), 'text-link')}</div>
     <div class="chapters">${
@@ -270,7 +261,8 @@ export function render(main) {
   <section class="wrap album-section" id="collection"><div class="spread section-intro"><h2>Việt Nam qua ống kính</h2>
     <div class="actions">${link(timeline, 'Xem ' + photoIds.length + ' ảnh ' + icon('arrow', 18), 'text-link', '?view=photos')}${iconButton('album-prev', 'prev', 'Cuộn về ảnh trước')}${iconButton('album-next', 'next', 'Cuộn tới ảnh sau')}</div></div>
     <div class="album-strip">${gallery.map(photoCard).join('')}</div></section>` +
-    sample(q);
+    sample(q)
+  );
   const stops = ['e09', 'e11', 'e16', 'e21', 'e23', 'e26', 'e27']
     .map((id) => rows.find((e) => e.id === id))
     .filter(Boolean);

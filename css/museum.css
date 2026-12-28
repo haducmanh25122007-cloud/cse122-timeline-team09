@@ -77,6 +77,7 @@ body[data-page='index']:has(.home) #site {
 }
 .home {
   --gold-light: #f2cc83;
+  min-height: 100svh;
 }
 body:has(.home) .topbar {
   min-height: 85px;
@@ -340,6 +341,24 @@ body:has(.home) .account .icon-btn:hover {
   margin: 21px 0 29px;
   color: #fff8ed;
   text-wrap: pretty;
+}
+.intro-actions .loader {
+  width: 26px;
+  height: 26px;
+  border-width: 2px;
+  border-color: #fff4db4d;
+  border-top-color: var(--gold-light);
+}
+.intro-actions:has(.loader) {
+  min-height: 52px;
+}
+@media (scripting: none) {
+  .intro-actions .loader {
+    display: none;
+  }
+}
+.scene-footer:empty {
+  min-height: 40px;
 }
 .intro-actions {
   gap: 26px;
@@ -788,6 +807,9 @@ body:has(.home) .account .icon-btn:hover {
   }
 }
 @media (max-width: 680px) {
+  .intro-actions:has(.loader) {
+    min-height: 44px;
+  }
   .brand {
     font-size: 1.23rem;
     gap: 8px;
