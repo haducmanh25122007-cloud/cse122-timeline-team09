@@ -16,6 +16,7 @@
   --warn: #b86b11;
   --error: #b42318;
   --serif: 'Merriweather', Georgia, serif;
+  --display: 'Playfair Display', 'Merriweather', Georgia, serif;
   --sans: 'Be Vietnam Pro', system-ui, sans-serif;
   --shadow: 0 12px 38px #33230a0d;
   --gutter: clamp(18px, 5.6vw, 100px);

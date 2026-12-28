@@ -4,6 +4,7 @@ import {
   $,
   $$,
   esc,
+  pic,
   heading,
   link,
   textarea,
@@ -38,7 +39,7 @@ export function render(main) {
       work
         .map(
           (a) =>
-            `<button class="work-choice ${a.id === selected.id ? 'selected' : ''}" data-work="${a.id}"><strong>${esc(a.title)}</strong><div class="spread"><small>${date(a.due)}</small>${status(find(a.id)?.status || (localStorage.getItem(draftKey(a.id)) ? 'draft' : 'due'))}</div></button>`
+            `<button class="work-choice ${a.id === selected.id ? 'selected' : ''}" data-work="${a.id}"><span class="with-thumb">${byId('events', a.relatedEventId) ? pic(byId('events', a.relatedEventId), 'thumb') : ''}<strong>${esc(a.title)}</strong></span><div class="spread"><small>${date(a.due)}</small>${status(find(a.id)?.status || (localStorage.getItem(draftKey(a.id)) ? 'draft' : 'due'))}</div></button>`
         )
         .join('') || empty('Chưa có bài tập.');
     $$('[data-work]').forEach(

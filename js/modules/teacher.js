@@ -8,6 +8,7 @@ import {
   heading,
   link,
   icon,
+  pic,
   events,
   input,
   textarea,
@@ -110,7 +111,7 @@ function builder(main) {
     list.innerHTML = db.timelines
       .map(
         (t) =>
-          `<div class="row-item"><div><strong>${esc(t.title)}</strong><small>${t.eventIds.length} mốc · ${t.status === 'active' ? 'Đang dùng' : 'Đã lưu trữ'}</small></div>${actionsFor(t)}</div>`
+          `<div class="row-item"><div class="with-thumb">${t.eventIds.length && byId('events', t.eventIds[0]) ? pic(byId('events', t.eventIds[0]), 'thumb') : ''}<div><strong>${esc(t.title)}</strong><small>${t.eventIds.length} mốc · ${t.status === 'active' ? 'Đang dùng' : 'Đã lưu trữ'}</small></div></div>${actionsFor(t)}</div>`
       )
       .join('');
     bindActions(list, 'timelines', edit, () => {

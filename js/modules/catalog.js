@@ -5,6 +5,7 @@ import {
   esc,
   norm,
   icon,
+  pic,
   empty,
   input,
   select,
@@ -73,7 +74,7 @@ export function bindActions(host, name, edit, refresh) {
 }
 export function catalog(host, name = 'events') {
   const isEvent = name === 'events';
-  host.innerHTML = `<div class="stack"><div class="filters">${input('find', 'Tìm kiếm', '', 'placeholder="Nhập từ khóa…"', 'search')}
+  host.innerHTML = `<div class="stack"><div class="filters">${input('find', 'Tìm kiếm', '', 'placeholder="Từ khóa…"', 'search')}
     ${isEvent ? select('filter-period', 'Giai đoạn', opt('', 'Tất cả') + options(db.periods)) : ''}
     ${select('filter-state', 'Trạng thái', opt('', 'Tất cả') + opt('active', 'Đang dùng') + opt('archived', 'Đã lưu trữ'))}
     <button class="action" id="add-record">${icon('plus', 18)} Thêm ${isEvent ? 'sự kiện' : 'giai đoạn'}</button></div>
@@ -94,7 +95,7 @@ export function catalog(host, name = 'events') {
       (rows
         .map(
           (row) =>
-            `<article class="row-item"><div><strong>${isEvent ? row.year + ' · ' : ''}${esc(row.title)}</strong><small>${isEvent ? esc(periodName(row.periodId) + ' · ' + row.type) : esc(row.start + '–' + row.end + ' · ' + row.topic)}</small></div>${status(row.status)}${actionsFor(row)}</article>`
+            `<article class="row-item"><div class="with-thumb">${isEvent ? pic(row, 'thumb') : `<span class="topic-icon">${icon('book')}</span>`}<div><strong>${isEvent ? row.year + ' · ' : ''}${esc(row.title)}</strong><small>${isEvent ? esc(periodName(row.periodId) + ' · ' + row.type) : esc(row.start + '–' + row.end + ' · ' + row.topic)}</small></div></div>${status(row.status)}${actionsFor(row)}</article>`
         )
         .join('') || empty('Không tìm thấy bản ghi.'));
     bindActions(list, name, edit, draw);

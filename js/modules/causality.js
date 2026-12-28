@@ -9,6 +9,8 @@ import {
   options,
   iconButton,
   icon,
+  pic,
+  artwork,
   esc,
   param,
   empty,
@@ -151,7 +153,7 @@ export function graph(host, config = {}) {
     $('#trace-status', host).textContent = step || `${before.size} mốc trước · ${after.size} mốc sau`;
     const focus = byId('events', id);
     const adjacent = edges.filter((l) => l.fromEventId === id || l.toEventId === id);
-    screen.innerHTML = `<section class="graph-details stack"><div class="spread"><h3>${focus.year} · ${esc(focus.title)}</h3>${teacher ? '' : link('student-timeline', 'Xem chi tiết ' + icon('arrow', 16), 'text-link small', '?event=' + id)}</div>
+    screen.innerHTML = `<section class="graph-details stack"><div class="spread"><div class="with-thumb">${pic(focus, 'thumb')}<h3>${focus.year} · ${esc(focus.title)}</h3></div>${teacher ? '' : link('student-timeline', 'Xem chi tiết ' + icon('arrow', 16), 'text-link small', '?event=' + id)}</div>
       <p>${esc(focus.meaning)}</p><div class="grid">${adjacent.map((l) => `<article class="note"><strong>${esc(l.label)} · ${esc(eventName(l.fromEventId))} → ${esc(eventName(l.toEventId))}</strong><p>${esc(l.explanation)}</p></article>`).join('') || '<p>Mốc này chưa có quan hệ trong chuyên đề. Chọn tất cả sự kiện để xem thêm.</p>'}</div></section>`;
     config.onSelect?.(selected);
   }
@@ -219,7 +221,7 @@ export function graph(host, config = {}) {
           }
         }
         const label = l.label.length > 23 ? l.label.slice(0, 21) + '…' : l.label;
-        return `<g class="edge" data-edge="${i}" tabindex="0" role="button" aria-label="${esc(l.label)}"><title>${esc(l.label)}</title><path d="${path}" marker-end="url(#tip)"/><rect x="${x - 79}" y="${y - 13}" width="158" height="26" rx="10"/><text x="${x}" y="${y + 4}">${esc(label)}</text></g>`;
+        return `<g class="edge" data-edge="${i}" tabindex="0" role="button" aria-label="${esc(l.label)}"><title>${esc(l.label)}</title><path d="${path}" marker-end="url(#tip)"/><path class="trace-path" d="${path}" pathLength="1"/><rect x="${x - 79}" y="${y - 13}" width="158" height="26" rx="10"/><text x="${x}" y="${y + 4}">${esc(label)}</text></g>`;
       })
       .join('');
     const nodes = rows
@@ -228,6 +230,7 @@ export function graph(host, config = {}) {
         const color = byId('periods', e.periodId)?.color;
         return `<g role="button" class="node" tabindex="0" transform="translate(${x} ${y})" data-node="${e.id}" aria-label="${esc(e.title)}">
         <rect width="210" height="102" rx="14"/><rect x="12" y="11" width="60" height="25" rx="7" fill="${/^#[a-f\d]{6}$/i.test(color) ? color : '#1d3557'}"/>
+        <image x="128" y="8" width="70" height="30" preserveAspectRatio="xMidYMid slice" href="${artwork(e, true)}"/>
         <text x="42" y="29" text-anchor="middle" class="node-year">${e.year}</text>
         <text x="13" y="55">${wrap(e.title, 23)
           .map((line, j) => `<tspan x="13" dy="${j ? 18 : 0}">${line}</tspan>`)
