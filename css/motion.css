@@ -1,0 +1,226 @@
+/* Hiệu ứng giới hạn trong vùng xem, không chặn thao tác. */
+@keyframes enter-panel {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes enter-title {
+  from {
+    opacity: 0;
+    translate: 0 21px;
+  }
+}
+@keyframes open-frame {
+  from {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+}
+@keyframes breeze {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  65% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+    translate: 42px -135px;
+  }
+}
+@keyframes drift {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.065;
+  }
+}
+@keyframes rotate-seal {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes roll-out {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes light-path {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mark {
+  from {
+    box-shadow: 0 0 0 0 #c69214aa;
+  }
+  to {
+    box-shadow: 0 0 0 12px #c6921400;
+  }
+}
+@keyframes unveil {
+  from {
+    opacity: 0.12;
+    translate: 0 23px;
+  }
+}
+@keyframes enter-image {
+  from {
+    opacity: 0.45;
+    scale: 1.025;
+  }
+}
+@keyframes reveal-page {
+  from {
+    opacity: 0.68;
+    translate: 0 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduce='1']) {
+    .intro-copy > * {
+      animation: enter-title 0.78s cubic-bezier(0.16, 0.75, 0.23, 1) backwards;
+    }
+    .intro-copy h1 {
+      animation-delay: 0.08s;
+    }
+    .intro-copy .intro-text {
+      animation-delay: 0.15s;
+    }
+    .intro-copy .actions {
+      animation-delay: 0.23s;
+    }
+    .scene-footer {
+      animation: enter-panel 0.58s ease-out 0.35s backwards;
+    }
+    .ambient i {
+      animation-name: breeze;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
+    .scene.selected .halo {
+      animation: rotate-seal 180s linear infinite;
+    }
+    .scene.selected .gate,
+    .scene.selected .landscape,
+    .scene.selected .mountain {
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .scene.selected .mountain {
+      animation-direction: alternate-reverse;
+    }
+    .panorama.paused :is(.gate, .mountain, .landscape, .halo, .ambient i) {
+      animation-play-state: paused;
+    }
+    .content[data-ready] {
+      animation: reveal-page 0.36s ease-out;
+    }
+    .photo-focus,
+    #lightbox .art-frame img,
+    .story-art img,
+    .graph-details .thumb {
+      animation: enter-image 0.55s ease-out;
+    }
+    .story-copy,
+    #photo-copy,
+    .flash,
+    #question,
+    .feedback,
+    #sample-result:not(:empty) {
+      animation: enter-panel 0.36s ease-out;
+    }
+    .auth-art img,
+    .room-photo {
+      animation: enter-image 1.25s ease-out;
+    }
+    .kpi {
+      animation: enter-panel 0.45s ease-out backwards;
+    }
+    .kpi:nth-child(2) {
+      animation-delay: 0.06s;
+    }
+    .kpi:nth-child(3) {
+      animation-delay: 0.12s;
+    }
+    .kpi:nth-child(4) {
+      animation-delay: 0.18s;
+    }
+    .bars rect:last-child {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: roll-out 0.66s cubic-bezier(0.19, 0.7, 0.22, 1) calc(var(--row) * 0.045s) backwards;
+    }
+    .edge:is(.upstream, .downstream) .trace-path {
+      display: block;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-dasharray: 1;
+      animation: light-path 0.92s ease-out;
+    }
+    .edge:is(.upstream, .downstream) path:first-of-type {
+      opacity: 0.65;
+    }
+    .milestone:hover > i {
+      animation: mark 0.82s ease-out;
+    }
+    dialog[open] {
+      animation: open-frame 0.25s ease-out;
+    }
+    .in-view {
+      animation: unveil 0.68s cubic-bezier(0.21, 0.69, 0.24, 1) backwards;
+    }
+    .chapter:nth-child(2).in-view,
+    .photocard:nth-child(3n + 2).in-view {
+      animation-delay: 0.06s;
+    }
+    .chapter:nth-child(3).in-view,
+    .photocard:nth-child(3n + 3).in-view {
+      animation-delay: 0.12s;
+    }
+    .chapter:nth-child(4).in-view {
+      animation-delay: 0.18s;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ambient {
+    display: none;
+  }
+}
+html[data-reduce='1'] *,
+html[data-reduce='1'] *::before,
+html[data-reduce='1'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-reduce='1'] .ambient {
+  display: none;
+}
+@media (forced-colors: active) {
+  .chapter,
+  .photocard,
+  .room-banner,
+  .icon-btn,
+  .gold-btn,
+  .chip,
+  .soft,
+  .action {
+    border: 1px solid ButtonText;
+  }
+  .years button[aria-pressed='true'],
+  .tabs .active {
+    outline: 2px solid Highlight;
+  }
+}

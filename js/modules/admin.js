@@ -88,9 +88,9 @@ function accounts(main) {
       'Quản trị viên'
     ) +
     `<div class="stack"><div class="filters">
-    ${input('user-search', 'Tìm theo tên hoặc email', '', 'placeholder="Nhập tên, lớp hoặc email…"', 'search')}
-    ${select('filter-role', 'Vai trò', opt('', 'Tất cả vai trò') + roleOptions())}
-    ${select('filter-active', 'Trạng thái', opt('', 'Tất cả trạng thái') + opt('active', 'Đang hoạt động') + opt('archived', 'Đã vô hiệu hóa'))}</div><section class="panel" id="users"></section></div>`;
+    ${input('user-search', 'Tìm theo tên hoặc email', '', 'placeholder="Tên, lớp…"', 'search')}
+    ${select('filter-role', 'Vai trò', opt('', 'Tất cả') + roleOptions())}
+    ${select('filter-active', 'Trạng thái', opt('', 'Tất cả') + opt('active', 'Đang hoạt động') + opt('archived', 'Đã vô hiệu hóa'))}</div><section class="panel" id="users"></section></div>`;
   const list = $('#users');
   function draw() {
     const q = norm($('#f-user-search').value),

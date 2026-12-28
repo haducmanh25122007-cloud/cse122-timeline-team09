@@ -143,45 +143,14 @@ html[data-reduce='1'],
 }
 
 @media (max-width: 1100px) {
-  .lead-in {
-    max-width: 420px;
-  }
   .exhibits {
     gap: 14px;
   }
   .exhibit article > img {
     width: 32px;
   }
-  .hero .actions > * {
-    padding-inline: 14px;
-  }
 }
 @media (max-width: 960px) {
-  .hero .hero-text {
-    width: 61%;
-  }
-  .hero-art {
-    left: 41%;
-    mask-image: linear-gradient(90deg, transparent, #000 45%);
-  }
-  .hero-art img {
-    object-position: 65% center;
-  }
-  .hero .lead-in {
-    max-width: 80%;
-    font-size: 0.96rem;
-  }
-  .hero .actions {
-    gap: 8px;
-  }
-  .hero .actions > * {
-    font-size: 0.82rem;
-    padding-inline: 12px;
-    min-height: 46px;
-  }
-  .home-track .wrap > span {
-    display: none;
-  }
   .exhibits {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -203,51 +172,6 @@ html[data-reduce='1'],
   }
 }
 @media (max-width: 680px) {
-  .hero-inner {
-    min-height: 0;
-    padding: 34px 0 0;
-  }
-  .hero .hero-text,
-  .hero .lead-in {
-    width: 100%;
-    max-width: none;
-  }
-  .hero h1 {
-    font-size: clamp(2rem, 9.5vw, 3.45rem);
-  }
-  .hero-art {
-    mask-image: linear-gradient(transparent, #000 22%);
-    position: relative;
-    inset: auto;
-    height: auto;
-  }
-  .hero-art img {
-    aspect-ratio: 1.75;
-    object-position: 60% 35%;
-  }
-  .hero .overline {
-    font-size: 0.69rem;
-    margin-bottom: 10px;
-  }
-  .hero .lead-in {
-    margin-block: 14px 20px;
-    font-size: 0.94rem;
-  }
-  .hero .actions > * {
-    font-size: 0.79rem;
-    padding: 10px;
-    gap: 6px;
-  }
-  .home-track .wrap {
-    height: 66px;
-  }
-  .home-track a {
-    font-size: 0.78rem;
-  }
-  .home-track a:first-of-type,
-  .home-track a:last-of-type {
-    display: none;
-  }
   .exhibit h3 {
     font-size: 0.91rem;
   }
@@ -262,9 +186,6 @@ html[data-reduce='1'],
   }
   .exhibit > div img {
     aspect-ratio: 1.45;
-  }
-  .period-section {
-    padding-block: 28px 36px;
   }
   .section-intro {
     margin-bottom: 16px;
@@ -421,10 +342,6 @@ html[data-reduce='1'],
   }
 }
 @media (max-width: 389px) {
-  .home .hero .actions > * {
-    font-size: 0.76rem;
-    padding: 8px;
-  }
   .brand {
     font-size: 1.05rem;
   }
@@ -444,9 +361,5 @@ html[data-reduce='1'],
   .filters,
   .quick {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .hero .actions {
-    display: grid;
-    grid-template-columns: 1fr;
   }
 }

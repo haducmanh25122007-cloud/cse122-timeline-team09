@@ -4,7 +4,7 @@
 
 Trợ lý lập trình hỗ trợ phân rã yêu cầu, viết HTML, CSS, JavaScript, tạo tranh SVG, chuẩn hóa dữ liệu mẫu, lược soạn lời giải, soạn tài liệu và viết kiểm thử. Các bước tự động gồm kiểm tra khóa dữ liệu, chụp ảnh bằng trình duyệt, thử luồng giữa các vai trò và thao tác GitHub. Các commit dùng tài khoản được cấu hình tại máy. Bảng [phân công](team-assignment.md) nêu phần mỗi thành viên phụ trách khi tiếp nhận và bảo vệ.
 
-Bộ câu hỏi được chọn từ các đề có thể truy nguyên, giữ số câu và thứ tự phương án. Nội dung lược soạn được gắn nhãn trong ứng dụng. Đáp án được đối chiếu với [bảng nguồn](exam-sources.md) và bằng kiểm thử. Tranh là minh họa do dự án dựng, không phải ảnh tư liệu gốc. Trước khi dùng trong dạy học chính thức, giáo viên cần đối chiếu câu chữ, nhận định và ngữ cảnh với bản đề gốc.
+Bộ câu hỏi được chọn từ các đề có thể truy nguyên, giữ số câu và thứ tự phương án. Nội dung lược soạn được gắn nhãn trong ứng dụng. Đáp án được đối chiếu với [bảng nguồn](exam-sources.md) và bằng kiểm thử. Dự án dựng 35 tranh SVG để minh họa. Bộ 19 ảnh chụp lấy từ Wikimedia Commons có [nguồn, tác giả và giấy phép riêng](photo-credits.md). Trợ lý hỗ trợ xử lý WebP, tách bầu trời khỏi ảnh Ngọ Môn, phối cảnh mở đầu, viết tương tác và kiểm thử bằng Chrome. Cảnh đầu là ảnh ghép. Ngày của ảnh được ghi riêng với ngày sự kiện. Trước khi dùng trong dạy học chính thức, giáo viên cần đối chiếu câu chữ, nhận định và ngữ cảnh với bản đề gốc.
 
 ## Trong sản phẩm
 

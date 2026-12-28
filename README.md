@@ -5,7 +5,20 @@ Phát triển ứng dụng Web cơ bản · CSE122-67ANM01 · Sử Ký Ngày Nay
 
 [Trải nghiệm trên GitHub Pages](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/) · [Đăng nhập nhanh](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/pages/login.html) · [23 màn hình](docs/screen-list.md) · [Kịch bản bảo vệ](docs/obs-video-script-guide.md)
 
-![Trang chủ với họa tiết trống đồng và tranh cổng thành bên sông](design/mockups/index-1440-light.jpg)
+![Cảnh ghép Ngọ Môn lúc hoàng hôn, tiêu đề Dòng chảy lịch sử Việt Nam và nút xem hành trình](design/mockups/index-1440-light.jpg)
+
+## Khám phá không cần đăng nhập
+
+- Chọn **Xem hành trình** để đi qua bảy mốc từ 1930 đến 2007. Có thể tạm dừng, chọn năm, vuốt hoặc dùng phím trái và phải. Phím Escape đóng trình xem.
+- Ở [Dấu mốc lịch sử](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/#milestones), chọn **1954** rồi kéo thanh giữa tranh và ảnh. Chọn **Xem ảnh gốc** để đọc chú thích và nguồn, hoặc **Đọc câu chuyện** để mở hồ sơ sự kiện.
+- Tìm “dien bien” trong [thư viện 19 ảnh](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/pages/visitor-preview.html?view=photos). Mở ảnh, phóng to rồi kéo để xem chi tiết. [Thư viện 35 tranh](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/pages/visitor-preview.html?view=gallery) có bộ lọc riêng theo giai đoạn.
+- Thử câu hỏi ở cuối trang chủ hoặc mở **Cài đặt** để đổi cỡ chữ, chủ đề và chọn **Giảm chuyển động**. Khi thiết bị yêu cầu giảm chuyển động, cảnh mở đầu và hành trình chờ người xem chủ động phát.
+
+| Hành trình lịch sử | Tranh và ảnh tư liệu |
+| --- | --- |
+| ![Hành trình qua mốc 1954](design/mockups/tour-1440-flow.jpg) | ![Đối chiếu tranh với ảnh tại Điện Biên Phủ](design/mockups/comparison-1440-flow.jpg) |
+
+Cảnh mở đầu ghép ảnh Ngọ Môn của Fox Daniel Huynh với Thung Nham của Yenthuong225 theo CC BY-SA 4.0. [Nguồn và giấy phép của từng ảnh](docs/photo-credits.md).
 
 ## Thử một hành trình học
 
@@ -20,7 +33,7 @@ Trang đăng nhập có bốn nút theo vai trò. Mật khẩu mẫu chung là `
 
 | Vai trò | Email | Có thể thử |
 | --- | --- | --- |
-| Khách | Không cần tài khoản | Xem trước trục, mở mốc, thử một câu hỏi |
+| Khách | Không cần tài khoản | Xem hành trình, so sánh ảnh, mở trục, thử một câu hỏi |
 | Học sinh | `hs1@suky.example` | Học, làm đề, nộp bài lớp 12A1 |
 | Giáo viên | `gv1@suky.example` | Dựng học liệu, giao và chấm bài lớp 12A1 |
 | Quản trị viên | `admin@suky.example` | Phân vai trò, quản lý giai đoạn, cấu hình dữ liệu |
@@ -35,7 +48,7 @@ Tại thư mục chứa `index.html`, chạy lệnh sau rồi mở [trang chủ 
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-HTML5, Bootstrap 6.0.0-alpha.2 qua CDN, CSS tự viết và JavaScript ES Modules chạy trực tiếp. Dùng HTTP trên loopback hoặc HTTPS để trình duyệt nạp mô-đun, JSON và Web Crypto. Nhấp đúp tệp qua `file://` sẽ không khởi tạo đúng ứng dụng. Tranh, biểu tượng, phông chữ và dữ liệu mẫu nằm ngay trong kho. Bootstrap được nạp riêng từ jsDelivr.
+HTML5, Bootstrap 6.0.0-alpha.2 qua CDN, CSS tự viết và JavaScript ES Modules chạy trực tiếp. Dùng HTTP trên loopback hoặc HTTPS để trình duyệt nạp mô-đun, JSON và Web Crypto. Nhấp đúp tệp qua `file://` sẽ không khởi tạo đúng ứng dụng. Ảnh, tranh, biểu tượng, phông chữ và dữ liệu mẫu nằm ngay trong kho. Bootstrap được nạp riêng từ jsDelivr.
 
 ### Chọn nguồn dữ liệu
 
@@ -66,7 +79,7 @@ npm ci
 npm test
 ```
 
-`npm run check` chạy riêng các kiểm tra tĩnh và điểm thi. Có thể dùng Chromium của Playwright bằng cách chạy `npx playwright install chromium` và đặt biến môi trường `QA_BROWSER=bundled`. [Quy trình QA](docs/qa-report.md) giải thích cách chụp lại ảnh, đọc ma trận và chạy trên bản phát hành.
+`npm run test:museum` kiểm tra chuyển cảnh, so sánh tranh và ảnh, điều khiển bàn phím, thao tác cảm ứng và giảm chuyển động. `npm run check` chạy riêng các kiểm tra tĩnh và điểm thi. Có thể dùng Chromium của Playwright bằng cách chạy `npx playwright install chromium` và đặt biến môi trường `QA_BROWSER=bundled`. [Quy trình QA](docs/qa-report.md) giải thích cách chụp lại ảnh, đọc ma trận và chạy trên bản phát hành.
 
 ## Cấu trúc và phạm vi
 
@@ -76,7 +89,7 @@ npm test
 | `css/`, `assets/` | Token sáng tối, bố cục đáp ứng, phông chữ, tranh và bản sao dữ liệu |
 | `js/main.js`, `js/auth.js`, `js/ui.js` | Khởi tạo, kiểm tra vai trò, điều hướng, hộp thoại, biểu mẫu và trạng thái |
 | `js/api.js`, `db.json` | Dữ liệu cục bộ hoặc REST, kiểm tra nguồn và phục hồi |
-| `js/modules/` | Trục, đồ thị, chấm thi, bài nộp, giáo viên, quản trị và ba trợ lý mô phỏng |
+| `js/modules/` | Hành trình, triển lãm ảnh, trục, đồ thị, chấm thi, bài nộp, giáo viên, quản trị và ba trợ lý mô phỏng |
 | `design/`, `docs/`, `tests/` | Thiết kế, ảnh thật của giao diện, hồ sơ học phần và kiểm thử tự động |
 
 Ngân hàng có **60 câu lược soạn** từ đề thi 2021–2025 và đề tham khảo chương trình 2018. Mỗi câu giữ năm, mã, số thứ tự, thứ tự lựa chọn, lời giải và nguồn. [Bảng đối chiếu](docs/exam-sources.md) phân biệt bản gốc, nơi đăng lại và khóa chấm. OTP, phân quyền và ba luồng AI là mô phỏng phía trình duyệt. Không dùng bản demo làm dịch vụ lưu trữ hồ sơ thật hay tổ chức thi chính thức.

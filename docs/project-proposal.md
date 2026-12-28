@@ -15,7 +15,7 @@ TimeLine tổ chức một sự kiện thành hồ sơ dùng lại ở nhiều h
 | Người dùng | Công việc | Minh chứng hoàn thành |
 | --- | --- | --- |
 | Khách | Xem trước một giai đoạn, thử câu hỏi, đăng ký | Mở được mốc, nhận phản hồi và vào tài khoản đúng vai trò |
-| Học sinh | Học bằng tranh, liên hệ sự kiện, luyện thi, nộp tự luận | Tiến độ đổi sau khi đánh dấu, kết quả còn sau tải lại, nhận đúng điểm và phản hồi |
+| Học sinh | Đối chiếu tranh và ảnh, liên hệ sự kiện, luyện thi, nộp tự luận | Tiến độ đổi sau khi đánh dấu, kết quả còn sau tải lại, nhận đúng điểm và phản hồi |
 | Giáo viên | Tổ chức học liệu, thiết kế trục và đồ thị, giao và chấm theo lớp | Trục mới có thứ tự đã chọn, liên kết hợp lệ có lý giải, học sinh đúng lớp nhận bài |
 | Quản trị viên | Điều phối tài khoản, vai trò, giai đoạn và nguồn dữ liệu | Tài khoản vô hiệu hóa không vào được khu vực riêng, danh mục sửa đổi phản ánh trên màn hình học |
 
@@ -23,7 +23,7 @@ TimeLine tổ chức một sự kiện thành hồ sơ dùng lại ở nhiều h
 
 1. Giáo viên dùng trục **Độc lập và kháng chiến**, chọn Chiến dịch Biên giới, Điện Biên Phủ và Hiệp định Genève. Xem trước thứ tự thời gian.
 2. Giáo viên mở trình dựng quan hệ, đọc căn cứ trên từng cạnh. Nếu đảo ngược liên kết thành vòng, hệ thống chặn thao tác lưu.
-3. Học sinh mở mốc Điện Biên Phủ, quan sát tranh và truy vết. Giáo viên hỏi “Thắng lợi quân sự tạo thuận lợi gì cho cuộc đàm phán?” và yêu cầu dẫn chứng cụ thể.
+3. Học sinh mở mốc Điện Biên Phủ, đối chiếu tranh với [ảnh tư liệu](photo-credits.md) rồi truy vết. Giáo viên hỏi “Thắng lợi quân sự tạo thuận lợi gì cho cuộc đàm phán?” và yêu cầu dẫn chứng cụ thể.
 4. Học sinh làm câu liên quan, đọc giải thích và nộp bài tự luận. Giáo viên có thể trả bài để sửa hoặc cho điểm kèm nhận xét. Học sinh mở thông báo để xem đúng bài.
 
 ## Mô hình dữ liệu

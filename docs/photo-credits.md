@@ -1,0 +1,32 @@
+# Ảnh trong triển lãm Sử Ký Số
+
+Ảnh lưu cục bộ có bản WebP thu nhỏ và bản xem lớn. Thông tin tác giả, tên gốc, ngày và giấy phép được đối chiếu với trang tệp Wikimedia Commons. Các ảnh phong cảnh và kiến trúc chụp sau sự kiện được ghi riêng ngày chụp. Mốc liên quan dùng để ôn tập.
+
+| Ảnh tại trang | Tác phẩm gốc và tác giả | Ngày hoặc thời kỳ | Quyền sử dụng |
+| --- | --- | --- | --- |
+| [Ngọ Môn, Huế](../assets/images/museum/ngo-mon.webp) | [Cửa Ngọ Môn.jpg](https://commons.wikimedia.org/wiki/File:C%E1%BB%ADa_Ng%E1%BB%8D_M%C3%B4n.jpg) · Fox Daniel Huynh | 2023 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Thung Nham, Ninh Bình](../assets/images/museum/thung-nham.webp) | [Vườn chim Thung Nham một buổi hoàng hôn.jpg](https://commons.wikimedia.org/wiki/File:V%C6%B0%E1%BB%9Dn_chim_Thung_Nham_m%E1%BB%99t_bu%E1%BB%95i_ho%C3%A0ng_h%C3%B4n.jpg) · Yenthuong225 | 2011 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Vịnh Hạ Long, Quảng Ninh](../assets/images/museum/ha-long.webp) | [Halong Bay, Rock formations in fog.jpg](https://commons.wikimedia.org/wiki/File:Halong_Bay,_Rock_formations_in_fog.jpg) · © Vyacheslav Argenberg | 2008 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| [Tháp Rùa, Hà Nội](../assets/images/museum/ho-guom.webp) | [Hoan Kiem Lake1.jpg](https://commons.wikimedia.org/wiki/File:Hoan_Kiem_Lake1.jpg) · Radek Kucharski | 2023 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Tam Cốc, Ninh Bình](../assets/images/museum/tam-coc.webp) | [Tam Coc by Tuan Mai "007" (8888350545).jpg](https://commons.wikimedia.org/wiki/File:Tam_Coc_by_Tuan_Mai_%22007%22_(8888350545).jpg) · Tuan Mai | 2013 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Văn Miếu, Hà Nội](../assets/images/museum/van-mieu.webp) | [Hanoi Temple of Literature.jpg](https://commons.wikimedia.org/wiki/File:Hanoi_Temple_of_Literature.jpg) · Chuoibk (Wikipedia tiếng Anh) | 2006 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [Chính điện Văn Miếu, Hà Nội](../assets/images/museum/dai-thanh.webp) | [Main hall, Văn Miếu, Hanoi, Vietnam (2006).jpg](https://commons.wikimedia.org/wiki/File:Main_hall,_V%C4%83n_Mi%E1%BA%BFu,_Hanoi,_Vietnam_(2006).jpg) · Daniel Vaulot | 2006 | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
+| [Cột cờ Hà Nội](../assets/images/museum/cot-co.webp) | [20180506 Flag Tower of Hanoi HDR.jpg](https://commons.wikimedia.org/wiki/File:20180506_Flag_Tower_of_Hanoi_HDR.jpg) · Khoitran1957 | 2018 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Đoan Môn, Hoàng thành Thăng Long](../assets/images/museum/doan-mon.webp) | [Doan Mon Gate 1.jpg](https://commons.wikimedia.org/wiki/File:Doan_Mon_Gate_1.jpg) · Christophe95 | 2018 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Tràng An, Ninh Bình](../assets/images/museum/trang-an.webp) | [Vietnam, Ninh Binh, Limestone mountains, panoramic view from above.jpg](https://commons.wikimedia.org/wiki/File:Vietnam,_Ninh_Binh,_Limestone_mountains,_panoramic_view_from_above.jpg) · © Vyacheslav Argenberg | 2008 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| [Ruộng bậc thang Mù Cang Chải](../assets/images/museum/mu-cang-chai.webp) | [CHÚT NẮNG CUỐI NGÀY - panoramio.jpg](https://commons.wikimedia.org/wiki/File:CH%C3%9AT_N%E1%BA%AENG_CU%E1%BB%90I_NG%C3%80Y_-_panoramio.jpg) · VŨ HÙNG | 2013 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Đấu xảo Hà Nội](../assets/images/museum/dau-the-ky.webp) | [Exposition Hanoï 1902 - Grand Palais.jpg](https://commons.wikimedia.org/wiki/File:Exposition_Hano%C3%AF_1902_-_Grand_Palais.jpg) · Pierre Dieulefils | 1902 | Phạm vi công cộng |
+| [Cầu Long Biên, Hà Nội](../assets/images/museum/long-bien.webp) | [Hanoï - Pont sur le Fleuve Rouge.jpg](https://commons.wikimedia.org/wiki/File:Hano%C3%AF_-_Pont_sur_le_Fleuve_Rouge.jpg) · Chưa rõ tác giả | Thời Pháp thuộc | Phạm vi công cộng |
+| [Hoàng thành Huế nhìn từ trên cao](../assets/images/museum/kinh-thanh.webp) | [Hué, 1932 – La Ville Impériale – Vue aérienne.jpg](https://commons.wikimedia.org/wiki/File:Hu%C3%A9,_1932_%E2%80%93_La_Ville_Imp%C3%A9riale_%E2%80%93_Vue_a%C3%A9rienne.jpg) · Chưa rõ tác giả | 11.09.1932 | Phạm vi công cộng |
+| [Cuộc mít tinh tại Nhà hát Lớn Hà Nội](../assets/images/museum/thang-tam.webp) | [Rencontre au Grand Opéra de Hanoï le 17 août 1945.jpg](https://commons.wikimedia.org/wiki/File:Rencontre_au_Grand_Op%C3%A9ra_de_Hano%C3%AF_le_17_ao%C3%BBt_1945.jpg) · Front pour l’indépendance du Việt-Nam | 17.08.1945 | Phạm vi công cộng |
+| [Quảng trường Ba Đình, Hà Nội](../assets/images/museum/ba-dinh.webp) | [Ba Dinh Square September 2nd, 1945.jpg](https://commons.wikimedia.org/wiki/File:Ba_Dinh_Square_September_2nd,_1945.jpg) · Chưa rõ tác giả | 02.09.1945 | Phạm vi công cộng |
+| [Lá cờ trên nóc hầm tại Điện Biên Phủ](../assets/images/museum/dien-bien.webp) | [Victory in Battle of Dien Bien Phu.jpg](https://commons.wikimedia.org/wiki/File:Victory_in_Battle_of_Dien_Bien_Phu.jpg) · Quân đội nhân dân Việt Nam | 1954 | Phạm vi công cộng |
+| [Dinh Độc Lập, TP. Hồ Chí Minh](../assets/images/museum/thong-nhat.webp) | [20190923 Independence Palace-10.jpg](https://commons.wikimedia.org/wiki/File:20190923_Independence_Palace-10.jpg) · Balon Greyjoy | 2019 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| [Hà Nội và dãy núi Ba Vì](../assets/images/museum/ha-noi.webp) | [Hanoi skyline with Ba Vi Mountain.jpg](https://commons.wikimedia.org/wiki/File:Hanoi_skyline_with_Ba_Vi_Mountain.jpg) · Quangnlnhe182394 | 2025 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+
+## Xử lý ảnh và ghi công
+
+- Nhóm Sử Ký Ngày Nay đổi kích thước, nén WebP và cắt khung hiển thị theo màn hình. Các bản chuyển đổi giữ giấy phép của từng ảnh gốc.
+- [Lớp Ngọ Môn](../assets/images/museum/ngo-mon-cut.webp) dùng ảnh Cửa Ngọ Môn của Fox Daniel Huynh, tách bầu trời và chỉnh màu. Cảnh mở đầu là ảnh ghép minh họa, phối với phong cảnh Thung Nham của Yenthuong225 đã lật ngang. Hai ảnh gốc và bố cục ảnh ghép được chia sẻ theo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Ảnh thuộc phạm vi công cộng được ghi theo hồ sơ nguồn tại Wikimedia Commons. Dòng ghi công cho từng ảnh cũng có trong mục Nguồn ảnh ở cuối trang.
+- Tranh sự kiện trong thư viện tranh do nhóm dựng bằng SVG, tách riêng khỏi bộ ảnh này.

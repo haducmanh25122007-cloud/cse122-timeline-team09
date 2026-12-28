@@ -6,6 +6,8 @@ import {
   esc,
   heading,
   icon,
+  decoration,
+  pic,
   opt,
   select,
   events,
@@ -42,9 +44,10 @@ function sourceLink(href, label) {
 }
 function feedback(q, ans) {
   const right = isRight(q, ans);
+  const event = byId('events', q.relatedEventId);
   return `<section class="note stack feedback"><strong class="${right ? 'good' : 'danger'}">${right ? 'Chính xác' : complete(q, ans) ? 'Cần xem lại' : 'Chưa hoàn thành'} · ${points(q, ans)} / ${maximum(q)} điểm</strong>
     <div>Đáp án của bạn · ${answerText(q, ans)}<br>Đáp án đúng · <strong>${answerText(q, q.answer)}</strong></div><p>${esc(q.explanation)}</p>
-    <div class="actions">${link('student-timeline', 'Xem mốc này trên Trục thời gian ' + icon('arrow', 16), 'text-link small', '?event=' + encodeURIComponent(q.relatedEventId))}
+    <div class="actions">${event ? pic(event, 'thumb') : ''}${link('student-timeline', 'Xem mốc này trên Trục thời gian ' + icon('arrow', 16), 'text-link small', '?event=' + encodeURIComponent(q.relatedEventId))}
     ${sourceLink(q.sourceUrl, 'Đề gốc')} ${sourceLink(q.keyUrl, 'Đối chiếu đáp án')}</div></section>`;
 }
 function stem(q) {
@@ -115,7 +118,7 @@ export function render(main) {
     const area = $('#quiz-area');
     if (mode === 'exam') {
       const valid = official.length === 28 && official.filter((q) => q.type === 'tf').length === 4;
-      area.innerHTML = `<div class="split"><section class="exam-ticket stack"><div class="actions"><span class="ticket-badge">MÃ ĐỀ 0801</span><span>GDPT 2018</span></div><h2>Đề tốt nghiệp THPT 2025</h2><p>${icon('clock', 18)} 50 phút   ·   28 câu   ·   Thang điểm 10</p><div class="ticket-parts"><div><b>Phần I</b>24 câu chọn một đáp án</div><div><b>Phần II</b>4 câu đúng / sai theo tư liệu</div></div>
+      area.innerHTML = `<div class="split"><section class="exam-ticket stack">${decoration('dai-thanh', 'ticket-image')}<div class="actions"><span class="ticket-badge">MÃ ĐỀ 0801</span><span>GDPT 2018</span></div><h2>Đề tốt nghiệp THPT 2025</h2><p>${icon('clock', 18)} 50 phút   ·   28 câu   ·   Thang điểm 10</p><div class="ticket-parts"><div><b>Phần I</b>24 câu chọn một đáp án</div><div><b>Phần II</b>4 câu đúng / sai theo tư liệu</div></div>
       <div class="actions"><button class="light-btn" id="start-exam" ${!valid && !attempt ? 'disabled' : ''}>${icon('play')} ${attempt ? 'Tiếp tục bài thi' : 'Bắt đầu thi thử'}</button></div>
       ${attempt ? '<p>Đồng hồ vẫn chạy sau khi lưu và thoát. Khi mở lại, bài đã hết giờ sẽ được tự nộp.</p>' : ''}
       ${!valid ? '<p>Đề thiếu câu đang hoạt động. Khôi phục dữ liệu mẫu để làm đủ bộ.</p>' : ''}</section>
@@ -186,13 +189,15 @@ export function render(main) {
     const elapsed = () => Math.max(0, Math.floor((Date.now() - state.start) / 1000));
     const done = () => rows.filter((q) => complete(q, state.answers[q.id])).length;
     main.innerHTML = `<header class="spread quiz-header"><h1>${mode === 'exam' ? 'Thi thử · 0801' : 'Luyện tập nhanh'}</h1><div class="actions"><strong id="timer" role="timer"></strong><button class="soft compact" id="leave">${mode === 'exam' ? 'Lưu và thoát' : 'Thoát'}</button></div></header>
-      <div class="split playing"><article id="question" class="panel stack"></article><aside class="panel stack question-index"><div class="spread"><h2>Phiếu trả lời</h2><span id="total"></span></div><div id="numbers"></div><div class="actions small"><span>□ Chưa làm</span><span class="good">■ Đã làm</span><span class="warning">⚑ Xem lại</span></div><button id="submit-exam" class="action">Nộp bài</button></aside></div>`;
+      <div class="split playing"><article id="question" class="panel stack"></article><aside class="panel stack question-index"><div class="spread"><h2>Phiếu trả lời</h2><span id="total"></span></div><progress id="answer-progress" aria-label="Số câu đã làm" max="${rows.length}" value="0"></progress><div id="numbers"></div><div class="actions small"><span>□ Chưa làm</span><span class="good">■ Đã làm</span><span class="warning">⚑ Xem lại</span></div><button id="submit-exam" class="action">Nộp bài</button></aside></div>`;
     $('#leave').onclick = () => {
       remember();
       render(main);
     };
     function updateIndex() {
-      $('#total').textContent = done() + ' / ' + rows.length;
+      const count = done();
+      $('#total').textContent = count + ' / ' + rows.length;
+      $('#answer-progress').value = count;
       $('#numbers').innerHTML = rows
         .map(
           (q, i) =>
