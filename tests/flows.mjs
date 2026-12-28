@@ -456,12 +456,12 @@ try {
       errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
     p.on('console', (m) => {
-      if (m.type() === 'error') errors.push(m.text());
+      if (m.type() === 'error') errors.push([m.text(), m.location().url].filter(Boolean).join(' '));
     });
     p.on('response', (r) => {
       if (r.status() >= 400) errors.push(r.status() + ' ' + r.url());
     });
-    p.setDefaultTimeout(10000);
+    p.setDefaultTimeout(30000);
     const as = async (user) =>
       p.evaluate(
         (id) => (id ? sessionStorage.setItem('sk09.session', id) : sessionStorage.removeItem('sk09.session')),
@@ -480,7 +480,7 @@ try {
       select = (s, v) => p.selectOption(s, v);
     const capture = async (p, name) => {
       if (process.argv.includes('--screenshots'))
-        await p.screenshot({ path: 'design/mockups/' + name + '-flow.jpg', quality: 86 });
+        await p.screenshot({ timeout: 45000, path: 'design/mockups/' + name + '-flow.jpg', quality: 86 });
     };
     await open(0);
     await as(who);

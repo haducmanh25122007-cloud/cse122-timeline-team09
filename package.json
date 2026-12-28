@@ -1,6 +1,6 @@
 {
   "name": "cse122-timeline-team09",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "TimeLine • Bảo tàng lịch sử tương tác của nhóm Sử Ký Ngày Nay",
@@ -11,8 +11,9 @@
     "qa": "node tests/browser.mjs",
     "test:flows": "node tests/flows.mjs",
     "test:api": "node tests/server.mjs",
-    "test": "npm run check && npm run qa && npm run test:flows && npm run test:journeys && npm run test:api",
-    "test:journeys": "node tests/journeys.mjs"
+    "test": "npm run check && npm run qa && npm run test:flows && npm run test:journeys && npm run test:museum && npm run test:api",
+    "test:journeys": "node tests/journeys.mjs",
+    "test:museum": "node tests/museum.mjs"
   },
   "devDependencies": {
     "json-server": "0.17.4",

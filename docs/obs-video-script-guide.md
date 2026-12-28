@@ -12,8 +12,8 @@ Nhóm đi trọn một bài học từ xem tư liệu đến nhận phản hồi
 
 | Thời gian | Người trình bày | Thao tác và ý chính |
 | --- | --- | --- |
-| 00:00–00:35 | SV1 | Giới thiệu nhóm, học phần và đề tài. “Một học sinh nhớ ngày chiến thắng Điện Biên Phủ có giải thích được tác động của nó đến Hội nghị Genève không?” Mở một giai đoạn ở trang chủ. |
-| 00:35–01:30 | SV1 | Khách kéo trục, đổi dọc, chọn một năm trên bản đồ nhỏ. Đăng nhập học sinh, tìm Điện Biên Phủ, đọc hồ sơ và đánh dấu đã học. Mở thư viện, lọc 1945–1954 rồi chuyển tranh bằng phím mũi tên. |
+| 00:00–00:35 | SV1 | Giới thiệu nhóm, học phần và đề tài. “Một học sinh nhớ ngày chiến thắng Điện Biên Phủ có giải thích được tác động của nó đến Hội nghị Genève không?” Ở trang chủ, bấm **Xem hành trình**, chọn 1954 rồi đóng bằng Escape. Tại **Dấu mốc lịch sử**, kéo để đối chiếu tranh và ảnh. |
+| 00:35–01:30 | SV1 | Khách kéo trục, đổi dọc, chọn một năm trên bản đồ nhỏ. Đăng nhập học sinh, tìm Điện Biên Phủ, đọc hồ sơ và đánh dấu đã học. Mở **Thư viện ảnh**, tìm “dien bien” và chỉ nguồn ảnh. Sang **Thư viện tranh**, lọc 1945–1954 và dùng phím mũi tên. |
 | 01:30–02:20 | SV1 | Dùng AI-1 với mốc 1954 và 1945, chỉ thứ tự và sửa trước khi lưu. Mở sơ đồ, chọn nút giữa chuỗi, phóng to, nhấn nhãn cạnh và chạy truy vết. Mở AI-2 để đối chiếu lời giải với sơ đồ. |
 | 02:20–03:25 | SV1 | Mở đề 0801, chỉ đồng hồ 50 phút và 28 ô. Gắn cờ, chọn câu đầu phần II, đánh dấu nhận định. Nộp sớm để minh họa điểm, xem kết quả theo giai đoạn, kho câu sai rồi quay về mốc. Nêu rõ câu hỏi được lược soạn từ nguồn có dẫn chiếu. |
 | 03:25–04:25 | SV2 | Đổi sang giáo viên 12A1. Mở quản lý sự kiện và trình dựng trục. Đổi thứ tự hai mốc để thấy bản xem trước. Trong trình dựng nhân quả, chọn hai đầu giống nhau để minh họa kiểm tra dữ liệu, sau đó thử cặp hợp lệ. |

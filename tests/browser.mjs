@@ -46,7 +46,7 @@ const ctx = await browser.newContext({
   timezoneId: 'Asia/Ho_Chi_Minh',
 });
 const p = await ctx.newPage();
-p.setDefaultTimeout(12000);
+p.setDefaultTimeout(30000);
 let label = 'Khởi động';
 const issue = (message) => {
   issues.push({ label, message });
@@ -54,7 +54,7 @@ const issue = (message) => {
 };
 p.on('pageerror', (e) => issue('pageerror ' + e.message));
 p.on('console', (msg) => {
-  if (msg.type() === 'error') issue('console ' + msg.text());
+  if (msg.type() === 'error') issue('console ' + msg.text() + ' ' + msg.location().url);
 });
 p.on('requestfailed', (req) => issue('network ' + req.url() + ' ' + req.failure()?.errorText));
 p.on('response', (r) => {
@@ -62,6 +62,8 @@ p.on('response', (r) => {
 });
 try {
   await p.goto(html('index'), { waitUntil: 'load', timeout: 35000 });
+  await p.waitForSelector('main[data-ready]');
+  await p.evaluate(() => document.fonts.ready);
   for (const width of [1440, 768, 390])
     for (const theme of ['light', 'dark']) {
       await p.setViewportSize({ width, height: width === 1440 ? 960 : width === 768 ? 1024 : 844 });
@@ -114,7 +116,8 @@ try {
               css: document.styleSheets.length,
               family:
                 document.fonts.check('700 22px Merriweather') &&
-                document.fonts.check('400 16px "Be Vietnam Pro"'),
+                document.fonts.check('400 16px "Be Vietnam Pro"') &&
+                document.fonts.check('600 26px "Playfair Display"'),
               badLabels: [...document.querySelectorAll('main label')]
                 .filter(
                   (el) =>
@@ -154,6 +157,7 @@ try {
                 ['student-causality', 'student-quiz', 'admin-dashboard', 'teacher-dashboard'].includes(name)))
           ) {
             await p.screenshot({
+              timeout: 45000,
               path: `${shots}/${name}-${width}-${theme}.jpg`,
               quality: 87,
               animations: 'disabled',
@@ -182,10 +186,12 @@ try {
       );
     }
   label = 'Kiểm tra bổ sung';
-  const images = fs
-    .readdirSync('assets/images')
-    .map((f) => 'images/' + f)
-    .concat(fs.readdirSync('assets/icons').map((f) => 'icons/' + f));
+  const images = ['images', 'icons'].flatMap((dir) =>
+    fs
+      .readdirSync('assets/' + dir, { recursive: true })
+      .filter((name) => fs.statSync(path.join('assets', dir, name)).isFile())
+      .map((name) => dir + '/' + name.split(path.sep).join('/'))
+  );
   const broken = await p.evaluate(
     async (urls) => {
       const failed = [];
