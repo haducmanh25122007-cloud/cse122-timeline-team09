@@ -1,21 +1,40 @@
+// Dựng các chỉ số và biểu đồ SVG từ dữ liệu hiện tại.
 import { esc, icon } from '../ui.js';
 
-export function bars(rows, label, max = 100, suffix = '%') {
-  const height = rows.length * 48 + 6;
-  return `<svg class="bars" viewBox="0 0 480 ${height}" role="img" aria-label="${esc(label)}">
-    ${rows
+export const kpis = data =>
+  `
+    <section class="grid4" aria-label="Số liệu nổi bật">
+      ${data
       .map(
-        ([name, value], i) => `<g transform="translate(0 ${i * 48})" style="--row:${i}">
-      <text x="1" y="17">${esc(name.length > 42 ? name.slice(0, 40) + '…' : name)}</text><text x="479" y="17" text-anchor="end">${value}${suffix}</text>
-      <rect x="0" y="26" width="480" height="9" rx="4.5" fill="var(--tint)"/>
-      <rect x="0" y="26" width="${Math.min(480, Math.max(0, (480 * value) / (max || 1)))}" height="9" rx="4.5" fill="${['var(--accent)', 'var(--gold)', 'var(--ok)'][i % 3]}"/></g>`
+        ([name, value, glyph]) => `
+          <article class="panel kpi">
+            <span class="sub">${esc(name)}</span>
+            ${icon(glyph)}
+            <strong>${esc(value)}</strong>
+          </article>
+        `
       )
       .join('')}
-  </svg>`;
+    </section>
+  `;
+
+// Quy đổi số liệu thành chiều dài cột.
+export function bars(rows, title, max = 100, unit = '%') {
+  const values = rows
+    .map(([label, n], i) => {
+      const width = Math.max(0, Math.min(1, n / Math.max(max, 1))) * 425;
+      return `<g transform="translate(0,${i * 53})"><text y="15">${esc(label)}</text><text y="15" x="425" text-anchor="end">${n}${unit}</text>
+      <rect y="28" width="425" height="10" rx="5" class="track"/><rect y="28" width="${width}" height="10" rx="5" class="bar"/>
+        </g>
+      `;
+    })
+    .join('');
+  return `<svg class="chart" viewBox="0 0 428 ${Math.max(rows.length, 1) * 53}" role="img" aria-label="${esc(title + '. ' + rows.map(([l, n]) => l + ' ' + n + unit).join(', '))}">${values}</svg>
+  `;
 }
-export function kpis(rows) {
-  const symbols = ['book', 'medal', 'list', 'clock'];
-  return `<section class="kpis" aria-label="Số liệu chính">${rows.map(([label, number, extra], i) => `<article class="panel kpi"><span>${icon({ 'Người dùng': 'users', 'Học sinh': 'users', 'Sự kiện': 'flag', 'Trục thời gian': 'time', 'Lượt thi thử': 'cap' }[label] || symbols[i] || 'book', 18)} ${esc(label)}</span><strong>${esc(number)}</strong><small>${esc(extra || '')}</small></article>`).join('')}</section>`;
+
+export function ring(percent) {
+  return `<svg class="ring" viewBox="0 0 120 120" role="img" width="132" height="132" aria-label="Hoàn thành ${percent}%"><circle cx="60" cy="60" r="50" stroke="var(--muted)" stroke-width="10" fill="none"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="10" pathLength="100" stroke-linecap="round" stroke-dasharray="${percent} 100" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" fill="var(--ink)" font-size="22" font-weight="700">${percent}%</text>
+    </svg>
+  `;
 }
-export const average = (rows) =>
-  rows.length ? (rows.reduce((sum, r) => sum + Number(r.score), 0) / rows.length).toFixed(1) : '—';

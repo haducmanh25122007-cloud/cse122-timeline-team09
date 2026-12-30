@@ -1,0 +1,81 @@
+/* Ba màn hình truy cập dùng chung nhận diện Sử Ký Số. */
+.access-page {
+  --paper: #f3f5fb;
+  --card: #fff;
+  --muted: #eef2ff;
+  --ink: #202b4b;
+  --sub: #65718a;
+  --line: #dce1ed;
+  --jade: #315de5;
+  --accent: #284ec5;
+  --bronze: var(--accent);
+  --serif: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+html[data-theme=dark] .access-page {
+  --paper: #141c30;
+  --card: #1d2740;
+  --muted: #263553;
+  --ink: #edf1ff;
+  --sub: #b2bdd8;
+  --line: #3b4866;
+  --jade: #355ed9;
+  --accent: #b0c3ff;
+}
+.access-page .mast, .access-page .site-footer { position: static; background: transparent; border: 0; box-shadow: none; }
+.access-topbar, .access-logo, .access-mode, .access-page .site-footer nav, .access-guest {
+  display: flex; align-items: center; gap: 9px;
+}
+.access-topbar { justify-content: space-between; padding: 16px clamp(16px, 2.2vw, 42px); }
+.access-logo { font-size: 21px; letter-spacing: -.04em; font-weight: 700; color: var(--ink); text-decoration: none; }
+.access-logo img { width: 36px; height: 36px; }
+.access-mode, .access-guest { color: var(--sub); font-size: 13px; min-height: 36px; border-radius: 9px; padding: 4px 10px; }
+.access-mode:hover, .access-guest:hover { color: var(--accent); background: var(--muted); }
+.access-page > main { display: grid; justify-items: center; align-content: start; padding: clamp(24px, 7vh, 82px) 16px 30px; }
+.access-page[data-page=register] main { padding-top: 12px; }
+.access-page .site-footer { padding: 12px 16px 22px; }
+.access-page .site-footer nav { justify-content: center; color: var(--sub); font-size: 12px; gap: 14px; }
+.access-page .site-footer a { color: inherit; }
+.auth-box {
+  width: min(100%, 480px); min-width: 0; display: grid; gap: 17px; align-content: start;
+  padding: 30px 32px 22px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; box-shadow: 0 5px 20px #263c7309, 0 2px 4px #263c7304;
+}
+.auth-box header, .auth-box > p { text-align: center; }
+.auth-box h1 { font: 700 21px/1.5 var(--sans); letter-spacing: -.035em; color: var(--ink); }
+.auth-box header p { margin-top: 7px; font-size: 13px; }
+.auth-box form { display: grid; gap: 14px; }
+.auth-box input, .auth-box select { border-radius: 11px; min-height: 44px; font-size: 14px; background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.auth-box input::placeholder { color: var(--sub); }
+.access-input { position: relative; }
+.access-input > .icon { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: var(--sub); pointer-events: none; }
+.access-input label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.access-input input { padding: 10px 44px; }
+#show-password { position: absolute; right: 1px; top: 1px; width: 42px; height: calc(100% - 2px); display: grid; place-items: center; color: var(--sub); border-radius: 10px; }
+#show-password:hover, #show-password[aria-pressed=true] { color: var(--accent); background: var(--muted); }
+.access-page .icon { width: 18px; height: 18px; }
+.auth-box .text-link, .auth-box > p { font-size: 13px; }
+.auth-box .forgot { justify-self: end; margin-top: -3px; }
+.auth-box .button { border-radius: 11px; min-height: 43px; font-size: 13px; gap: 7px; padding: 9px 8px; }
+.auth-box .primary { background: var(--jade); border-color: var(--jade); color: white; min-height: 45px; font-size: 14px; }
+.auth-box .primary:hover { background: #244ac2; }
+.access-divider { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--sub); }
+.access-divider::before, .access-divider::after { content: ''; height: 1px; background: var(--line); flex: 1; }
+.access-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.access-roles .button { font-size: 12px; font-weight: 500; }
+.access-roles .button:hover { background: var(--muted); border-color: var(--accent); }
+.access-roles .icon { color: var(--accent); }
+.access-guest { justify-self: center; margin-top: -9px; }
+@media (max-width: 500px) {
+  .access-topbar { padding-block: 12px; }
+  .access-logo { font-size: 18px; }
+  .access-mode { padding-inline: 2px; font-size: 12px; }
+  .access-page > main { padding: 22px 12px; grid-template-columns: minmax(0, 1fr); }
+  .auth-box { padding: 23px 17px 16px; }
+  .auth-box input, .auth-box select { font-size: 16px; }
+  .auth-box input::placeholder { font-size: 13px; }
+  .access-roles { gap: 6px; }
+  .access-roles .button { flex-direction: column; font-size: 11px; padding-inline: 2px; }
+}

@@ -1,30 +1,40 @@
 # Báo cáo sử dụng AI
 
-## Trong quá trình xây dựng
+## Trong quá trình thực hiện
 
-Trợ lý lập trình hỗ trợ phân rã yêu cầu, viết HTML, CSS, JavaScript, tạo tranh SVG, chuẩn hóa dữ liệu mẫu, lược soạn lời giải, soạn tài liệu và viết kiểm thử. Các bước tự động gồm kiểm tra khóa dữ liệu, chụp ảnh bằng trình duyệt, thử luồng giữa các vai trò và thao tác GitHub. Các commit dùng tài khoản được cấu hình tại máy. Bảng [phân công](team-assignment.md) nêu phần mỗi thành viên phụ trách khi tiếp nhận và bảo vệ.
+Đợt nâng cấp ngày 30/12/2026 dùng ChatGPT Codex để hoàn thiện cây 51 bài học/19 chương, 204 câu ôn tập tự biên soạn, giao diện bốn cấp đề, 73 ảnh tư liệu nguồn mở, migration dữ liệu và các bộ kiểm thử. Các ảnh được lấy từ nguồn tư liệu có giấy phép; không dùng ảnh sinh mới cho sự kiện. Mã được kiểm tra bằng Chrome tại cổng 8080, và thay đổi được ghi bằng tài khoản Git thực tế của phiên làm việc. Các gói sinh viên phân theo trách nhiệm tệp, không chứng minh từng sinh viên tự viết nội dung do AI hỗ trợ.
 
-Bộ câu hỏi được chọn từ các đề có thể truy nguyên, giữ số câu và thứ tự phương án. Nội dung lược soạn được gắn nhãn trong ứng dụng. Đáp án được đối chiếu với [bảng nguồn](exam-sources.md) và bằng kiểm thử. Dự án dựng 35 tranh SVG để minh họa. Bộ 19 ảnh chụp lấy từ Wikimedia Commons có [nguồn, tác giả và giấy phép riêng](photo-credits.md). Trợ lý hỗ trợ xử lý WebP, tách bầu trời khỏi ảnh Ngọ Môn, phối cảnh mở đầu, viết tương tác và kiểm thử bằng Chrome. Cảnh đầu là ảnh ghép. Ngày của ảnh được ghi riêng với ngày sự kiện. Trước khi dùng trong dạy học chính thức, giáo viên cần đối chiếu câu chữ, nhận định và ngữ cảnh với bản đề gốc.
+Trợ lý lập trình đã hỗ trợ thiết kế, triển khai HTML/CSS/JavaScript, chuẩn hóa dữ liệu, đối chiếu nguồn công khai, tạo bộ kiểm thử, viết tài liệu và vận hành Git. Phần ảnh chính sử dụng JPEG có tác giả và giấy phép trên Wikimedia Commons. Từng ảnh được lưu cùng kích thước, chú thích và liên kết nguồn trong [hồ sơ ảnh](image-attributions.md).
 
-## Trong sản phẩm
+Các đề thi, đáp án và số bài được gắn nguồn riêng. Đoạn dẫn và bảng ở một số câu được lược thuật để đọc trên màn hình. Câu thực hành do giáo viên tạo được tách khỏi bộ đề gốc. Việc đối chiếu nguồn trực tuyến và kiểm thử phần mềm chưa thay thế thẩm định chuyên môn của giáo viên Lịch sử.
 
-Ba trợ lý trong [ai-assistant.js](../js/modules/ai-assistant.js) chạy bằng quy tắc ngay trong trình duyệt. Màn hình ghi rõ **AI mô phỏng**. Không gọi mô hình từ xa, không dùng khóa dịch vụ và không gửi văn bản đi phân tích. Khi chọn nguồn REST, thao tác lưu học liệu đã duyệt có thể ghi vào API đã cấu hình.
+### Đợt chuẩn hóa và chia gói
 
-| Chức năng | Đầu vào và cách xử lý | Đầu ra sau khi duyệt |
-| --- | --- | --- |
-| AI-1 · [Sắp xếp và tóm tắt](../design/mockups/ai-summary-390-flow.jpg) | Học sinh ở trục hoặc giáo viên ở quản lý sự kiện chọn một hoặc hai mốc. So sánh năm và ngày, lấy câu đầu của bối cảnh và ghép với ý nghĩa đã lưu. | Ghi chú theo tài khoản. Không tự sửa hồ sơ lịch sử. |
-| AI-2 · [Truy vết nhân quả](../design/mockups/ai-chain-390-flow.jpg) | Chọn một mốc trên sơ đồ. Duyệt liên kết vào và ra, tập hợp các mốc có thể tới được và lý giải trên các cạnh kề. | Ghi chú. Tại trình dựng, nếu tìm thấy quan hệ gián tiếp, điền bản nháp để giáo viên kiểm tra và bấm thêm liên kết riêng. |
-| AI-3 · [Soạn câu hỏi](../design/mockups/ai-question-390-flow.jpg) | Giáo viên chọn mốc, bối cảnh và dạng đề. Trắc nghiệm dùng ba tên mốc gần năm làm phương án nhiễu. Tự luận dùng yêu cầu phân tích và gợi ý chấm. | Câu mang mã `GV` vào `quizQuestions`. Câu tự luận có thể dùng để giao bài. Câu trắc nghiệm có bộ lọc riêng. |
+- Công cụ sử dụng là ChatGPT Codex. Yêu cầu chính gồm đối chiếu mục 15 và 16, tách tệp theo vai trò, giữ nguyên dữ liệu và bố cục, kiểm chứng ba gói trên máy.
+- Trợ lý hỗ trợ phân tách mô-đun, sửa CSS và HTML, biên soạn hướng dẫn quay, tạo gói và chạy thử. Khi so với nhánh `dev`, việc chỉ chép tệp mới sẽ để lại các đường dẫn cũ. Hướng dẫn commit ghi rõ từng tệp cần loại bỏ.
+- Kiểm chứng bằng đối chiếu ảnh chụp, kiểm tra liên kết, chạy thử 23 màn hình, luồng nghiệp vụ và ghép các nhánh trong bản sao. Xem [báo cáo](qa-report.md).
+- Khi thực hành, từng thành viên ghi phần tự chỉnh sửa, lỗi gặp phải, cách thử, điều học được và đường dẫn commit thật trong PR. Phân công tệp và kịch bản quay thể hiện kế hoạch của nhóm. Lịch sử Git và bản ghi OBS là bằng chứng cá nhân.
 
-### Bài kiểm tra ba luồng
+## Ba trợ lý trong ứng dụng
 
-1. Mở trợ lý, chọn sự kiện và nhập ít nhất 10 ký tự. Thử tình huống **Thiếu dữ liệu**, bấm **Chỉnh sửa**. Phần nhập trước đó được giữ lại.
-2. Chọn **Lỗi xử lý** rồi **Phân tích**. Thử **Thử lại**, hoặc **Dùng thủ công** nếu muốn viết lại nội dung. Có thể **Bỏ qua** để đóng.
-3. Ở tình huống bình thường, quan sát trạng thái xử lý, đọc bản gợi ý và phần **Căn cứ**. Bấm **Từ chối** để quay lại mà chưa lưu.
-4. Phân tích lại rồi bấm **Chấp nhận**. Nếu sửa sau khi đã duyệt, nút lưu bị khóa tới lần duyệt tiếp theo. Bấm **Lưu** và kiểm tra ghi chú hoặc ngân hàng câu hỏi.
+Mã [ai-assistant.js](../js/modules/ai-assistant.js) vận hành tại máy bằng quy tắc xác định. Không có khóa dịch vụ AI hay yêu cầu gửi nội dung đến mô hình bên ngoài. Dữ liệu được người dùng chấp nhận có thể ghi vào API thực hành nếu đã cấu hình.
 
-## Giới hạn cần giải thích
+| Trợ lý | Dữ liệu và cách tạo gợi ý | Điều kiện ghi |
+|---|---|---|
+| AI-1 · Tóm tắt sự kiện | Ghép tóm tắt, diễn biến, ý nghĩa. Chọn câu mở và câu kết khác nhau của đầu vào | Học sinh lưu ghi chú cá nhân. Giáo viên nhận bản tóm tắt vào biểu mẫu rồi lưu sự kiện |
+| AI-2 · Truy vết nhân quả | Lấy các cạnh của chuỗi, sắp theo thời điểm kết quả rồi đánh số lời giải thích | Học sinh lưu ghi chú. Giáo viên nhận diễn giải trước khi kiểm tra và lưu liên kết |
+| AI-3 · Soạn câu hỏi | Dùng năm của mốc đã chọn, một đáp án đúng và ba mốc khác năm gần đó làm phương án nhiễu | Giáo viên xem lại bốn phương án, đáp án và căn cứ, đánh dấu xác nhận rồi duyệt lưu. Câu có mã `GV` |
 
-Chọn mốc gần năm có thể tạo phương án nhiễu quá dễ. Hai mốc nối được qua nhiều cạnh không mặc nhiên có quan hệ nhân quả trực tiếp. Tóm tắt theo câu đầu có thể bỏ sót chi tiết quan trọng. Vì vậy người duyệt cần đọc căn cứ, kiểm tra niên đại và chỉnh câu chữ trước khi lưu. Ba trợ lý không chấm bài tự luận thay giáo viên.
+## Quy trình và giới hạn
 
-Các kịch bản tự động nằm ở [kiểm thử nghiệp vụ](../tests/flows.mjs) và [kiểm thử điện thoại](../tests/journeys.mjs).
+1. Người dùng chọn một mốc hoặc chuỗi. Nội dung đầu vào có thể chỉnh sửa. Mẫu yêu cầu ít nhất 12 ký tự sau khi bỏ khoảng trắng đầu cuối.
+2. Giao diện báo đang xử lý, sau đó hiện bản đề xuất và căn cứ. Kết quả ban đầu chỉ đọc. **Chỉnh sửa** mở trường nhập.
+3. Ở trạng thái **Chưa chắc chắn**, nút chấp nhận bị khóa cho đến khi nội dung thay đổi. Kết quả lưu cần có ít nhất 8 ký tự. **Bỏ qua** đóng hộp thoại và giữ dữ liệu hiện tại.
+4. Ở trạng thái **Lỗi xử lý**, người dùng có thể thử lại với đầu vào trước đó hoặc chủ động chuyển sang nhập thủ công. Khi thử lại, chế độ chuyển về gợi ý thông thường.
+5. Ghi chú lưu theo mã người dùng, trợ lý và mốc. Gợi ý cho giáo viên đi qua biểu mẫu nghiệp vụ để kiểm tra thêm. Việc tạo gợi ý chưa làm thay đổi ngân hàng đề.
+
+Tóm tắt trích xuất có thể bỏ ý ở giữa. Truy vết dùng các liên kết đã có nên không tự phát hiện nguyên nhân lịch sử. Phương án nhiễu gần năm chưa bảo đảm chất lượng sư phạm. Người duyệt cần đối chiếu [nguồn học liệu](learning-sources.md), nhất là khi sửa năm hoặc đổi thứ tự đáp án.
+
+## Tái hiện
+
+Chạy `npm run journeys`. Bộ thử mở ba trợ lý, lần lượt kích hoạt lỗi và thử lại, chỉnh kết quả chưa chắc chắn, nhập thủ công, bỏ qua và kiểm tra dữ liệu không đổi. Các luồng riêng xác nhận ghi chú AI-1 và AI-2 được lưu, câu AI-3 chỉ xuất hiện sau khi duyệt.

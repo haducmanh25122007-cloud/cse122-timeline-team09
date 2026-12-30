@@ -1,117 +1,163 @@
-import { db, active, byId, save } from '../api.js';
-import { current } from '../auth.js';
+// Lưu nháp, nộp bài và đọc phản hồi từ giáo viên.
 import {
+  main,
   $,
-  $$,
   esc,
-  pic,
-  heading,
-  link,
-  textarea,
+  params,
+  href,
   date,
-  submit,
-  status,
+  link,
+  btn,
+  heading,
+  field,
+  on,
   empty,
-  param,
+  tag,
   toast,
-  confirmAction,
-  student,
+  modal,
+  today
 } from '../ui.js';
-
-export function render(main) {
-  const user = current();
-  const work = active('assignments')
-    .filter((a) => a.className === user.className)
+import { current } from '../auth.js';
+import { db, active, save, byId } from '../api.js';
+const tasks = () =>
+  active('assignments')
+    .filter(a => a.className === current().className)
     .sort((a, b) => a.due.localeCompare(b.due));
-  const find = (id) => db.submissions.find((s) => s.userId === user.id && s.assignmentId === id);
-  const draftKey = (id) => 'sk09.draft.' + user.id + '.' + id;
-  let selected = work.find((a) => a.id === param('id')) || work[0];
-  main.innerHTML =
-    heading(
-      'Bài tập của tôi',
-      'Lớp ' + esc(user.className) + ' · Viết bài tự luận, lưu nháp và xem nhận xét của giáo viên.',
-      '',
-      'Góc học tập'
-    ) +
-    `<div class="work-grid"><aside class="panel"><h2>Bài được giao</h2><div id="work-list"></div></aside><section id="work" class="panel stack"></section></div>`;
-  function draw() {
-    $('#work-list').innerHTML =
-      work
-        .map(
-          (a) =>
-            `<button class="work-choice ${a.id === selected.id ? 'selected' : ''}" data-work="${a.id}"><span class="with-thumb">${byId('events', a.relatedEventId) ? pic(byId('events', a.relatedEventId), 'thumb') : ''}<strong>${esc(a.title)}</strong></span><div class="spread"><small>${date(a.due)}</small>${status(find(a.id)?.status || (localStorage.getItem(draftKey(a.id)) ? 'draft' : 'due'))}</div></button>`
-        )
-        .join('') || empty('Chưa có bài tập.');
-    $$('[data-work]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          selected = byId('assignments', b.dataset.work);
-          draw();
-          if (innerWidth < 800) $('#work').scrollIntoView();
-        })
+const sent = id =>
+  db.submissions.find(s => s.assignmentId === id && s.userId === current().id && s.status !== 'draft');
+const key = id => 'skn.draft.' + current().id + '.' + id;
+const words = s => s.trim().split(/\s+/).filter(Boolean).length;
+
+function state(a) {
+  const s = sent(a.id);
+  if (s) return s.status === 'graded' ? tag(s.score + '/10', 'good') : tag('Đã nộp', 'info');
+  return a.due < today()
+    ? tag('Quá hạn', 'bad')
+    : localStorage.getItem(key(a.id))
+      ? tag('Bản nháp', 'warn')
+      : tag('Chưa nộp');
+}
+
+export function render() {
+  const list = tasks();
+  let selected =
+    list.find(a => a.id === params.get('assignment')) || list.find(a => !sent(a.id)) || list[0];
+  main.innerHTML = `
+    <div class="wrap within">
+      ${heading('Bài tập tự luận', 'Bài tập của tôi', 'Lớp ' + current().className + ' · Bản nháp tự động lưu trên thiết bị này.')}
+      <div class="split" id="workspace">
+        <aside id="task-list" class="panel stack-sm">
+        </aside>
+        <article id="task-body" class="panel stack"></article>
+      </div>
+    </div>
+  `;
+  if (!selected) {
+    $('#workspace').innerHTML = empty(
+      'Chưa có bài tập',
+      'Các bài giáo viên giao cho lớp sẽ xuất hiện ở đây.'
     );
-    if (!selected) {
-      $('#work').innerHTML = empty('Giáo viên chưa giao bài cho lớp này.');
-      return;
-    }
+    return;
+  }
+  function draw() {
     const a = selected,
-      prev = find(a.id),
-      key = draftKey(a.id);
-    const editable = !prev || prev.status === 'revision_requested';
-    const past = new Date(a.due).getTime() < Date.now();
-    $('#work').innerHTML = `<div class="spread"><h2>${esc(a.title)}</h2>${status(prev?.status || 'due')}</div>
-      <p>${esc(student(a.teacherId))} · Hạn nộp ${esc(new Date(a.due).toLocaleString('vi-VN'))} · ${a.maxScore} điểm</p><div class="note">${esc(a.instructions)}</div>
-      ${a.relatedEventId ? link('student-timeline', 'Xem mốc liên quan', 'text-link', '?event=' + a.relatedEventId) : ''}
-      ${prev?.feedback ? `<aside class="note"><strong>Phản hồi của giáo viên ${prev.score != null ? '· ' + prev.score + '/' + a.maxScore : ''}</strong><p>${esc(prev.feedback)}</p></aside>` : ''}
-      ${
-        editable
-          ? `<form class="stack" id="essay">${textarea('text', 'Bài làm', localStorage.getItem(key) ?? prev?.text ?? '', 'required maxlength="12000" placeholder="Trình bày lập luận và dẫn chứng lịch sử…"')}
-      <div class="spread"><span id="words"></span><small id="draft-info" aria-live="polite"></small></div>${past ? '<p class="warning">Đã qua hạn. Bài nộp sẽ được đánh dấu muộn.</p>' : ''}
-      <div class="actions end"><button type="button" class="soft" id="draft">Lưu nháp</button><button class="action" id="send-essay">${prev ? 'Nộp lại' : 'Nộp bài'}</button></div></form>`
-          : `<h3>Bài làm đã nộp</h3><p class="pre-line">${esc(prev.text)}</p>`
-      }`;
-    if (!editable) return;
-    const field = $('#f-text');
-    const count = () => {
-      $('#words').textContent = (field.value.trim().match(/\S+/g) || []).length + ' từ';
-    };
-    const draft = () => {
-      localStorage.setItem(key, field.value);
-      $('#draft-info').textContent = 'Đã lưu trên thiết bị';
-      count();
-    };
-    field.oninput = draft;
-    $('#draft').onclick = () => {
-      draft();
-      toast('Đã lưu bản nháp.');
-    };
-    count();
-    submit($('#essay'), async ({ text }) => {
-      if (
-        !(await confirmAction(
-          'Nộp bài tự luận?',
-          'Giáo viên sẽ nhận được bài của bạn. Bạn chỉ có thể sửa khi giáo viên yêu cầu.',
-          'Xác nhận nộp'
-        ))
+      s = sent(a.id),
+      draft = localStorage.getItem(key(a.id)) || '';
+    history.replaceState({}, '', '?assignment=' + a.id);
+    $('#task-list').innerHTML = `<h2>Danh sách bài</h2>${list
+      .map(
+        t => `
+          <button type="button" class="task-choice stack-sm" data-task="${esc(t.id)}" aria-pressed="${t.id === a.id}"><strong>${esc(t.title)}</strong>
+          <div class="rowline">
+            <small>${date(t.due)}</small>
+            ${state(t)}
+          </div>
+          </button>
+        `
       )
-        return;
-      await save(
-        'submissions',
-        {
-          userId: user.id,
-          assignmentId: a.id,
-          text,
-          status: 'submitted',
-          score: null,
-          feedback: '',
-          late: new Date(a.due) < new Date(),
-        },
-        prev?.id
+      .join('')}`;
+    $('#task-body').innerHTML =
+      `<header class="stack-sm"><div class="rowline"><span class="eyebrow">Hạn nộp · ${date(a.due)}</span>${state(a)}</div><h2>${esc(a.title)}</h2><small class="sub">Giáo viên · ${esc(byId('users', a.teacherId)?.name)}</small></header>
+      <p class="preserve">${esc(a.instructions)}</p><div>${link(href('student-timeline') + '?event=' + a.relatedEventId, 'Đọc tư liệu liên quan', 'arrow', 'text-link')}</div>
+      ${
+        s
+          ? `<section class="inset stack-sm"><div class="rowline"><h3>Bài đã nộp</h3><small>${date(s.submittedAt)} · ${words(s.text)} từ</small></div><p class="preserve">${esc(s.text)}</p></section>
+      <div class="stack-sm"><h3>${s.status === 'graded' ? 'Nhận xét · ' + s.score + '/10' : 'Đang chờ giáo viên chấm'}</h3><p class="preserve">${esc(s.feedback)}</p></div>`
+          : `
+            <form class="stack" id="submission">
+              ${field('essay', 'Bài làm của bạn', draft, 'textarea', 'required maxlength="25000" placeholder="Trình bày lập luận và dẫn chứng của bạn…"')}
+              <div class="rowline small sub">
+                <output id="word-count">${words(draft)} từ</output><span id="draft-state" role="status">${draft ? 'Đã khôi phục bản nháp' : ''}</span>
+              </div>
+              ${a.due < today() ? '<p class="notice">Bài nộp sẽ được ghi nhận là nộp muộn.</p>' : ''}
+              <div class="actions">
+                ${btn('Lưu nháp', 'id="draft"', 'file')}
+                <button class="button primary" type="submit">Nộp bài</button>
+              </div>
+            </form>
+          `
+      }`;
+    if (s) return;
+    const input = $('#essay');
+    function store() {
+      try {
+        localStorage.setItem(key(a.id), input.value);
+        $('#word-count').textContent = words(input.value) + ' từ';
+        $('#draft-state').textContent = 'Đã lưu lúc ' + new Date().toLocaleTimeString('vi-VN');
+      } catch {
+        $('#draft-state').textContent = 'Không đủ bộ nhớ. Hãy sao chép lại bài làm.';
+      }
+    }
+    input.addEventListener('input', store);
+    $('#draft').addEventListener('click', () => {
+      store();
+      toast('Đã lưu nháp.');
+    });
+    $('#submission').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const text = input.value.trim();
+      if (!text) return toast('Bài làm còn trống.');
+      const d = modal(
+        'Xác nhận nộp bài',
+        `
+          <p>Bài “${esc(a.title)}” có ${words(text)} từ. Sau khi nộp, bạn không thể sửa nội dung.</p>
+          <div class="actions">
+            ${btn('Đọc lại', 'data-close')}
+            ${btn('Xác nhận nộp', 'id="confirm-submit"', 'send', 'button primary')}
+          </div>
+          <p role="alert" class="error-text">
+          </p>
+        `
       );
-      localStorage.removeItem(key);
-      draw();
-      toast('Đã nộp bài cho giáo viên.');
+      const confirm = $('#confirm-submit', d);
+      confirm.addEventListener('click', async () => {
+        confirm.disabled = true;
+        try {
+          await save('submissions', {
+            userId: current().id,
+            assignmentId: a.id,
+            text,
+            score: null,
+            feedback: '',
+            submittedAt: new Date().toISOString(),
+            late: today() > a.due,
+            status: 'submitted'
+          });
+          localStorage.removeItem(key(a.id));
+          d.close();
+          draw();
+          toast('Đã nộp bài cho giáo viên.');
+        } catch (err) {
+          $('.error-text', d).textContent = err.message;
+          confirm.disabled = false;
+        }
+      });
     });
   }
+  on(main, 'click', '[data-task]', el => {
+    selected = list.find(a => a.id === el.dataset.task);
+    draw();
+    if (innerWidth <= 1020) $('#task-body').scrollIntoView({ block: 'start' });
+  });
   draw();
 }

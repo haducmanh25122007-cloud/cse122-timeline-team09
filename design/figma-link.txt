@@ -1,14 +1,12 @@
-SỬ KÝ SỐ · BTL-09 · VJZUD4
+Sử Ký Số · Sử Ký Ngày Nay · VJZUD4
 
-Chưa có URL tệp Figma được xác minh. Nhóm bàn giao giao diện HTML/CSS, bảng mẫu vector và ảnh chụp từ trình duyệt.
+Nhóm chưa cung cấp URL tệp Figma. Giao diện được thiết kế trực tiếp bằng HTML và CSS. Các liên kết dưới đây trỏ tới sản phẩm và tài liệu có thể kiểm tra.
 
-Bảng mẫu SVG có thể nhập vào Figma
-https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/design/figma-kit.svg
-
-Trải nghiệm giao diện
+Bản chạy
 https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/
 
-Hệ thống thiết kế và ảnh chụp
-https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/tree/main/design
+Hệ thống thiết kế
+https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/blob/main/design/design-system.md
 
-Để chỉnh sửa, kéo tệp figma-kit.svg vào một trang thiết kế trống. Dùng Playfair Display, Merriweather và Be Vietnam Pro cho mẫu chữ. Các nhóm panorama, typography, palette, source-comparison và tour-controls có thể chỉnh sửa riêng. Ảnh nhúng giữ quyền sử dụng nêu trong docs/photo-credits.md. Thư mục mockups/ chứa 72 ảnh chụp của 23 màn hình và các trạng thái tương tác.
+Ảnh tham chiếu cho frame desktop 1440 × 960 và mobile 390 × 844
+https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/tree/main/design/mockups

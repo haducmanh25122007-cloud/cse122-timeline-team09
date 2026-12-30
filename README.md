@@ -1,104 +1,115 @@
-# TimeLine · Sử Ký Số
+# Sử Ký Số
 
-**BTL-09 · Hệ thống hỗ trợ giảng dạy và học tập môn Lịch sử**
-Phát triển ứng dụng Web cơ bản · CSE122-67ANM01 · Sử Ký Ngày Nay · VJZUD4
+**TimeLine · BTL-09** là website học Lịch sử qua ảnh tư liệu, trục thời gian và sơ đồ nhân quả. Học sinh có thể đi từ một đáp án sai về đúng mốc kiến thức, rồi dùng tư liệu để viết bài. Giáo viên biên tập nội dung, giao bài và phản hồi ngay trên cùng bộ dữ liệu.
 
-[Trải nghiệm trên GitHub Pages](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/) · [Đăng nhập nhanh](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/pages/login.html) · [23 màn hình](docs/screen-list.md) · [Kịch bản bảo vệ](docs/obs-video-script-guide.md)
+[Trải nghiệm trên GitHub Pages](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/) · [Đăng nhập nhanh](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/pages/login.html) · [Ảnh giao diện](design/mockups/README.md) · [Kịch bản bảo vệ](docs/obs-video-script-guide.md)
 
-![Cảnh ghép Ngọ Môn lúc hoàng hôn, tiêu đề Dòng chảy lịch sử Việt Nam và nút xem hành trình](design/mockups/index-1440-light.jpg)
+![Trang chủ với ảnh tư liệu Điện Biên Phủ](design/mockups/index-1440-light.jpg)
 
-## Khám phá không cần đăng nhập
+## Thành viên và phạm vi
 
-- Chọn **Xem hành trình** để đi qua bảy mốc từ 1930 đến 2007. Có thể tạm dừng, chọn năm, vuốt hoặc dùng phím trái và phải. Phím Escape đóng trình xem.
-- Ở [Dấu mốc lịch sử](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/#milestones), chọn **1954** rồi kéo thanh giữa tranh và ảnh. Chọn **Xem ảnh gốc** để đọc chú thích và nguồn, hoặc **Đọc câu chuyện** để mở hồ sơ sự kiện.
-- Tìm “dien bien” trong [thư viện 19 ảnh](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/pages/visitor-preview.html?view=photos). Mở ảnh, phóng to rồi kéo để xem chi tiết. [Thư viện 35 tranh](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/pages/visitor-preview.html?view=gallery) có bộ lọc riêng theo giai đoạn.
-- Thử câu hỏi ở cuối trang chủ hoặc mở **Cài đặt** để đổi cỡ chữ, chủ đề và chọn **Giảm chuyển động**. Khi thiết bị yêu cầu giảm chuyển động, cảnh mở đầu và hành trình chờ người xem chủ động phát.
+| Thành viên | Phạm vi | Số trang |
+|---|---|---:|
+| TRAN ANH TAI · 2551271212 · Nhóm trưởng | Khách, học sinh và responsive | 8 |
+| PHAN TAT QUAN · 2551271203 | Giáo viên, Mock API và review PR | 5 |
+| HA DUC MANH · 2551271180 | Quản trị, các trang chung, tích hợp và phát hành | 10 |
 
-| Hành trình lịch sử | Tranh và ảnh tư liệu |
-| --- | --- |
-| ![Hành trình qua mốc 1954](design/mockups/tour-1440-flow.jpg) | ![Đối chiếu tranh với ảnh tại Điện Biên Phủ](design/mockups/comparison-1440-flow.jpg) |
+Xem [phân công](docs/team-assignment.md), [danh mục 23 trang](docs/screen-list.md) và [video cần quay](docs/obs-video-script-guide.md). Các liên kết GitHub Pages luôn phản ánh bản đã phát hành từ `main`. Dùng máy chủ cục bộ để xem bản đang làm trên nhánh.
 
-Cảnh mở đầu ghép ảnh Ngọ Môn của Fox Daniel Huynh với Thung Nham của Yenthuong225 theo CC BY-SA 4.0. [Nguồn và giấy phép của từng ảnh](docs/photo-credits.md).
+## Khám phá triển lãm
 
-## Thử một hành trình học
+Dùng mũi tên ở ảnh bìa để chuyển qua bốn sự kiện hoặc chọn thẳng năm 1945, 1954, 1973 hay 1975. Mở tên sự kiện để xem tư liệu, tác giả và bối cảnh. Thanh đọc ở mép trên theo dõi vị trí cuộn. Nếu thiết bị bật giảm chuyển động, nội dung sẽ hiện ngay.
 
-1. Vào **Đăng nhập → Học sinh**. Mở **Trục thời gian**, tìm “Điện Biên Phủ” và chọn mốc 07/05/1954. Đọc diễn biến, đánh dấu đã học rồi mở **Xem nhân quả**.
-2. Bấm **Chạy truy vết từng bước**. Chọn nhãn nối đến Hiệp định Genève để đọc căn cứ. Quay lại mốc và bấm **Ôn câu liên quan** để làm bài có lời giải.
-3. Vào **Ôn thi THPT** để làm đề 0801 trong 50 phút, hoặc luyện theo năm và chủ đề. Nộp bài để xem điểm, nhóm kiến thức cần ôn và lịch sử.
-4. Tại **Bài tập**, nộp bài “Thời cơ tháng Tám”. Đổi sang giáo viên ở cùng trình duyệt, chấm bài, rồi trở lại tài khoản học sinh và mở thông báo nhận xét.
+Giao diện sử dụng xanh ngọc, vàng đồng, Playfair Display và Be Vietnam Pro. Xem [quy tắc thiết kế và ba mẫu tham khảo](design/design-system.md) cùng [ảnh điện thoại](design/mockups/index-390-light.jpg). Thư viện có 73 ảnh JPEG tư liệu thật lưu cục bộ, rộng từ 809 px, kèm tác giả và giấy phép. Họa tiết trống đồng SVG đã được thay bằng ảnh hiện vật thật.
 
-## Tài khoản minh họa
+## Thử trong ba phút
 
-Trang đăng nhập có bốn nút theo vai trò. Mật khẩu mẫu chung là `SuKy2026!`. Đây là dữ liệu dành cho bài tập giao diện. Chỉ dùng thông tin giả khi thử đăng ký.
+1. Chọn **Đăng nhập → Học sinh → Trục thời gian**. Tìm “Điện Biên Phủ”, mở ảnh và xem thông tin tác giả. Chuyển giữa ba bộ sách để xem số bài của từng bộ.
+2. Mở **Xem chuỗi nhân quả**. Chọn **Truy vết từng bước** để đọc quan hệ giữa chiến thắng ngày 7/5/1954 và việc đàm phán tại Genève.
+3. Mở **Nội dung bài học** từ tổng quan hoặc trục thời gian. Chọn khối → chương → bài, tìm theo nội dung, đối chiếu ba bộ sách và đánh dấu hoàn thành. Nút cuối bài mở đúng đề ôn hoặc mốc liên quan. **Ôn thi THPT** có đủ cấp bài / chương / khối / thi thử. Hai đề bấm giờ gồm mã 0801 năm 2025 và đề GDPT 2018 tự biên soạn, mỗi đề có 24 câu lựa chọn + 4 nhóm đúng/sai trong 50 phút.
+4. Trong **Bài tập**, lưu nháp và nộp một bài. Đăng xuất ở ảnh đại diện, chọn **Giáo viên → Bài tập → Chấm bài**. Cho điểm, nhận xét và mở lại tài khoản học sinh để xem phản hồi.
+5. Chọn **Quản trị viên → Cấu hình → API và dữ liệu** để thử trạng thái tải, rỗng hoặc lỗi. Khôi phục mẫu sẽ thay dữ liệu thực hành trên trình duyệt và kết thúc phiên hiện tại.
 
-| Vai trò | Email | Có thể thử |
-| --- | --- | --- |
-| Khách | Không cần tài khoản | Xem hành trình, so sánh ảnh, mở trục, thử một câu hỏi |
-| Học sinh | `hs1@suky.example` | Học, làm đề, nộp bài lớp 12A1 |
-| Giáo viên | `gv1@suky.example` | Dựng học liệu, giao và chấm bài lớp 12A1 |
-| Quản trị viên | `admin@suky.example` | Phân vai trò, quản lý giai đoạn, cấu hình dữ liệu |
+## Chạy cục bộ
 
-Cặp `gv2@suky.example` và `hs4@suky.example` thuộc lớp 12A2. Phiên đăng nhập theo tab. Dữ liệu cục bộ dùng chung cho các tab cùng trình duyệt và cùng địa chỉ gốc. Tải lại trang đang mở để nhận thay đổi từ tab khác.
+Mở terminal trong thư mục chứa `index.html`. Máy chủ tĩnh chỉ cần Node.js 22 trở lên, không cần cài thư viện để chạy.
 
-## Chạy bằng máy chủ tĩnh
-
-Tại thư mục chứa `index.html`, chạy lệnh sau rồi mở [trang chủ cục bộ](http://127.0.0.1:8000/).
-
-```sh
-python -m http.server 8000 --bind 127.0.0.1
+```powershell
+npm start
 ```
 
-HTML5, Bootstrap 6.0.0-alpha.2 qua CDN, CSS tự viết và JavaScript ES Modules chạy trực tiếp. Dùng HTTP trên loopback hoặc HTTPS để trình duyệt nạp mô-đun, JSON và Web Crypto. Nhấp đúp tệp qua `file://` sẽ không khởi tạo đúng ứng dụng. Ảnh, tranh, biểu tượng, phông chữ và dữ liệu mẫu nằm ngay trong kho. Bootstrap được nạp riêng từ jsDelivr.
+Truy cập [trang chủ cục bộ](http://127.0.0.1:8080/). Mở qua HTTP để trình duyệt nạp được ES Modules và JSON. GitHub Pages phục vụ trực tiếp các tệp trong nhánh `main`. Bootstrap 6.0.0-alpha.2 được tham chiếu từ jsDelivr. Phông và ảnh nằm trong kho. Có thể đổi cổng bằng biến `PORT`.
 
-### Chọn nguồn dữ liệu
+### Tài khoản thực hành
 
-- **Bản mẫu cục bộ** là mặc định trên Pages. Lần đầu, `js/api.js` đọc `assets/data/db.json`, sau đó dùng `localStorage` với tiền tố `sk09.`. Thêm, sửa, lưu trữ và khôi phục chỉ thay đổi bản trong trình duyệt.
-- **JSON Server** dùng khi cần chung dữ liệu giữa các trình duyệt. Giữ máy chủ tĩnh chạy, mở terminal thứ hai và chạy hai lệnh dưới đây. Trong **Cài đặt → Nguồn dữ liệu**, chọn **JSON Server / MockAPI**, nhập `http://127.0.0.1:3001` rồi lưu. Kiểm tra nhãn **API** ở chân trang.
+Bốn nút đăng nhập nhanh tương ứng với Khách, Học sinh, Giáo viên và Quản trị viên. Khách không cần tài khoản. Ba tài khoản mẫu dưới đây dùng mật khẩu `SuKy2026!`.
 
-```sh
+| Vai trò | Email | Thao tác chính |
+|---|---|---|
+| Học sinh | `student@sukiso.example` | Học theo mốc, luyện thi, nộp bài lớp 12A1 |
+| Giáo viên | `teacher@sukiso.example` | Dựng bài giảng, giao bài, chấm điểm |
+| Quản trị viên | `admin@sukiso.example` | Gán lớp và vai trò, cấu hình sách và nguồn dữ liệu |
+
+Đây là bài thực hành frontend. Phiên đăng nhập, phân quyền, mã khôi phục và ba trợ lý đều được mô phỏng ở phía trình duyệt. Chỉ dùng thông tin mẫu. Trên Pages, dữ liệu dùng chung giữa các vai trò trong cùng hồ sơ trình duyệt và cùng địa chỉ web. Hai máy khác nhau cần một API dùng chung để thấy dữ liệu của nhau.
+
+### JSON Server tùy chọn
+
+Dùng Node.js 22 trở lên và mở terminal thứ hai. Lệnh `npm ci` cài các công cụ phát triển theo `package-lock.json`.
+
+```powershell
 npm ci
 npm run api
 ```
 
-Lệnh `npm run api` chạy JSON Server 0.17.4 và ghi vào `db.json` gốc. Nếu muốn giữ nguyên dữ liệu mẫu khi thử, sao chép `db.json` thành `test-results/demo.json` rồi chạy `npx json-server --watch test-results/demo.json --port 3001 --host 127.0.0.1`. Tạo thư mục `test-results` trước nếu cần. Với MockAPI, cần đủ chín tài nguyên cùng tên, hỗ trợ GET danh sách, POST và PUT theo ID, cho phép CORS. Dùng API HTTPS khi chạy từ Pages.
+Đặt nguồn dữ liệu trong trang quản trị thành `http://127.0.0.1:3001` khi dùng máy chủ cục bộ. Lệnh `npm run api` chạy JSON Server 0.17.4 trực tiếp trên `db.json` và các thao tác ghi sẽ thay đổi tệp đó. Khi cần giữ nguyên bản mẫu, có thể chạy trên một bản sao riêng.
 
-Nếu một tài nguyên không đọc được lúc khởi tạo, ứng dụng chuyển sang bản cục bộ và báo ở giao diện. Hai nguồn độc lập, không tự đồng bộ hai chiều. Lỗi trong lúc ghi được báo để người dùng thử lại. **Khôi phục dữ liệu mẫu** yêu cầu xác nhận, xóa nháp, bài thi đang làm, ghi chú, nhật ký và dữ liệu cục bộ của dự án, rồi đưa về đăng nhập. Thao tác này giữ tùy chọn giao diện và không ghi vào máy chủ từ xa.
-
-### Kiểm tra trên trình duyệt
-
-Dùng Node.js 20+ và Google Chrome. Các thư viện npm chỉ phục vụ phát triển và kiểm thử. Mở máy chủ ở cổng QA trong terminal thứ nhất.
-
-```sh
-python -m http.server 8080 --bind 127.0.0.1
+```powershell
+New-Item -ItemType Directory -Force test-results
+Copy-Item db.json test-results/demo.json
+npx json-server --watch test-results/demo.json --port 3001 --host 127.0.0.1
 ```
 
-Trong terminal thứ hai, chạy các lệnh sau.
+Để trống URL để quay lại dữ liệu trên thiết bị. Một MockAPI tương thích cần hỗ trợ GET danh sách, POST và PUT theo `id` cho cả 12 danh mục. Với Pages, dùng dịch vụ HTTPS cho phép CORS. Nếu tải API không thành công, ứng dụng dùng bản đã lưu trên máy hoặc `assets/data/db.json`. Khi ghi từ xa thất bại, giao diện báo lỗi để người dùng thử lại. Hai nguồn không tự hợp nhất. Nút khôi phục không sửa máy chủ từ xa.
 
-```sh
+## Dữ liệu và kiểm thử
+
+| Danh mục | Số bản ghi ban đầu | Danh mục | Số bản ghi ban đầu |
+|---|---:|---|---:|
+| `users` | 9 | `quizQuestions` | 264 |
+| `periods` | 19 | `quizResults` | 6 |
+| `events` | 83 | `assignments` | 6 |
+| `timelines` | 9 | `submissions` | 8 |
+| `causalityLinks` | 34 | Ảnh JPEG lưu kèm | 73 |
+| `grades` | 3 | `chapters` | 19 |
+| `lessons` | 51 | Bộ SGK được đối chiếu | 3 |
+
+51 bài gồm 21 bài lớp 10, 13 bài lớp 11 và 17 bài lớp 12, đối chiếu đủ mục lục của ba bộ SGK. Mỗi bài có mục tiêu, bốn phần kiến thức, niên biểu, tư liệu và hai đường dẫn học tiếp. Tiến độ được lưu theo tài khoản.
+
+264 câu gồm 60 câu từ các đề đã đối chiếu và 204 câu tự biên soạn. Đề chính thức 2025 mã 0801 có đủ 28 câu; các năm 2021–2024 hiện là tuyển chọn sáu câu/năm, đề tham khảo có tám câu, kèm liên kết mở toàn bộ nguồn. Không gắn nhãn các bộ tuyển chọn này là đề đầy đủ. Có thêm đề GDPT 2018 do nhóm biên soạn đúng cấu trúc 24 + 4. Mỗi kết quả lưu phạm vi và phân tích theo khối, chương, bài vào `quizResults`.
+
+Phần trích dẫn và bảng tư liệu được lược thuật có xuất xứ; đoạn trích nguyên văn được phân biệt với đoạn đọc biên soạn. Các mốc, câu hỏi và liên kết có thể tra cứu trong [hồ sơ học liệu](docs/learning-sources.md). Bài làm và điểm mẫu là dữ liệu minh họa. `node scripts/build-curriculum.mjs` dựng đồng thời hai tệp dữ liệu và giữ bản ghi người dùng. `python scripts/media-complete.py` kiểm tra ảnh, kích thước và SHA-256; thêm `--download` để khôi phục ảnh thiếu từ nguồn.
+
+```powershell
 npm ci
 npm test
+npm run qa:scroll
+npm run qa:interaction
 ```
 
-`npm run test:museum` kiểm tra chuyển cảnh, so sánh tranh và ảnh, điều khiển bàn phím, thao tác cảm ứng và giảm chuyển động. `npm run check` chạy riêng các kiểm tra tĩnh và điểm thi. Có thể dùng Chromium của Playwright bằng cách chạy `npx playwright install chromium` và đặt biến môi trường `QA_BROWSER=bundled`. [Quy trình QA](docs/qa-report.md) giải thích cách chụp lại ảnh, đọc ma trận và chạy trên bản phát hành.
+Bộ thử ưu tiên Chrome đã cài. Nếu máy chưa có Chrome, dùng `npx playwright install chromium`. Có thể chạy riêng `npm run check`, `npm run qa`, `npm run journeys`, `npm run qa:lessons` và `npm run qa:levels`. Đặt `$env:BTL09_PORT='8080'` khi muốn kiểm thử trực tiếp máy chủ `npm start` đang chạy. Ma trận tạo ảnh toàn trang và báo cáo tại `test-results/`. Đặt `$env:MOCKUPS='1'` trước khi chạy để lưu lại bộ ảnh trình bày trong `design/mockups/`.
 
-## Cấu trúc và phạm vi
+`npm run qa:history` kiểm tra lưu sự kiện/giai đoạn trước Công nguyên, năm sau Công nguyên dưới 1000, ngày nhuận và thứ tự niên đại. Bộ kiểm tra cũng xác nhận năm 0, ngày không tồn tại và khoảng thời gian đảo ngược bị từ chối.
 
-| Vị trí | Trách nhiệm |
-| --- | --- |
-| `index.html`, `pages/`, `404.html` | Trang chủ, 22 trang con, bộ chuyển hướng khi Pages gặp đường dẫn sai |
-| `css/`, `assets/` | Token sáng tối, bố cục đáp ứng, phông chữ, tranh và bản sao dữ liệu |
-| `js/main.js`, `js/auth.js`, `js/ui.js` | Khởi tạo, kiểm tra vai trò, điều hướng, hộp thoại, biểu mẫu và trạng thái |
-| `js/api.js`, `db.json` | Dữ liệu cục bộ hoặc REST, kiểm tra nguồn và phục hồi |
-| `js/modules/` | Hành trình, triển lãm ảnh, trục, đồ thị, chấm thi, bài nộp, giáo viên, quản trị và ba trợ lý mô phỏng |
-| `design/`, `docs/`, `tests/` | Thiết kế, ảnh thật của giao diện, hồ sơ học phần và kiểm thử tự động |
+## Tài liệu bàn giao
 
-Ngân hàng có **60 câu lược soạn** từ đề thi 2021–2025 và đề tham khảo chương trình 2018. Mỗi câu giữ năm, mã, số thứ tự, thứ tự lựa chọn, lời giải và nguồn. [Bảng đối chiếu](docs/exam-sources.md) phân biệt bản gốc, nơi đăng lại và khóa chấm. OTP, phân quyền và ba luồng AI là mô phỏng phía trình duyệt. Không dùng bản demo làm dịch vụ lưu trữ hồ sơ thật hay tổ chức thi chính thức.
+| Nội dung | Tệp |
+|---|---|
+| Mục tiêu, kiến trúc, bốn kỹ năng và mô hình dữ liệu | [Đề xuất dự án](docs/project-proposal.md) |
+| Đường dẫn và tiêu chí kiểm tra | [23 màn hình](docs/screen-list.md) |
+| CSE122-67ANM01 · Sử Ký Ngày Nay · VJZUD4 | [Phân công nhóm](docs/team-assignment.md) |
+| Trợ lý mô phỏng, cách duyệt và giới hạn | [Báo cáo sử dụng AI](docs/ai-usage-report.md) |
+| Giấy phép ảnh và xuất xứ | [73 ảnh tư liệu và ảnh nền](docs/image-attributions.md) |
+| Bảng màu, phông, bố cục và quy tắc tương tác | [Hệ thống thiết kế](design/design-system.md) · [Tình trạng Figma](design/figma-link.txt) |
+| Phạm vi kiểm tra và cách tái hiện | [Biên bản QA](docs/qa-report.md) |
 
-## Hồ sơ bàn giao
-
-- [Đề xuất và mô hình dữ liệu](docs/project-proposal.md) · [Danh sách màn hình](docs/screen-list.md) · [Phân công nhóm](docs/team-assignment.md)
-- [Báo cáo sử dụng AI](docs/ai-usage-report.md) · [Nguồn đề và đáp án](docs/exam-sources.md) · [Kiểm thử](docs/qa-report.md)
-- [Hệ thống thiết kế](design/design-system.md) · [Tài nguyên Figma](design/figma-link.txt) · [Ảnh chụp](design/mockups/) · [Kịch bản OBS](docs/obs-video-script-guide.md)
-- [Đề tài trên hệ thống học phần](https://vietcodedi.id.vn/projects/topics/9) có thể yêu cầu đăng nhập.
-
-GitHub Pages phục vụ trực tiếp nhánh `main` tại `/`. Mọi đường dẫn nội bộ của ứng dụng đều tương đối theo thư mục dự án. Tệp `404.html` tại gốc chuyển yêu cầu sai về `pages/404.html`.
+Kho [cse122-timeline-team09](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09) sử dụng nhánh tính năng, tích hợp qua `dev` và phát hành từ `main`. Toàn bộ thay đổi có thể tra cứu trong [lịch sử Pull Request](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pulls?q=is%3Apr+is%3Amerged).

@@ -1,63 +1,82 @@
-import { revealSections } from './modules/motion.js';
-import { init, simulation, setSimulation, wait, restore } from './api.js';
-import { allowed, role } from './auth.js';
-import { $, shell, page, url, applyPrefs, empty, esc, toast, confirmAction } from './ui.js';
+// Khởi động trang theo vai trò và trạng thái dữ liệu.
+import { setupMotion } from './motion.js';
+import { init, simulation, setSimulation, usingFallback, wait, setBase } from './api.js';
+import { allowed, role, dashboard } from './auth.js';
+import { $, main, shell, page, href, empty, btn, toast } from './ui.js';
 
-const main = $('#main');
-const modules = {
-  index: 'home',
-  'visitor-preview': 'timeline',
-  'student-timeline': 'timeline',
-  'student-dashboard': 'student',
-  'student-causality': 'causality',
-  'student-quiz': 'quiz',
-  'student-submission': 'submission',
-};
+// Hiển thị lỗi kèm cách thử lại hoặc trở về bản dữ liệu cục bộ.
+function notice(title, desc, glyph, resetApi = false) {
+  main.innerHTML = `
+    <div class="wrap within">
+      <h1>${title}</h1>
+      <div class="block-section">
+        ${empty(
+          title,
+          desc,
+          btn('Thử lại', 'id="retry"', 'reset', 'button primary') +
+            (resetApi ? btn('Dùng dữ liệu cục bộ', 'id="local"') : ''),
+          glyph
+        )}
+      </div>
+    </div>
+  `;
+  $('#retry').addEventListener('click', () => {
+    setSimulation('normal');
+    location.reload();
+  });
+  $('#local')?.addEventListener('click', () => {
+    setBase('');
+    location.reload();
+  });
+}
+
+// Nạp dữ liệu trước khi kiểm tra quyền và dựng nội dung.
 async function start() {
-  applyPrefs();
+  const mode = simulation();
+  const demo = !['settings', 'admin-config', 'login', '403', '404'].includes(page);
+  if (demo && mode === 'loading') await wait(1800);
   try {
     await init();
-    if (!allowed(page)) {
-      location.replace(url(role() === 'visitor' ? 'login' : '403', '?next=' + encodeURIComponent(page)));
-      return;
-    }
-    shell();
-    const sim = simulation();
-    if (!['settings', 'admin-config', '403', '404', 'login'].includes(page) && sim !== 'normal') {
-      if (sim === 'slow') await wait(1200);
-      else {
-        main.className = 'wrap content';
-        main.innerHTML = `<h1>${sim === 'empty' ? 'Chưa có dữ liệu' : 'Không thể tải dữ liệu'}</h1>${empty('Đang mô phỏng trạng thái giao diện. Dữ liệu của bạn vẫn được giữ nguyên.', '<button class="action" id="retry">Thử lại</button>')}`;
-        $('#retry').onclick = () => {
-          setSimulation('normal');
-          location.reload();
-        };
-        return;
-      }
-    }
-    const group = page.split('-')[0];
-    const name = modules[page] || (['teacher', 'admin'].includes(group) ? group : 'common-pages');
-    const { render } = await import(`./modules/${name}.js`);
-    await render(main);
-    revealSections(main);
-    main.dataset.ready = 'true';
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   } catch (err) {
-    main.className = 'wrap content';
-    main.innerHTML = `<section class="empty"><h1>Chưa thể mở trang</h1><p>${esc(err.message)}</p><div class="actions"><button class="action" id="reload">Thử lại</button><button class="soft" id="reset">Khôi phục dữ liệu mẫu</button></div></section>`;
-    $('#reload').onclick = () => location.reload();
-    $('#reset').onclick = async () => {
-      if (await confirmAction('Đặt lại dữ liệu?', 'Dữ liệu minh họa trong trình duyệt sẽ trở về ban đầu.')) {
-        await restore();
-        location.reload();
-      }
-    };
+    notice('Không tải được dữ liệu', err.message, 'alert', true);
+    return;
   }
+  if (page === 'index' && role() !== 'visitor') {
+    location.replace(href(dashboard()));
+    return;
+  }
+  if (!allowed(page)) {
+    location.replace(
+      href(role() === 'visitor' ? 'login' : '403') +
+        '?next=' +
+        encodeURIComponent(page + location.search)
+    );
+    return;
+  }
+  shell();
+  if (demo && mode === 'error')
+    return notice(
+      'Tải dữ liệu gặp lỗi',
+      'Đây là tình huống mô phỏng. Thử lại để về chế độ bình thường.',
+      'alert'
+    );
+  if (demo && mode === 'empty')
+    return notice(
+      'Chưa có dữ liệu',
+      'Chế độ danh sách rỗng đang bật. Các bản ghi vẫn được giữ nguyên.',
+      'archive'
+    );
+  const mod = await import(`./modules/${document.body.dataset.module}.js`);
+  await mod.render();
+  setupMotion();
+  if (usingFallback()) toast('Không kết nối được API. Đang dùng dữ liệu trên trình duyệt.');
+  if (location.hash)
+    requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 }
-window.addEventListener('unhandledrejection', (e) =>
-  toast(e.reason?.message || 'Thao tác chưa hoàn tất.', true)
-);
-window.addEventListener('pageshow', (e) => {
+start().catch(err => {
+  console.error(err);
+  notice('Không mở được trang', err.message, 'alert');
+});
+window.addEventListener('pageshow', e => {
   if (e.persisted) location.reload();
 });
-start();

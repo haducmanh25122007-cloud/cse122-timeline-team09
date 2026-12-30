@@ -1,12 +1,12 @@
 node_modules/
 .env*
-.DS_Store
-Thumbs.db
 *.log
+Thumbs.db
+.DS_Store
 .vscode/
 .idea/
-test-results/
 playwright-report/
-.cache/
+test-results/
 __pycache__/
 *.tmp
+work/

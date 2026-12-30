@@ -1,0 +1,27 @@
+/* Quản trị và các trang tài khoản */
+.narrow { max-width: 884px; }
+.narrow .panel + .panel { margin-top: 22px; }
+.narrow h2 { font-size: 25px; }
+.mail { color: var(--ink); }
+.mail:hover { text-decoration: none; }
+.fault {
+  margin-block: clamp(26px, 5vw, 74px);
+  padding: clamp(36px, 6vw, 88px) 24px;
+  place-content: center;
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.fault-number { color: var(--tet-red); font: 700 clamp(64px, 10vw, 110px)/1.1 var(--sans); letter-spacing: -.05em; }
+.fault .actions { justify-content: center; }
+
+/* Bảng quyền truy cập và cấu hình sách */
+#book-setup label { cursor: pointer; }
+[data-page='admin-user-management'] td small { overflow-wrap: anywhere; }
+
+/* Điều chỉnh theo chiều rộng màn hình */
+@media (max-width: 730px) {
+  .fault { padding-inline: 18px; margin-block: 22px; }
+  .fault .actions { justify-content: center; }
+}

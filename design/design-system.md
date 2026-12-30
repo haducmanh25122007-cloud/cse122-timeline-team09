@@ -1,63 +1,61 @@
 # Sử Ký Số · Hệ thống thiết kế
 
-[Trang chủ sáng](mockups/index-1440-light.jpg) · [Trang chủ tối](mockups/index-1440-dark.jpg) · [Máy tính bảng](mockups/index-768-light.jpg) · [Điện thoại](mockups/index-390-light.jpg) · [Bảng mẫu SVG](figma-kit.svg)
+Ảnh mở đầu cho thấy lá cờ trên nóc hầm chỉ huy tại Điện Biên Phủ. Người đọc có thể chọn ngay một năm hoặc theo thứ tự trưng bày bằng hai nút mũi tên. Ở sáu thẻ chủ đề, độ rộng luân phiên giúp phân biệt từng cụm ảnh. Màn hình học và quản lý dành nhiều chỗ cho dữ liệu, với một dải tư liệu gọn phía trên.
 
-Năm và tên sự kiện đứng trước phần diễn giải. Nền giấy ấm, dấu son và đường viền đồng phân cấp nội dung. Ngọ Môn tách lớp, hoàng hôn Thung Nham và vòng trống đồng tạo điểm nhận diện trên trang chủ. Khối trưng bày dùng nền xanh mực, chữ kem và màu vàng nhạt cho thao tác chính. Trang học và quản trị ưu tiên khoảng trống cho nội dung, biểu mẫu và biểu đồ.
+[Ảnh chụp](mockups/README.md) · [Mã màu và phông](../css/tokens.css) · [Bố cục](../css/style.css) · [Trang chủ](../css/sv1-visitor-student.css) · [Chuyển động](../js/motion.js)
 
-Khi khảo sát, nhóm xem cách [Wonders of Vietnam](https://artsandculture.google.com/project/wonders-of-vietnam) dẫn từ phong cảnh đến câu chuyện, cách [Rijksmuseum](https://www.rijksmuseum.nl/en/collection) tổ chức bộ sưu tập và cách [The Met](https://www.metmuseum.org/art/collection) đưa người đọc từ kết quả tìm kiếm tới hồ sơ. Thiết kế trong kho dùng nhận diện riêng của Sử Ký Số và nguồn ảnh ghi ở cuối trang.
+## Cấu trúc CSS
 
-## Bảng màu
+Các trang nạp Bootstrap, `tokens.css`, `style.css`, phần dùng chung khi cần, một tệp theo vai trò và cuối cùng là [responsive.css](../css/responsive.css). [Biểu mẫu tài khoản](../css/common.css), [bảng điều khiển](../css/workspace.css) và [đồ thị SVG](../css/graph.css) dùng chung để giữ cách hiển thị nhất quán. Ba tệp riêng gồm [khách và học sinh](../css/sv1-visitor-student.css), [giáo viên](../css/sv2-teacher.css) và [quản trị cùng các trang chung](../css/sv3-admin.css).
 
-[Token gốc](../css/tokens.css) chứa 21 biến dùng chung. Chủ đề mặc định theo hệ điều hành. Người dùng có thể đổi sáng và tối ở đầu trang, lựa chọn được lưu trong trình duyệt.
+## Màu và kiểu chữ
 
-| Vai trò | Biến | Sáng | Tối |
-| --- | --- | --- | --- |
-| Nền chính | `--paper` | `#FAF7F0` | `#141210` |
-| Nền phụ | `--tint` | `#F2EBDD` | `#2B251F` |
-| Thẻ | `--card` | `#FFFFFF` | `#1F1B17` |
-| Chữ | `--ink` | `#1F1B16` | `#F4EFE6` |
-| Chữ phụ | `--muted` | `#5E5549` | `#BDB3A4` |
-| Viền | `--line` | `#E2D6C3` | `#352E27` |
-| Nút son và hover | `--red`, `--hover` | `#9B2226`, `#7D1B1E` | Giữ nguyên |
-| Chữ nhấn | `--accent` | `#9B2226` | `#FF9B8C` |
-| Đồng, ánh kim, mực xanh | `--gold`, `--shine`, `--blue` | `#C69214`, `#E2B23B`, `#1D3557` | Giữ nguyên |
-| Thành công | `--ok` | `#2A6F4E` | `#80D5AB` |
-| Cảnh báo | `--warn` | `#B86B11` | `#F0B862` |
-| Lỗi | `--error` | `#B42318` | `#FF9286` |
+| Vai trò | Biến CSS | Sáng | Tối |
+|---|---|---|---|
+| Nền | `--paper` | `#F5F7F3` | `#081C1C` |
+| Nền phụ | `--muted` | `#E7EFEB` | `#193936` |
+| Thẻ | `--card` | `#FFF` | `#102A29` |
+| Chữ chính | `--ink` | `#112F2C` | `#EFF6F1` |
+| Chữ phụ | `--sub` | `#4B625E` | `#B0C9C3` |
+| Viền | `--line` | `#D6E2DD` | `#2B4946` |
+| Xanh ngọc chủ đạo | `--jade` | `#086258` | `#107468` |
+| Nhấn trên ảnh | `--gold` | `#FFD27C` | `#FFD27C` |
+| Nền ảnh | `--night` | `#092D2B` | `#092D2B` |
+| Liên kết | `--accent` | `#075F56` | `#87DFC8` |
+| Chữ đồng và viền bàn phím | `--bronze` | `#93601B` | `#FFD27C` |
+| Thành công | `--success` | `#176A4E` | `#176A4E` |
+| Cảnh báo | `--warning` | `#965415` | `#965415` |
+| Lỗi | `--error` | `#AD353B` | `#A3333B` |
 
-## Chữ và bố cục
+Chữ trắng hoặc vàng đồng đặt trên ảnh có lớp phủ chuyển sắc. Các điều khiển đang chọn kết hợp màu, biểu tượng, độ đậm hoặc đường viền. Trạng thái bài tập luôn có nhãn chữ.
 
-- **Playfair Display** (`--display`) cho tiêu đề triển lãm, tên các phòng, thẻ ảnh và phần chữ nghiêng trên trang chủ. Tiêu đề lớn dùng `clamp(3.6rem, 5.95vw, 6.1rem)` và thu gọn riêng ở màn hình hẹp.
-- **Merriweather** (`--serif`) cho số liệu, năm, tiêu đề học tập và các thành phần cần đọc lâu. Có phông dự phòng Georgia và serif.
-- **Be Vietnam Pro** (`--sans`) dùng cho đoạn văn, nút, nhãn và bảng. Thân bài 1 rem, chiều cao dòng 1,65. Có bốn cỡ tùy chọn từ 90% đến 120%. Phông dự phòng system-ui và sans-serif.
-- Phông WOFF2 lưu cục bộ, phân bộ ký tự bằng [fonts.css](../css/fonts.css). Giấy phép [Playfair Display](../assets/fonts/playfair-OFL.txt), [Merriweather](../assets/fonts/merriweather-OFL.txt) và [Be Vietnam Pro](../assets/fonts/bevietnampro-OFL.txt).
-- Khung chính rộng tối đa 1.310 px. `--gutter` biến thiên từ 18 đến 100 px. Thẻ có viền 1 px, `--radius` 16 px, đệm 18–30 px, `--shadow` điều chỉnh theo nền thẻ.
-- Flexbox và Grid đổi bố cục chính ở 1.100, 960, 800 và 680 px. Quy tắc hẹp hơn dành cho điện thoại nhỏ. [Bố cục](../css/style.css) và [quy tắc đáp ứng](../css/responsive.css) được nạp sau token. Bootstrap 6.0.0-alpha.2 nằm trong lớp CSS riêng.
+- [Playfair Display](../assets/fonts/playfairdisplay-OFL.txt) tạo tiêu đề trưng bày. Trên máy tính, đầu trang chủ dùng cỡ 54–94 px, độ đậm 600 và khoảng cách chữ −0,037 em. Tiêu đề trang trong thường từ 32 đến 51 px.
+- [Be Vietnam Pro](../assets/fonts/bevietnampro-OFL.txt) dùng cho văn bản, số, nút và bảng. Chữ cơ sở 15 px, chiều cao dòng 1,68. Ô nhập trên màn hình nhỏ dùng 16 px. Hai họ chữ được lưu tại chỗ ở định dạng WOFF2, có tập ký tự tiếng Việt.
+- Khổ nội dung tối đa 1.344 px, lề chuẩn 6,25 vw. Lề điện thoại nhỏ nhất 14 px. Thẻ có bán kính 20 px trên máy tính và 17 px trên điện thoại.
+- Các biểu tượng điều khiển là [Lucide](../assets/icons/LICENSE-lucide.txt). Biểu trưng và họa tiết lấy cảm hứng từ trống đồng Đông Sơn được vẽ riêng bằng SVG. [Tư liệu ảnh và giấy phép](../docs/image-attributions.md).
 
-## Ảnh và chuyển động
+## Chuyển động và bàn phím
 
-[Trang chủ](../css/museum.css) xếp ảnh hoàng hôn, vòng trống đồng, công trình đã tách nền và lớp phủ tương phản dưới tiêu đề. Khung đầu tải ưu tiên hai tệp WebP. Ba phong cảnh sau chỉ tải khi cần. Di chuột làm các lớp dịch chuyển nhẹ theo hai hướng. Chuyển cảnh sau 11,5 giây, tạm dừng khi vùng ảnh ra khỏi màn hình, khi mở hành trình hoặc khi tab trình duyệt bị ẩn.
+Khi phần tử đi vào vùng nhìn, `IntersectionObserver` kích hoạt hiệu ứng hiện dần và dịch lên 16 px. Các thẻ cùng hàng cách nhau 55 ms. Thanh đọc và lớp ảnh đầu trang dùng một lần cập nhật qua `requestAnimationFrame` cho mỗi khung hình. Ảnh chỉ di chuyển trên khổ trên 760 px và dịch tối đa 40 px. Khi đổi năm, ảnh cũ và chú thích giữ nguyên cho đến khi ảnh mới giải mã xong. Chỉ lựa chọn sau cùng được hiển thị.
 
-[Hành trình](../css/tour.css) có bảy chặng. Mỗi chặng dùng dữ liệu từ cùng hồ sơ sự kiện trên trục và hiển thị trong 10,5 giây khi phát tự động. Chọn năm, vuốt hay dùng phím mũi tên để dừng và đọc. Khi đóng hộp ảnh bằng Escape, tiêu điểm quay về nút mở và cảnh giữ nguyên để người dùng bàn phím tiếp tục đọc. Chặng cuối giữ nguyên cho đến khi phát lại. Tùy chọn giảm chuyển động của trình duyệt và ứng dụng tắt hiệu ứng, giữ điều khiển thủ công.
+Trên thiết bị có chuột, thẻ nổi nhẹ, ảnh phóng gần và nút chính có vệt sáng. Với `prefers-reduced-motion: reduce`, nội dung hiện ngay, bỏ chuyển động và ẩn thanh tiến độ. Khi mở menu di động, tiêu điểm chuyển vào liên kết đầu. Escape đưa tiêu điểm về nút mở. Người làm bài luôn thấy đồng hồ khi cuộn bài thi.
 
-[Bộ sưu tập](../css/collections.css) dùng lưới ba, hai hoặc một cột. Nút ảnh giữ tên, thời gian, hình và mô tả nguồn. Khi phóng to, thao tác kéo di chuyển trong ảnh. Ở bốn mốc có cặp ảnh trên trang chủ, thanh kéo điều chỉnh tỉ lệ tranh và ảnh. Nhãn ảnh luôn dùng thời gian chụp, đặc biệt với Dinh Độc Lập năm 2019 và Hà Nội năm 2025. [Xem mẫu đối chiếu](mockups/comparison-1440-flow.jpg).
+## Bố cục và tương tác
 
-[Không gian học tập](../css/reading-room.css) dùng ảnh theo từng chức năng. [Chuyển động](../css/motion.css) giúp nhận ra mốc đang chọn, quan hệ đang truy vết và lượng bài đã hoàn thành. Khi ngừng hoạt ảnh, màu sắc, chữ và đường viền vẫn thể hiện trạng thái.
+- **1440 px** hiển thị điều hướng ngang, lưới chủ đề 12 cột với ba ảnh mỗi hàng, vùng thông tin hai cột và bốn chỉ số khi đủ chỗ. Màn thi giữ lưới câu hỏi bên phải.
+- **768 px** dùng điều hướng thu gọn. Từ 1020 px trở xuống, nhiều bố cục chính chuyển sang một cột, thẻ chủ đề còn hai cột đến khi khổ màn hình xuống 620 px. Sơ đồ và trục giữ vùng điều hướng riêng.
+- **390 px** hiển thị biểu mẫu theo chiều dọc. Từ 680 px trở xuống, hàng trong bảng chuyển thành khối có nhãn từng ô. Nút chức năng tự xuống dòng. Các mốc vẫn giữ trật tự khi đổi hướng trục.
+- **Ảnh** dùng `aspect-ratio` với `object-fit: cover` ở thẻ. Ảnh mở rộng hiển thị trọn khung, có lựa chọn kích thước gốc, thông tin tác giả, giấy phép và đường dẫn nguồn. Dùng phím trái/phải để chuyển ảnh, Escape để đóng. Ảnh chụp di tích về sau ghi đúng tên và niên đại trong chú thích.
+- **Trục thời gian** dùng dấu tròn, năm và viền ảnh để thể hiện mốc được chọn. Thu phóng từ 75% đến 175%. Nút trước/sau thay thế cho thao tác kéo. Có thể tìm kiếm không dấu.
+- **Sơ đồ** đặt các mốc theo lớp, nối bằng đường Bézier và nhãn quan hệ. Có thể chọn nút bằng Enter hoặc Space, đọc danh sách giải thích bằng văn bản và thu phóng từ 50% đến 175%.
+- **Biểu mẫu** có nhãn rõ, lỗi gần nơi nhập, xác nhận thao tác làm thay đổi dữ liệu và trạng thái chờ khi lưu. Hộp thoại dùng phần tử `dialog`. Viền focus 3 px và tùy chọn giảm chuyển động hỗ trợ thao tác bằng bàn phím.
 
-## Thành phần
+## Giao diện tham khảo
 
-| Thành phần | Quy tắc và tương tác |
-| --- | --- |
-| Điều hướng | Hiển thị theo vai trò. Ưu tiên thông báo và đổi chế độ màu trên màn hình hẹp. Phím Escape đóng menu. |
-| Nút và biểu mẫu | Nút hành động thường cao tối thiểu 46 px, nút biểu tượng 40 px. Nhãn nối với trường nhập, viền focus vàng đồng và thông báo lỗi bằng chữ. |
-| Trục thời gian | Năm, điểm mốc và thẻ tranh. Thu phóng 60–160%, kéo ngang, đổi dọc hoặc xem toàn cảnh. Bản đồ nhỏ đưa mốc đã chọn vào vùng nhìn. |
-| Thư viện | Tranh lọc theo giai đoạn. Ảnh lọc theo kiến trúc, phong cảnh hoặc tư liệu. Tìm không dấu, phóng to, vuốt, dùng phím trái, phải và Escape. |
-| Sơ đồ | Nhãn cạnh chọn được bằng chuột và bàn phím. Màu viền phân biệt nguyên nhân, mốc đang chọn và hệ quả. Nhãn năm lấy màu giai đoạn. Bên dưới có giải thích bằng chữ. |
-| Phiếu trả lời | Số câu có trạng thái đang xem, đã làm hoặc gắn cờ. Nhóm đúng/sai dùng bốn cặp radio. Hiện đáp án trong luyện tập hoặc sau khi nộp. |
-| Trạng thái | Có chỉ thị chờ, trống, lỗi, thử lại, xác nhận thay đổi và thông báo kết quả. Chuyển động tôn trọng cài đặt hệ thống và tùy chọn trong ứng dụng. |
+- [History Timeline Design for Museum Website](https://dribbble.com/shots/26092348-History-Timeline-Design-for-Museum-Website) của Saqib Ali Zafar. Giữ ảnh làm trọng tâm và cho phép chọn niên đại ngay trên nền ảnh.
+- [Intro VietNam Military History Museum](https://dribbble.com/shots/26080400-Intro-VietNam-Military-History-Museum) của Nam Danh. Nhịp ảnh tư liệu, nền xanh và chữ Việt có kích thước lớn.
+- [Museum Sepuluh Nopember](https://dribbble.com/shots/26810214-Museum-Sepuluh-Nopember-UI-UX-Website-Design) của Wavee. Dẫn trực tiếp từ ảnh bìa đến khu trưng bày và tài liệu học.
 
-## Hình ảnh và bàn giao
+## Hồ sơ bàn giao
 
-19 ảnh có [thông tin quyền sử dụng](../docs/photo-credits.md) và các bản WebP trong [museum](../assets/images/museum/). 35 tranh sự kiện tỉ lệ 5:3 ở [assets/images](../assets/images/) đi kèm [bản thu nhỏ 520 × 312](../assets/images/thumbs/) cho danh sách, thẻ và nút sơ đồ. Hồ sơ và trình xem gọi bản SVG. Biểu tượng, huy hiệu và họa tiết ở [assets/icons](../assets/icons/). Người xem nhận biết tranh từ nhãn minh họa. Ảnh chụp có thông tin thời gian và tác giả.
-
-[Bảng SVG](figma-kit.svg) chứa các nhóm màu, chữ, nút và thẻ mẫu có thể chỉnh trong phần mềm thiết kế vector. [Tình trạng liên kết Figma](figma-link.txt). Bộ [72 ảnh màn hình](mockups/) đặt tên theo trang, chiều rộng và chủ đề. Hậu tố `-flow` dùng cho trạng thái tương tác. Tất cả 23 cặp ảnh có liên kết trong [danh mục màn hình](../docs/screen-list.md).
+[Mockup](mockups/README.md) là ảnh chụp trực tiếp từ Chrome. Có thể nhập vào Figma ở kích thước 1× để đối chiếu khi xây dựng frame mới. Màu, typography và hành vi tham chiếu từ các tệp CSS của bản chạy. [Tình trạng tệp Figma](figma-link.txt).

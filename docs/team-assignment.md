@@ -1,33 +1,58 @@
 # Phân công nhóm Sử Ký Ngày Nay
 
-CSE122-67ANM01 · BTL-09 TimeLine · Mã nhóm **VJZUD4**
+**VJZUD4 · CSE122-67ANM01 · BTL-09**
 
-| Thành viên | Phụ trách | Điểm cần trình bày khi bảo vệ |
-| --- | --- | --- |
-| **SV1 · HA DUC MANH** · 2551271180 | Khách, học sinh, giao diện dùng chung và responsive. Màn hình 1–8, đăng nhập, khôi phục và hồ sơ | Từ mốc tới câu hỏi, gallery, SVG tương tác, cách tính điểm và bản nháp trên điện thoại |
-| **SV2 · TRAN ANH TAI** · 2551271212 · **Nhóm trưởng** | Giáo viên, tầng dữ liệu, thông báo và rà soát PR. Màn hình 9–13 và 21 | Kiểm tra vòng lặp, cách ghép lớp và bài nộp, chuyển từ REST về bản cục bộ và duyệt học liệu |
-| **SV3 · PHAN TAT QUAN** · 2551271203 | Quản trị, tích hợp bố cục và điều hướng, cài đặt, trang lỗi, phát hành và QA. Màn hình 14–16, 20, 22 và 23 | Quyền truy cập, vô hiệu hóa, phục hồi dữ liệu, ma trận kiểm thử và chạy Pages |
+Đã đối chiếu [mục 15 về phân công](https://vietcodedi.id.vn/projects/topics/9#muc-16), [mục 16 về GitHub](https://vietcodedi.id.vn/projects/topics/9#muc-17) và [mục 18 về OBS](https://vietcodedi.id.vn/projects/topics/9#muc-19) trong Chrome bằng phiên học phần ngày 28/12/2026. Đề bài quy định vai trò của SV1, SV2, SV3. Tên, mã số, nhánh và thứ tự tích hợp do nhóm chọn.
 
-Phân công thể hiện trách nhiệm theo đề bài. Phần chia các trang chung là đề xuất phối hợp khi trình bày. Tác giả commit và người thực hiện thao tác trên GitHub được xác định theo lịch sử thực tế của kho. Quá trình tự động dùng tài khoản đã đăng nhập trên máy.
+| Thành viên | MSSV | Trang | Trách nhiệm và nhánh |
+|---|---|---:|---|
+| SV1 · TRAN ANH TAI · Nhóm trưởng | 2551271212 | 8 | Khách, học sinh, ảnh tư liệu và responsive cho cả nhóm · `feature/sv1-student-visitor` |
+| SV2 · PHAN TAT QUAN | 2551271203 | 5 | Giáo viên, Mock API, dữ liệu, trợ lý và review PR · `feature/sv2-teacher-api` |
+| SV3 · HA DUC MANH | 2551271180 | 10 | Quản trị, bảy trang chung, bố cục, điều hướng, khả năng tiếp cận, QA và phát hành · `feature/sv3-admin-foundation` |
 
-## Điểm phối hợp
+## Quy tắc làm việc
 
-- SV1 và SV2 dùng cùng `eventIds`, `relatedEventId` và `periodId`. Một mốc được lưu trữ sẽ rời danh sách học nhưng không làm mất bản ghi gốc.
-- SV2 và SV3 thống nhất cách đổi trạng thái, danh sách tài nguyên và trường `className`. Thử lại từ tài khoản khác sau khi giao bài, chấm bài hoặc đổi vai trò.
-- SV3 kiểm tra thanh điều hướng, dòng tiêu đề, nút thoát lỗi và các đường dẫn dưới thư mục con. Cả nhóm kiểm tra [kịch bản bảo vệ](obs-video-script-guide.md) trên cùng bộ dữ liệu mẫu.
+- Mỗi tệp có một người phụ trách. Khi cần thay đổi tệp dùng chung, ghi đề nghị trong task để người sở hữu sửa. Người khác được nhập mô-đun và dùng chức năng hiện có.
+- SV1 quản lý `sv1-visitor-student.css`, `responsive.css`, mã trang khách/học sinh, mô-đun đọc bài, ôn tập, `js/photos.js`, ảnh JPEG, ba manifest ảnh và công cụ lấy ảnh. SV2 quản lý `sv2-teacher.css`, mã giáo viên, trợ lý, hai tệp dữ liệu, chỉ mục SGK, tầng API và công cụ soạn học liệu. SV3 quản lý `sv3-admin.css`, các kiểu dùng chung, khung trang, xác thực, phông, tài nguyên nền dùng chung, kiểm thử, công cụ đóng gói và hồ sơ phân công. Xem [kiểm kê màn hình](screen-list.md) và [kịch bản từng video](obs-video-script-guide.md).
+- Tạo task, tách nhánh từ `dev`, hiểu và thử mã, commit theo từng thay đổi, đẩy nhánh bằng tài khoản cá nhân và mở PR vào `dev`. Mô tả cách thử, ảnh, phạm vi và video. Ghi đúng người đã chỉnh sửa và khai báo [việc dùng AI](ai-usage-report.md).
+- SV2 review phần của SV3 và SV1. SV3 hoặc SV1 review phần của SV2. Người khác xem và duyệt trước khi hợp nhất. Chọn thứ tự **SV3 → SV2 → SV1**. Sau khi tích hợp đủ, kiểm thử lại `dev` rồi mới mở PR từ `dev` vào `main`.
+- Viết commit ngắn, mô tả thay đổi cụ thể với `feat:`, `fix:`, `style:`, `refactor:` hoặc `docs:`. Tránh nội dung chung chung và commit rỗng. Mỗi người tự thực hiện và giải thích ít nhất một luồng hoàn chỉnh từ giao diện đến dữ liệu, có phần sửa trực tiếp khi quay.
 
-## Trình tự tích hợp
+## Điểm giao nhau
 
-| Nhánh | Phạm vi rà soát |
-| --- | --- |
-| `feature/01-foundation` | Bảng màu, phông, ảnh, API và thành phần dùng chung |
-| `feature/02-data-thpt-exams` | Chín thực thể, khóa đáp án, tham chiếu và đồng bộ hai bản dữ liệu |
-| `feature/03-visitor-auth-common` | Khách, tài khoản và điều hướng theo vai trò |
-| `feature/04-student-timeline-gallery` | Tiến độ, trục, gallery và tóm tắt |
-| `feature/05-student-causality-svg` | Mũi tên, duyệt hai chiều và truy vết |
-| `feature/06-student-thpt-quiz-submission` | Chấm thi, hết giờ, lịch sử và tự luận |
-| `feature/07-teacher-portal` | Dựng học liệu, giao và chấm bài |
-| `feature/08-admin-portal-ai` | Quản trị, cấu hình và các nhánh lỗi AI |
-| `feature/09-docs-qa-release` | Tài liệu, ảnh chụp, hồi quy và kiểm tra phát hành |
+- SV1 và SV2 thống nhất `event.id`, `textbookRefs` và cách sắp xếp `eventIds`. Kiểm tra một trục vừa lưu bằng tài khoản học sinh.
+- SV2 và SV3 kiểm tra 12 danh mục API, trạng thái lưu trữ và khôi phục. Dùng bản sao dữ liệu để thử ghi từ xa.
+- SV3 và SV1 rà bố cục đầu trang, chân trang, nhãn điều khiển, SVG, khung ảnh và thứ tự hiển thị trên thiết bị nhỏ.
+- Cả nhóm dùng cùng kịch bản nộp và chấm một bài. Đối chiếu điểm, nhận xét và thông báo ở cả hai đầu luồng.
 
-Mỗi nhánh tính năng được tích hợp vào `dev` qua pull request. Bản phát hành đi từ `dev` sang `main`. [Xem các PR đã gộp](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pulls?q=is%3Apr+is%3Amerged).
+## Ba gói bàn giao
+
+`scripts/package-students.py` quyết định chủ sở hữu từ đường dẫn, không lấy lại phân công từ gói cũ. Công cụ chặn sai số trang **8 / 5 / 10**, trùng đường dẫn kể cả khác hoa thường, thiếu tệp hoặc checksum không khớp. Mỗi gói chỉ chứa phần phụ trách; ghép đủ ba thư mục `code/` để chạy ứng dụng.
+
+```powershell
+python scripts/package-students.py --plan
+python scripts/package-students.py
+python scripts/package-students.py --check
+```
+
+`--plan` và `--check` chỉ đọc. Lệnh không có cờ đồng bộ ba thư mục và ZIP tại `../BTL09_CHIA_3_SV/`; đặt `--destination` khi dùng vị trí khác. Trước khi đồng bộ, công cụ sao lưu nguyên bản các gói, hướng dẫn và sửa riêng vào `_history/` trong thư mục phân phối.
+
+`manifest-upgrade.json` ghi nhánh, commit, SHA-256 cây nguồn, trạng thái chưa commit, số tệp và checksum từng ZIP. `manifest.json` trong mỗi gói ghi số byte và SHA-256 từng tệp. Công cụ đối chiếu lại nguồn, bản giải nén và mọi mục trong ZIP. Chạy lại sau commit cuối để các manifest ghi đúng mã phiên bản bàn giao. Báo cáo tổng quan và hướng dẫn cá nhân được dựng lại theo danh sách mới; bằng chứng QA/Git của phiên cũ được giữ cùng bản sao lưu.
+
+## Lịch sử trước khi chia lại mã nguồn
+
+Các PR dưới đây thuộc bản đã phát hành qua [PR số 10](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/10). Lịch sử này được giữ nguyên. Nhóm ghi bằng chứng riêng cho ba nhánh ở trên sau khi từng thành viên thực sự thao tác.
+
+| PR vào `dev` | Nhánh tính năng | Phạm vi |
+|---|---|---|
+| [#1](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/1) | `feature/01-foundation` | Thiết kế, ảnh và tầng dùng chung |
+| [#2](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/2) | `feature/02-data-sgk-thpt-exams` | Học liệu và đề thi |
+| [#3](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/3) | `feature/03-visitor-auth-common` | Khách, xác thực và màn hình chung |
+| [#4](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/4) | `feature/04-student-timeline-gallery` | Học sinh, trục thời gian và ảnh |
+| [#5](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/5) | `feature/05-student-causality-svg` | Sơ đồ nhân quả |
+| [#6](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/6) | `feature/06-student-thpt-quiz-submission` | Thi, luyện tập và tự luận |
+| [#7](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/7) | `feature/07-teacher-portal` | Không gian giáo viên |
+| [#8](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/8) | `feature/08-admin-portal-ai` | Quản trị và thử trợ lý |
+| [#9](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pull/9) | `feature/09-docs-qa-release` | Kiểm thử tích hợp, hồ sơ và chuẩn bị phát hành |
+
+Phát hành qua PR từ `dev` vào `main`. Xem [danh sách PR thực tế](https://github.com/haducmanh25122007-cloud/cse122-timeline-team09/pulls?q=is%3Apr+is%3Amerged) để đối chiếu tác giả, người duyệt và các lần hợp nhất. Bảng phân công nêu trách nhiệm theo đặc tả của nhóm. Lịch sử Git ghi nhận tài khoản thực sự thao tác.

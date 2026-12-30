@@ -1,59 +1,43 @@
 # Danh mục 23 màn hình
 
-[Trang chủ trực tuyến](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/) · [Chọn vai trò](https://haducmanh25122007-cloud.github.io/cse122-timeline-team09/pages/login.html) · [Phân công](team-assignment.md)
+Truy cập [Đăng nhập](../pages/login.html) trước khi mở liên kết có phân quyền. Trong bản chạy trên Pages, đăng nhập và đi tới trang đích trong cùng thẻ. Khi truy cập trực tiếp, khách được chuyển đến đăng nhập, người dùng sai vai trò được chuyển đến màn hình 403.
 
-Mỗi hàng dẫn đến mã HTML và hai ảnh chụp thật. Để thao tác trực tiếp, mở bản trực tuyến, đăng nhập đúng vai trò rồi dùng thanh điều hướng. Các số 1–16 là màn hình nghiệp vụ, 17–23 là màn hình dùng chung. Phần dùng chung có thể cần phiên đăng nhập để hiển thị dữ liệu cá nhân.
+| STT | Vai trò | Đường dẫn mã nguồn | Tình huống nghiệm thu | Phụ trách | Video OBS |
+|---:|---|---|---|---|---|
+| 01 | Khách | [index.html](../index.html) | Đổi ảnh chính, mở mốc theo niên đại, duyệt sáu chủ đề | SV1 | `SV1-02-index.mp4` |
+| 02 | Khách | [visitor-preview.html](../pages/visitor-preview.html) | Chọn chủ đề, đọc tóm tắt, mở 20 ảnh, thử một câu | SV1 | `SV1-03-visitor-preview.mp4` |
+| 03 | Khách | [register.html](../pages/register.html) | Kiểm tra email, mật khẩu lặp lại và lớp trước khi tạo học sinh | SV1 | `SV1-04-register.mp4` |
+| 04 | Học sinh | [student-dashboard.html](../pages/student-dashboard.html) | Xem tiến độ từng chủ đề, điểm gần nhất, bài cần nộp | SV1 | `SV1-05-student-dashboard.mp4` |
+| 05 | Học sinh | [student-timeline.html](../pages/student-timeline.html) | Kéo trục, đổi chiều, thu phóng, lọc sách, đánh dấu đã học, mở ảnh và duyệt AI-1 | SV1 | `SV1-01-student-timeline.mp4` |
+| 06 | Học sinh | [student-causality.html](../pages/student-causality.html) | Đổi mốc trung tâm, kéo sơ đồ, chọn nút, truy vết từng bước và lưu AI-2 | SV1 | `SV1-06-student-causality.mp4` |
+| 07 | Học sinh | [student-quiz.html](../pages/student-quiz.html) | Thi đủ hai phần, đánh dấu câu, nộp, xem phân tích, luyện và ôn sai | SV1 | `SV1-07-student-quiz.mp4` |
+| 08 | Học sinh | [student-submission.html](../pages/student-submission.html) | Khôi phục nháp sau tải lại, kiểm đếm từ, xác nhận nộp và đọc phản hồi | SV1 | `SV1-08-student-submission.mp4` |
+| 09 | Giáo viên | [teacher-dashboard.html](../pages/teacher-dashboard.html) | Xem học liệu theo chủ đề, mở đúng bài đang chờ chấm | SV2 | `SV2-02-teacher-dashboard.mp4` |
+| 10 | Giáo viên | [teacher-event-manage.html](../pages/teacher-event-manage.html) | Tạo, sửa, lưu trữ và khôi phục mốc hoặc chủ đề. Duyệt tóm tắt trước khi lưu | SV2 | `SV2-03-teacher-event-manage.mp4` |
+| 11 | Giáo viên | [teacher-timeline-build.html](../pages/teacher-timeline-build.html) | Thêm mốc, đổi thứ tự, sắp theo ngày và kiểm tra xem trước | SV2 | `SV2-04-teacher-timeline-build.mp4` |
+| 12 | Giáo viên | [teacher-causality-build.html](../pages/teacher-causality-build.html) | Tạo cạnh có nhãn, từ chối cạnh gây chu trình và kiểm tra SVG trực tiếp | SV2 | `SV2-01-teacher-causality-build.mp4` |
+| 13 | Giáo viên | [teacher-assignment.html](../pages/teacher-assignment.html) | Giao theo lớp, chấm và phản hồi. Duyệt câu giáo viên soạn hoặc nhận gợi ý AI-3 | SV2 | `SV2-05-teacher-assignment.mp4` |
+| 14 | Quản trị | [admin-dashboard.html](../pages/admin-dashboard.html) | Theo dõi vai trò, số bản ghi và hoạt động gần đây | SV3 | `SV3-02-admin-dashboard.mp4` |
+| 15 | Quản trị | [admin-user-management.html](../pages/admin-user-management.html) | Tạo tài khoản, sửa lớp hoặc vai trò, khóa và kích hoạt lại | SV3 | `SV3-01-admin-user-management.mp4` |
+| 16 | Quản trị | [admin-config.html](../pages/admin-config.html) | Điều chỉnh danh mục, bộ sách theo chủ đề, API, trạng thái thử và bản mẫu | SV3 | `SV3-03-admin-config.mp4` |
+| 17 | Chung | [login.html](../pages/login.html) | Dùng bốn nút đăng nhập nhanh hoặc đăng nhập email, quay lại đúng trang được phép | SV3 | `SV3-04-login.mp4` |
+| 18 | Chung | [forgot-password.html](../pages/forgot-password.html) | Tạo mã mô phỏng có hạn 5 phút và lưu mật khẩu thực hành mới | SV3 | `SV3-05-forgot-password.mp4` |
+| 19 | Đã đăng nhập | [profile.html](../pages/profile.html) | Sửa thông tin cá nhân và đổi mật khẩu | SV3 | `SV3-06-profile.mp4` |
+| 20 | Chung | [settings.html](../pages/settings.html) | Ghi nhớ giao diện, bộ sách và mô phỏng dữ liệu trên thiết bị | SV3 | `SV3-07-settings.mp4` |
+| 21 | Đã đăng nhập | [notifications.html](../pages/notifications.html) | Đọc thông báo theo vai trò, đánh dấu và mở nội dung liên quan | SV3 | `SV3-08-notifications.mp4` |
+| 22 | Chung | [403.html](../pages/403.html) | Trở về không gian được cấp quyền hoặc đổi tài khoản | SV3 | `SV3-09-403.mp4` |
+| 23 | Chung | [404.html](../pages/404.html) | Chọn đường quay lại trang chính | SV3 | `SV3-10-404.mp4` |
 
-| STT | Quyền · phụ trách | Tên và tệp mã nguồn | Cách kiểm tra | Ảnh theo chiều rộng (px) |
-| ---: | --- | --- | --- | --- |
-| 1 | Khách · SV1 | **Trang chủ**<br>[`index.html`](../index.html) | Dừng cảnh, mở hành trình, chọn năm 1954, kéo thanh so sánh và thử câu hỏi. | [1440](../design/mockups/index-1440-light.jpg) · [390](../design/mockups/index-390-light.jpg) |
-| 2 | Khách · SV1 | **Trục công khai**<br>[`pages/visitor-preview.html`](../pages/visitor-preview.html) | Tìm mốc, xoay dọc, mở hồ sơ, chuyển sang thư viện tranh hoặc thư viện ảnh. | [1440](../design/mockups/visitor-preview-1440-light.jpg) · [390](../design/mockups/visitor-preview-390-light.jpg) |
-| 3 | Khách · SV1 | **Đăng ký**<br>[`pages/register.html`](../pages/register.html) | Thử email trùng, xác nhận mật khẩu, chọn lớp và một trong hai vai trò học tập. | [1440](../design/mockups/register-1440-light.jpg) · [390](../design/mockups/register-390-light.jpg) |
-| 4 | Học sinh · SV1 | **Góc học tập**<br>[`pages/student-dashboard.html`](../pages/student-dashboard.html) | Xem tiến độ từng giai đoạn, điểm trung bình, bài cần làm, lịch sử và ghi chú. | [1440](../design/mockups/student-dashboard-1440-light.jpg) · [390](../design/mockups/student-dashboard-390-light.jpg) |
-| 5 | Học sinh · SV1 | **Trục, tranh và ảnh**<br>[`pages/student-timeline.html`](../pages/student-timeline.html) | Lọc, thu phóng, đánh dấu đã học, dùng AI-1, mở tranh và chuyển bằng phím mũi tên. | [1440](../design/mockups/student-timeline-1440-light.jpg) · [390](../design/mockups/student-timeline-390-light.jpg) |
-| 6 | Học sinh · SV1 | **Sơ đồ nhân quả**<br>[`pages/student-causality.html`](../pages/student-causality.html) | Phóng, kéo, chọn mốc và nhãn, xem hai chiều, chạy từng bước và dùng AI-2. | [1440](../design/mockups/student-causality-1440-light.jpg) · [390](../design/mockups/student-causality-390-light.jpg) |
-| 7 | Học sinh · SV1 | **Ôn thi THPT**<br>[`pages/student-quiz.html`](../pages/student-quiz.html) | Thi 0801, luyện theo năm hoặc chủ đề, ôn câu sai và xem lời giải gắn với mốc. | [1440](../design/mockups/student-quiz-1440-light.jpg) · [390](../design/mockups/student-quiz-390-light.jpg) |
-| 8 | Học sinh · SV1 | **Bài tập của tôi**<br>[`pages/student-submission.html`](../pages/student-submission.html) | Soạn, đếm từ, lưu nháp, nộp, nhận yêu cầu sửa hoặc xem điểm và nhận xét. | [1440](../design/mockups/student-submission-1440-light.jpg) · [390](../design/mockups/student-submission-390-light.jpg) |
-| 9 | Giáo viên · SV2 | **Tổng quan lớp**<br>[`pages/teacher-dashboard.html`](../pages/teacher-dashboard.html) | Đọc phân bố kết quả, danh sách lớp và chọn bài chờ chấm. | [1440](../design/mockups/teacher-dashboard-1440-light.jpg) · [390](../design/mockups/teacher-dashboard-390-light.jpg) |
-| 10 | Giáo viên · SV2 | **Quản lý sự kiện**<br>[`pages/teacher-event-manage.html`](../pages/teacher-event-manage.html) | Tìm, thêm, sửa, lưu trữ, khôi phục mốc và giai đoạn. Thử AI-1. | [1440](../design/mockups/teacher-event-manage-1440-light.jpg) · [390](../design/mockups/teacher-event-manage-390-light.jpg) |
-| 11 | Giáo viên · SV2 | **Dựng trục**<br>[`pages/teacher-timeline-build.html`](../pages/teacher-timeline-build.html) | Chọn sự kiện, đổi thứ tự, xem trước, lưu và khôi phục trục đã lưu trữ. | [1440](../design/mockups/teacher-timeline-build-1440-light.jpg) · [390](../design/mockups/teacher-timeline-build-390-light.jpg) |
-| 12 | Giáo viên · SV2 | **Dựng sơ đồ**<br>[`pages/teacher-causality-build.html`](../pages/teacher-causality-build.html) | Kiểm tra đường nối, xem trước, sửa, gỡ, chặn chu trình và xem đề xuất AI-2. | [1440](../design/mockups/teacher-causality-build-1440-light.jpg) · [390](../design/mockups/teacher-causality-build-390-light.jpg) |
-| 13 | Giáo viên · SV2 | **Giao và chấm bài**<br>[`pages/teacher-assignment.html`](../pages/teacher-assignment.html) | Giao bài theo lớp, duyệt câu AI-3, xem ngân hàng, yêu cầu sửa hoặc chấm điểm. | [1440](../design/mockups/teacher-assignment-1440-light.jpg) · [390](../design/mockups/teacher-assignment-390-light.jpg) |
-| 14 | Quản trị · SV3 | **Tổng quan hệ thống**<br>[`pages/admin-dashboard.html`](../pages/admin-dashboard.html) | So sánh số tài khoản, sự kiện, trục, lượt thi, biểu đồ và nhật ký trình duyệt. | [1440](../design/mockups/admin-dashboard-1440-light.jpg) · [390](../design/mockups/admin-dashboard-390-light.jpg) |
-| 15 | Quản trị · SV3 | **Quản lý tài khoản**<br>[`pages/admin-user-management.html`](../pages/admin-user-management.html) | Tạo tài khoản, đổi vai trò và lớp, lọc trạng thái, vô hiệu hóa rồi kích hoạt. | [1440](../design/mockups/admin-user-management-1440-light.jpg) · [390](../design/mockups/admin-user-management-390-light.jpg) |
-| 16 | Quản trị · SV3 | **Cấu hình hệ thống**<br>[`pages/admin-config.html`](../pages/admin-config.html) | Đặt khoảng năm, chủ đề, màu. Chọn nguồn, thử trạng thái và khôi phục mẫu. | [1440](../design/mockups/admin-config-1440-light.jpg) · [390](../design/mockups/admin-config-390-light.jpg) |
-| 17 | Dùng chung · SV1 | **Đăng nhập**<br>[`pages/login.html`](../pages/login.html) | Đăng nhập bằng email hoặc dùng một trong bốn nút nhanh. | [1440](../design/mockups/login-1440-light.jpg) · [390](../design/mockups/login-390-light.jpg) |
-| 18 | Dùng chung · SV1 | **Quên mật khẩu**<br>[`pages/forgot-password.html`](../pages/forgot-password.html) | Nhập email mẫu, xác nhận mã sáu chữ số trên màn hình rồi đặt mật khẩu mới. | [1440](../design/mockups/forgot-password-1440-light.jpg) · [390](../design/mockups/forgot-password-390-light.jpg) |
-| 19 | Đã đăng nhập · SV1 | **Hồ sơ**<br>[`pages/profile.html`](../pages/profile.html) | Đọc thống kê, thay tên hoặc email, nhập mật khẩu hiện tại để đổi mật khẩu. | [1440](../design/mockups/profile-1440-light.jpg) · [390](../design/mockups/profile-390-light.jpg) |
-| 20 | Dùng chung · SV3 | **Cài đặt**<br>[`pages/settings.html`](../pages/settings.html) | Đổi chủ đề, cỡ chữ, giảm chuyển động, nguồn dữ liệu và trạng thái mô phỏng. | [1440](../design/mockups/settings-1440-light.jpg) · [390](../design/mockups/settings-390-light.jpg) |
-| 21 | Đã đăng nhập · SV2 | **Thông báo**<br>[`pages/notifications.html`](../pages/notifications.html) | Lọc chưa đọc, mở nội dung liên quan, đánh dấu một hoặc mọi thông báo. | [1440](../design/mockups/notifications-1440-light.jpg) · [390](../design/mockups/notifications-390-light.jpg) |
-| 22 | Dùng chung · SV3 | **Sai vai trò**<br>[`pages/403.html`](../pages/403.html) | Dùng tài khoản học sinh mở URL quản trị, quay về đúng bảng học tập. | [1440](../design/mockups/403-1440-light.jpg) · [390](../design/mockups/403-390-light.jpg) |
-| 23 | Dùng chung · SV3 | **Không tìm thấy**<br>[`pages/404.html`](../pages/404.html) | Chuyển về trang chính hoặc xem trục khi đường dẫn không tồn tại. | [1440](../design/mockups/404-1440-light.jpg) · [390](../design/mockups/404-390-light.jpg) |
+## Đường dẫn trình diễn
 
-## Các trạng thái trưng bày
+| Địa chỉ tính từ gốc bản chạy | Nội dung mở sẵn |
+|---|---|
+| `pages/visitor-preview.html#gallery` | Kho ảnh công khai |
+| `pages/student-timeline.html?event=e16` | Điện Biên Phủ, ngày 7/5/1954 |
+| `pages/student-timeline.html?timeline=t6` | Trục Hồ Chí Minh có các mốc liên chủ đề |
+| `pages/student-causality.html?event=e16` | Chuỗi dẫn tới Hội nghị Genève |
+| `pages/student-quiz.html?mode=practice&period=p3` | Luyện tập theo chủ đề khi không có lượt đang làm |
+| `pages/teacher-assignment.html?tab=bank` | Ngân hàng đề và chức năng duyệt câu hỏi |
+| `pages/admin-config.html?tab=api` | Nguồn dữ liệu, mô phỏng và khôi phục |
 
-| Thao tác | Máy tính | Điện thoại |
-| --- | --- | --- |
-| Mở hành trình | [1954](../design/mockups/tour-1440-flow.jpg) | [1945](../design/mockups/tour-390-flow.jpg) |
-| Kéo thanh đối chiếu | [Điện Biên Phủ](../design/mockups/comparison-1440-flow.jpg) | [Tháng Tám](../design/mockups/comparison-390-flow.jpg) |
-| Mở ảnh | [Ngọ Môn](../design/mockups/photo-view-1440-flow.jpg) | [Thung Nham](../design/mockups/photo-view-390-flow.jpg) |
-
-## Liên kết có tham số
-
-Các đường dẫn dưới đây tính từ thư mục gốc. Mở sau khi chọn đúng vai trò ở trang đăng nhập.
-
-| Đích | Tác dụng |
-| --- | --- |
-| `index.html#milestones` | Đến thanh năm và khung đối chiếu |
-| `pages/visitor-preview.html?view=photos` | Mở [thư viện ảnh công khai](../design/mockups/photos-1440-flow.jpg) |
-| `pages/student-timeline.html?view=photos` | Mở thư viện ảnh trong phòng học |
-| `pages/visitor-preview.html?period=p2` | Lọc sự kiện Việt Nam 1945–1954 |
-| `pages/student-timeline.html?event=e16` | Mở hồ sơ Điện Biên Phủ |
-| `pages/student-timeline.html?view=gallery` | Hiện thư viện tranh |
-| `pages/student-causality.html?event=e13` | Chọn mốc Toàn quốc kháng chiến |
-| `pages/student-quiz.html?event=e16` | Luyện câu gắn với mốc. Nếu thiếu câu trực tiếp, tìm trong cùng giai đoạn |
-| `pages/student-quiz.html?mode=history` | Xem kết quả cũ và luyện lại câu sai |
-| `pages/student-submission.html?id=a4` | Xem bài cần sửa của học sinh mẫu lớp 12A1 |
-| `pages/teacher-assignment.html?grade=s2` | Mở phiếu chấm của giáo viên phụ trách |
-
-Tệp [404.html](../404.html) ở gốc là cầu nối cho máy chủ GitHub Pages. [pages/404.html](../pages/404.html) mới là màn hình người dùng nhìn thấy. Lệnh `python -m http.server` mặc định trả trang lỗi của Python cho URL bất kỳ. Để kiểm tra cầu nối cục bộ, mở trực tiếp `/404.html`.
+Mỗi màn hình đọc mã dùng chung từ [ui.js](../js/ui.js) và [main.js](../js/main.js). Hộp thoại ảnh, gợi ý, chấm bài và trạng thái nộp là các trạng thái của màn hình hiện tại.

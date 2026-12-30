@@ -1,353 +1,956 @@
-import { active, db, byId, save } from '../api.js';
-import { current } from '../auth.js';
+// Thi thử, luyện theo chủ đề và xem lại kết quả.
 import {
   $,
-  $$,
+  main,
+  params,
+  href,
   esc,
   heading,
-  icon,
-  decoration,
-  pic,
-  opt,
-  select,
-  events,
-  periodName,
-  param,
   link,
-  submit,
+  btn,
+  field,
+  on,
   empty,
+  icon,
+  tag,
+  pad,
   date,
-  confirmAction,
+  books,
+  modal,
   toast,
+  events
 } from '../ui.js';
-import { bars, average } from './charts.js';
-import { complete, maximum, points, score, clock } from './scoring.js';
+import { db, save, active, byId, uid } from '../api.js';
+import { current } from '../auth.js';
+import { grade, perfect, score, full, answered, answerText } from './scoring.js';
+import {
+  levels,
+  difficulties,
+  chaptersFor,
+  lessonsFor,
+  lessonForQuestion,
+  selectQuestions,
+  resultBreakdown
+} from './curriculum.js';
 
-const LIMIT = 50 * 60;
-const letters = 'ABCD';
-const attemptKey = () => 'sk09.attempt.' + current().id;
-const exams = () =>
+const EXAM_MINUTES = 50;
+const QUESTION_COUNT = 28;
+let session,
+  questions,
+  timer,
+  key,
+  bank,
+  locked = false;
+const ownResults = () =>
   db.quizResults
     .filter((r) => r.userId === current().id)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-const isRight = (q, ans) => points(q, ans) === maximum(q);
-const title = (q) => q.source + ' · ' + (q.type === 'tf' ? 'Phần II · ' : '') + 'Câu ' + q.number;
-const period = (q) => byId('events', q.relatedEventId)?.periodId;
-const answerText = (q, value) =>
-  q.type === 'tf'
-    ? [0, 1, 2, 3].map((i) => (value?.[i] == null ? '—' : value[i] ? 'Đúng' : 'Sai')).join(' · ')
-    : letters[value] || 'Chưa chọn';
-function sourceLink(href, label) {
-  return /^https:\/\//.test(href)
-    ? `<a class="text-link small" target="_blank" rel="noopener noreferrer" href="${esc(href)}">${label} ↗</a>`
-    : '';
-}
-function feedback(q, ans) {
-  const right = isRight(q, ans);
-  const event = byId('events', q.relatedEventId);
-  return `<section class="note stack feedback"><strong class="${right ? 'good' : 'danger'}">${right ? 'Chính xác' : complete(q, ans) ? 'Cần xem lại' : 'Chưa hoàn thành'} · ${points(q, ans)} / ${maximum(q)} điểm</strong>
-    <div>Đáp án của bạn · ${answerText(q, ans)}<br>Đáp án đúng · <strong>${answerText(q, q.answer)}</strong></div><p>${esc(q.explanation)}</p>
-    <div class="actions">${event ? pic(event, 'thumb') : ''}${link('student-timeline', 'Xem mốc này trên Trục thời gian ' + icon('arrow', 16), 'text-link small', '?event=' + encodeURIComponent(q.relatedEventId))}
-    ${sourceLink(q.sourceUrl, 'Đề gốc')} ${sourceLink(q.keyUrl, 'Đối chiếu đáp án')}</div></section>`;
-}
-function stem(q) {
-  return `<p class="source-line">${esc(title(q))}${q.adapted ? ' · Lược soạn' : ''}</p>
-    ${q.passage ? `<blockquote>${esc(q.passage)}</blockquote>` : ''}<h2>${esc(q.question)}</h2>`;
-}
-function choices(q, answer, locked) {
-  if (q.type === 'tf')
-    return `<div class="stack">${q.options.map((text, i) => `<fieldset class="tf-line"><legend>${'abcd'[i]}) ${esc(text)}</legend><div class="actions">${[true, false].map((v) => `<label class="choice" for="a-${i}-${v}"><input type="radio" id="a-${i}-${v}" name="a${i}" data-index="${i}" value="${v}" ${answer?.[i] === v ? 'checked' : ''} ${locked ? 'disabled' : ''}>${v ? 'Đúng' : 'Sai'}</label>`).join('')}</div></fieldset>`).join('')}</div>`;
-  return `<div class="stack options">${q.options.map((text, i) => `<label class="choice" for="a-${i}"><input type="radio" name="answer" id="a-${i}" value="${i}" ${answer === i ? 'checked' : ''} ${locked ? 'disabled' : ''}><b>${letters[i]}.</b> ${esc(text)}</label>`).join('')}</div>`;
-}
-function reviewQuestion(q, answer) {
-  return `<details class="answer-review"><summary><b class="${isRight(q, answer) ? 'good' : 'danger'}">${isRight(q, answer) ? 'Đúng' : 'Xem lại'}</b> · ${esc(title(q))}</summary><div class="stack">${stem(q)}${choices(
-    q,
-    answer,
-    true
-  )
-    .replaceAll('for="a-', 'for="' + q.id + '-')
-    .replaceAll('id="a-', 'id="' + q.id + '-')
-    .replaceAll('name="a', 'name="' + q.id + '-a')}${feedback(q, answer)}</div></details>`;
-}
-export function render(main) {
-  const bank = active('quizQuestions').filter(
-    (q) => ['tf', 'mcq'].includes(q.type) && events().some((e) => e.id === q.relatedEventId)
-  );
-  const official = bank
-    .filter((q) => q.examCode === '0801' && q.examYear === 2025)
-    .sort((a, b) => (a.type === b.type ? a.number - b.number : a.type === 'mcq' ? -1 : 1));
-  const history = exams();
-  const wrong = new Map();
-  for (const result of [...history].reverse())
-    for (const id of result.questionIds) {
-      const q = bank.find((item) => item.id === id);
-      if (!q) continue;
-      if (isRight(q, result.answers[id])) wrong.delete(id);
-      else wrong.set(id, q);
-    }
-  let attempt = JSON.parse(localStorage.getItem(attemptKey()) || 'null');
-  let timer,
-    deadline,
-    saving = false;
-  function landing(mode = 'exam') {
-    clearInterval(timer);
-    clearTimeout(deadline);
-    if (attempt) {
-      // Lưu và thoát vẫn giữ thời hạn cũ khi đang ở phòng luyện thi.
-      const remaining = Math.max(0, attempt.start + LIMIT * 1000 - Date.now());
-      deadline = setTimeout(() => start(official, 'exam'), remaining);
-    }
-    main.innerHTML =
-      heading(
-        'Ôn thi tốt nghiệp THPT',
-        'Đề Lịch sử 2021–2025 và đề tham khảo của Bộ GD&ĐT. Câu hỏi, tư liệu được lược soạn, giữ số câu và thứ tự đáp án.',
-        '',
-        'Phòng luyện thi'
-      ) +
-      `<div class="tabs">${[
-        ['exam', 'clock', 'Thi thử'],
-        ['practice', 'book', 'Luyện tập nhanh'],
-        ['history', 'flag', 'Câu sai và lịch sử'],
-      ]
-        .map(
-          ([key, symbol, text]) =>
-            `<button data-mode="${key}" class="${key === mode ? 'active' : ''}">${icon(symbol, 18)}${text}</button>`
-        )
-        .join('')}</div><div id="quiz-area"></div>`;
-    $$('[data-mode]').forEach((b) => (b.onclick = () => landing(b.dataset.mode)));
-    const area = $('#quiz-area');
-    if (mode === 'exam') {
-      const valid = official.length === 28 && official.filter((q) => q.type === 'tf').length === 4;
-      area.innerHTML = `<div class="split"><section class="exam-ticket stack">${decoration('dai-thanh', 'ticket-image')}<div class="actions"><span class="ticket-badge">MÃ ĐỀ 0801</span><span>GDPT 2018</span></div><h2>Đề tốt nghiệp THPT 2025</h2><p>${icon('clock', 18)} 50 phút   ·   28 câu   ·   Thang điểm 10</p><div class="ticket-parts"><div><b>Phần I</b>24 câu chọn một đáp án</div><div><b>Phần II</b>4 câu đúng / sai theo tư liệu</div></div>
-      <div class="actions"><button class="light-btn" id="start-exam" ${!valid && !attempt ? 'disabled' : ''}>${icon('play')} ${attempt ? 'Tiếp tục bài thi' : 'Bắt đầu thi thử'}</button></div>
-      ${attempt ? '<p>Đồng hồ vẫn chạy sau khi lưu và thoát. Khi mở lại, bài đã hết giờ sẽ được tự nộp.</p>' : ''}
-      ${!valid ? '<p>Đề thiếu câu đang hoạt động. Khôi phục dữ liệu mẫu để làm đủ bộ.</p>' : ''}</section>
-      <aside class="panel stack"><h2>Cách tính điểm</h2><p>Phần I cộng 0,25 điểm cho mỗi lựa chọn đúng.</p><p>Phần II chấm theo số ý đúng trong mỗi câu.</p>
-      <table><thead><tr><th>Số ý đúng</th><th>Điểm</th></tr></thead><tbody>${['0,10', '0,25', '0,50', '1,00'].map((n, i) => `<tr><td>${i + 1} / 4</td><td>${n}</td></tr>`).join('')}</tbody></table><small>Hết giờ, hệ thống tự nộp. Tải lại trang vẫn giữ thời gian đã trôi qua.</small></aside></div>`;
-      $('#start-exam').onclick = () => start(official, 'exam');
-    } else if (mode === 'practice') {
-      const periods = active('periods');
-      area.innerHTML = `<form id="practice" class="panel stack"><h2>Chọn nội dung luyện tập</h2><div class="filters">
-        ${select('year', 'Năm thi', opt('', 'Tất cả các năm') + [2021, 2022, 2023, 2024, 2025].map((y) => opt(y, y)).join('') + opt('TK', 'Tham khảo 2025') + opt('GV', 'Giáo viên soạn'))}
-        ${select('study', 'Chuyên đề', opt('', 'Tất cả chuyên đề') + periods.map((p) => opt(p.id, p.topic || p.title)).join(''))}
-        ${select('quantity', 'Số câu', [5, 10, 20].map((n) => opt(n, n + ' câu')).join('') + opt('all', 'Toàn bộ'))}</div><p id="available" aria-live="polite"></p><div><button class="action">Bắt đầu luyện tập ${icon('arrow')}</button></div></form>`;
-      const list = () => {
-        const y = $('#f-year').value,
-          p = $('#f-study').value;
-        return bank.filter(
-          (q) =>
-            (!p || period(q) === p) &&
-            (!y ||
-              (y === 'TK'
-                ? q.examCode === 'Tham khảo'
-                : y === 'GV'
-                  ? q.examCode === 'GV'
-                  : String(q.examYear) === y && !['GV', 'Tham khảo'].includes(q.examCode)))
-        );
-      };
-      const count = () => {
-        $('#available').textContent = list().length + ' câu phù hợp · Hiện giải thích ngay khi trả lời.';
-        $('#practice button').disabled = !list().length;
-      };
-      $('#practice').onchange = count;
-      count();
-      submit($('#practice'), (data) => {
-        const items = list();
-        for (let i = items.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [items[i], items[j]] = [items[j], items[i]];
-        }
-        start(items.slice(0, Number(data.quantity) || items.length), 'practice');
-      });
-    } else {
-      area.innerHTML = `<div class="split"><section class="panel"><h2>Lịch sử làm bài</h2>${history.map((r) => `<article class="row-item"><div><strong>${r.mode === 'exam' ? 'Thi thử' : 'Luyện tập'} · ${r.score.toFixed(2)} / 10</strong><small>${date(r.createdAt)} · ${r.questionIds.length} câu</small></div><button class="soft compact" data-review="${r.id}">Xem kết quả</button></article>`).join('') || empty('Chưa có lịch sử làm bài.')}</section>
-      <aside class="panel stack"><h2>Kho câu sai · ${wrong.size}</h2><p>Câu sẽ được bỏ khỏi kho sau khi bạn trả lời đúng toàn bộ.</p><button class="action" id="wrong" ${wrong.size ? '' : 'disabled'}>Luyện lại câu sai</button>${[...wrong.values()].map((q) => `<small>${esc(title(q))}</small>`).join('')}</aside></div>`;
-      $$('[data-review]').forEach((b) => (b.onclick = () => report(byId('quizResults', b.dataset.review))));
-      $('#wrong').onclick = () => start([...wrong.values()], 'practice');
-    }
-  }
-  function start(questions, mode) {
-    if (!questions.length && !attempt) return toast('Chưa có câu phù hợp.', true);
-    clearTimeout(deadline);
-    const state =
-      mode === 'exam' && attempt
-        ? attempt
-        : { mode, start: Date.now(), ids: questions.map((q) => q.id), answers: {}, flags: [], pos: 0 };
-    const rows = state.ids.map((id) => byId('quizQuestions', id)).filter(Boolean);
-    if (!rows.length) {
-      localStorage.removeItem(attemptKey());
-      attempt = null;
-      landing();
-      return;
-    }
-    const remember = () => {
-      if (mode === 'exam') {
-        attempt = state;
-        localStorage.setItem(attemptKey(), JSON.stringify(state));
+const names = {
+  ...levels,
+  exam: 'Thi thử',
+  practice: 'Luyện tập',
+  review: 'Ôn câu sai',
+  history: 'Lịch sử & câu sai'
+};
+const examSet = () =>
+  active('quizQuestions')
+    .filter((q) => q.examCode === '0801')
+    .sort((a, b) => a.type.localeCompare(b.type) || a.number - b.number);
+
+// Đề tự biên soạn lấy luân phiên các chương, phân biệt rõ với đề chính thức.
+function curriculumExam() {
+  const rows = bank.filter((q) => q.origin === 'authored' && q.grade === 12);
+  const pick = (type, count) => {
+    const groups = chaptersFor(12).map((c) => {
+      const lessons = lessonsFor(12, c.id).map((l) =>
+        rows.filter((q) => q.lessonId === l.id && q.type === type)
+      );
+      const ordered = [];
+      for (let round = 0; round < Math.max(0, ...lessons.map((q) => q.length)); round++)
+        lessons.forEach((questions, i) => {
+          if (round < questions.length) ordered.push(questions[(round + i) % questions.length]);
+        });
+      return ordered;
+    });
+    const selected = [];
+    for (let i = 0; groups.some((g) => g[i]) && selected.length < count; i++)
+      for (const group of groups) {
+        if (group[i] && selected.length < count) selected.push(group[i]);
       }
-    };
-    const elapsed = () => Math.max(0, Math.floor((Date.now() - state.start) / 1000));
-    const done = () => rows.filter((q) => complete(q, state.answers[q.id])).length;
-    main.innerHTML = `<header class="spread quiz-header"><h1>${mode === 'exam' ? 'Thi thử · 0801' : 'Luyện tập nhanh'}</h1><div class="actions"><strong id="timer" role="timer"></strong><button class="soft compact" id="leave">${mode === 'exam' ? 'Lưu và thoát' : 'Thoát'}</button></div></header>
-      <div class="split playing"><article id="question" class="panel stack"></article><aside class="panel stack question-index"><div class="spread"><h2>Phiếu trả lời</h2><span id="total"></span></div><progress id="answer-progress" aria-label="Số câu đã làm" max="${rows.length}" value="0"></progress><div id="numbers"></div><div class="actions small"><span>□ Chưa làm</span><span class="good">■ Đã làm</span><span class="warning">⚑ Xem lại</span></div><button id="submit-exam" class="action">Nộp bài</button></aside></div>`;
-    $('#leave').onclick = () => {
-      remember();
-      render(main);
-    };
-    function updateIndex() {
-      const count = done();
-      $('#total').textContent = count + ' / ' + rows.length;
-      $('#answer-progress').value = count;
-      $('#numbers').innerHTML = rows
+    return selected;
+  };
+  return [...pick('mcq', 24), ...pick('tf', 4)];
+}
+
+// Mỗi câu chỉ tính lần trả lời gần nhất.
+function wrongList() {
+  const seen = new Set(),
+    list = [];
+  for (const r of ownResults())
+    for (const id of r.questionIds) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const q = bank.find((x) => x.id === id);
+      if (q && !perfect(q, r.answers[id])) list.push(q);
+    }
+  return list;
+}
+
+function saveAttempt() {
+  localStorage.setItem(key, JSON.stringify(session));
+}
+
+// Khởi tạo lượt làm bài và thời hạn tuyệt đối.
+function begin(mode, list, selection = {}) {
+  if (!list.length) return toast('Hãy chọn một bộ câu hỏi có dữ liệu.');
+  const legacy = selection.format === 'legacy';
+  if (
+    mode === 'exam' &&
+    (legacy
+      ? list.length !== 40 || list.some((q) => q.type !== 'mcq')
+      : list.length !== QUESTION_COUNT ||
+        list.filter((q) => q.type === 'mcq').length !== 24 ||
+        list.filter((q) => q.type === 'tf').length !== 4)
+  )
+    return toast(
+      legacy
+        ? 'Đề cũ cần đủ 40 câu lựa chọn. Hãy kiểm tra nguồn dữ liệu.'
+        : 'Đề chưa đủ cấu trúc 24 câu lựa chọn và 4 câu đúng/sai. Hãy kiểm tra nguồn dữ liệu.'
+    );
+  const now = Date.now();
+  session = {
+    token: uid(),
+    mode,
+    ...selection,
+    ids: list.map((q) => q.id),
+    answers: {},
+    flags: [],
+    index: 0,
+    started: now,
+    end: mode === 'exam' ? now + EXAM_MINUTES * 60 * 1000 : null
+  };
+  questions = list;
+  saveAttempt();
+  run();
+}
+
+function tabs(mode) {
+  return `
+    <nav class="quiz-tabs cluster" aria-label="Chế độ ôn tập">
+      ${[
+        ['lesson', 'book'],
+        ['chapter', 'file'],
+        ['grade', 'grid'],
+        ['exam', 'clock'],
+        ['practice', 'book'],
+        ['history', 'reset']
+      ]
+        .map(([id, glyph]) =>
+          btn(names[id], `data-tab="${id}" aria-pressed="${mode === id}"`, glyph, 'pill')
+        )
+        .join('')}
+    </nav>
+  `;
+}
+
+// Chọn chế độ học và dừng đồng hồ của lượt trước.
+function menu(mode = 'exam') {
+  clearInterval(timer);
+  main.classList.remove('timed-exam');
+  const requested = new URLSearchParams(location.search);
+  history.replaceState({}, '', '?mode=' + mode);
+  const results = ownResults();
+  const exams = results.filter((r) => r.mode === 'exam');
+  main.innerHTML = `
+    <div class="wrap within">
+      ${heading('Phòng luyện thi', 'Ôn thi tốt nghiệp THPT', 'Lịch sử · Chương trình GDPT 2018', tabs(mode))}
+      <div id="mode-body" class="stack-lg"></div>
+    </div>
+  `;
+  const body = $('#mode-body');
+  if (mode === 'exam') return examMenu(body, exams);
+  if (['lesson', 'chapter', 'grade'].includes(mode)) return scopeMenu(body, mode, requested);
+  if (mode === 'practice') return practiceMenu(body);
+  historyMenu(body, results);
+}
+
+// Ba cấp nội dung cùng đi theo cây khối → chương → bài, giữ lựa chọn khi mở liên kết.
+function scopeMenu(body, mode, requested) {
+  const requestedLesson = byId('lessons', requested.get('lessonId'));
+  let chosenGrade = Number(requestedLesson?.grade || requested.get('grade') || 10);
+  if (![10, 11, 12].includes(chosenGrade)) chosenGrade = 10;
+  let chosenChapter = requestedLesson?.chapterId || requested.get('chapterId') || '';
+  let chosenLesson = requestedLesson?.id || '';
+  const book = requested.get('book') || localStorage.getItem('skn.book.' + current().id) || '';
+  const intro = {
+    lesson: 'Luyện đúng kiến thức của một bài, đọc lời giải và quay lại nội dung ngay tại mỗi câu.',
+    chapter: 'Tổng hợp toàn bộ các bài trong chương với câu nhận biết, thông hiểu và vận dụng.',
+    grade: 'Mỗi bài đóng góp ba mức độ câu hỏi, bao phủ tất cả chương của khối đã chọn.'
+  };
+  body.innerHTML = `
+    <section class="panel stack">
+      <div class="stack-sm"><span class="eyebrow">Cấp ${['lesson', 'chapter', 'grade'].indexOf(mode) + 1} · Ôn tập chủ động</span><h2>${esc(names[mode])}</h2><p class="sub">${intro[mode]}</p></div>
+      <form id="scope-filters" class="grid2">
+        ${field(
+          'quiz-grade',
+          'Khối lớp',
+          chosenGrade,
+          [10, 11, 12].map((g) => [g, 'Lớp ' + g]),
+          ''
+        )}
+        ${mode !== 'grade' ? field('quiz-chapter', 'Chương / Chủ đề', '', [], '') : ''}
+        ${mode === 'lesson' ? field('quiz-lesson', 'Bài học', '', [], '') : ''}
+        ${field('quiz-book', 'Bộ sách đối chiếu', book, [['', 'Cả ba bộ SGK'], ...books()], '')}
+      </form>
+      <div id="scope-summary" class="inset stack-sm" aria-live="polite"></div>
+      <div class="rowline"><strong id="scope-count" aria-live="polite"></strong>${btn('Bắt đầu ôn tập', 'id="start-scope"', 'play', 'button primary')}</div>
+    </section>
+    <section class="panel stack-sm"><h3>Học, làm bài, tự kiểm tra</h3><p class="sub">Lời giải xuất hiện khi trả lời đủ câu. Bạn có thể đánh dấu, lưu lượt đang làm và nộp để xem phân tích theo khối, chương và bài. Điểm được quy đổi về thang 10.</p><a id="scope-read" class="text-link" href="${href('student-timeline')}?view=lessons&grade=${chosenGrade}">Mở nội dung bài học ${icon('book')}</a></section>
+  `;
+  let subset = [];
+  function updateChapters() {
+    const rows = chaptersFor(chosenGrade);
+    if (!rows.some((c) => c.id === chosenChapter)) chosenChapter = rows[0]?.id || '';
+    if ($('#quiz-chapter'))
+      $('#quiz-chapter').innerHTML = rows
         .map(
-          (q, i) =>
-            `${mode === 'exam' && [0, 24].includes(i) ? `<p class="full">Phần ${i === 0 ? 'I' : 'II'}</p>` : ''}<button type="button" data-q="${i}" class="number ${i === state.pos ? 'here' : ''} ${complete(q, state.answers[q.id]) ? 'answered' : ''} ${state.flags.includes(i) ? 'marked' : ''}" aria-label="Câu ${i + 1}${state.flags.includes(i) ? ', đã gắn cờ' : ''}">${i + 1}</button>`
+          (c) =>
+            `<option value="${esc(c.id)}" ${c.id === chosenChapter ? 'selected' : ''}>${esc(c.title)}</option>`
         )
         .join('');
-      $$('[data-q]').forEach((b) => (b.onclick = () => show(Number(b.dataset.q))));
-      remember();
-    }
-    function show(i) {
-      state.pos = Math.min(i, rows.length - 1);
-      const q = rows[state.pos],
-        answer = state.answers[q.id];
-      const explain = mode === 'practice' && complete(q, answer);
-      $('#question').innerHTML =
-        `<div class="spread"><strong class="accent">Câu ${state.pos + 1} / ${rows.length}</strong><button id="mark" class="chip ${state.flags.includes(i) ? 'active' : ''}">${icon('flag', 16)} ${state.flags.includes(i) ? 'Bỏ cờ' : 'Gắn cờ'}</button></div>${stem(q)}${choices(q, answer, explain)}${explain ? feedback(q, answer) : ''}
-        <div class="spread"><button class="soft compact" id="previous" ${i === 0 ? 'disabled' : ''}>${icon('prev', 16)} Câu trước</button><button class="action compact" id="continue">${i === rows.length - 1 ? 'Nộp bài' : 'Câu tiếp'} ${icon('next', 16)}</button></div>`;
-      $$('#question input').forEach(
-        (radio) =>
-          (radio.onchange = () => {
-            if (q.type === 'mcq') state.answers[q.id] = Number(radio.value);
-            else {
-              state.answers[q.id] ||= [null, null, null, null];
-              state.answers[q.id][Number(radio.dataset.index)] = radio.value === 'true';
-            }
-            if (mode === 'practice' && complete(q, state.answers[q.id])) show(i);
-            else updateIndex();
-          })
-      );
-      $('#mark').onclick = () => {
-        state.flags = state.flags.includes(i) ? state.flags.filter((n) => n !== i) : [...state.flags, i];
-        show(i);
-      };
-      $('#previous').onclick = () => show(i - 1);
-      $('#continue').onclick = () => (i === rows.length - 1 ? askFinish() : show(i + 1));
-      updateIndex();
-      if ($('#question').getBoundingClientRect().top < -30) $('.quiz-header').scrollIntoView();
-    }
-    async function finish() {
-      if (saving) return;
-      saving = true;
-      clearInterval(timer);
-      document.querySelectorAll('dialog').forEach((d) => d.close());
-      try {
-        const result = await save('quizResults', {
-          userId: current().id,
-          score: score(rows, state.answers),
-          questionIds: rows.map((q) => q.id),
-          answers: state.answers,
-          mode,
-          duration: mode === 'exam' ? Math.min(elapsed(), LIMIT) : elapsed(),
-        });
-        if (mode === 'exam') {
-          localStorage.removeItem(attemptKey());
-          attempt = null;
-          try {
-            await save(
-              'users',
-              { avgScore: Number(average(exams().filter((r) => r.mode === 'exam'))) },
-              current().id
-            );
-          } catch {
-            toast('Đã lưu bài. Chưa đồng bộ được điểm trung bình.', true);
-          }
-        }
-        report(result);
-      } catch (err) {
-        saving = false;
-        toast(err.message || 'Không lưu được bài. Thử nộp lại.', true);
-      }
-    }
-    async function askFinish() {
-      if (
-        await confirmAction(
-          'Nộp bài?',
-          `Đã hoàn thành ${done()}/${rows.length} câu. Còn ${state.flags.length} câu gắn cờ. Sau khi nộp, bạn có thể xem đáp án và lời giải.`,
-          'Xác nhận nộp'
+    updateLessons();
+  }
+  function updateLessons() {
+    const rows = lessonsFor(chosenGrade, chosenChapter);
+    if (!rows.some((l) => l.id === chosenLesson)) chosenLesson = rows[0]?.id || '';
+    if ($('#quiz-lesson'))
+      $('#quiz-lesson').innerHTML = rows
+        .map(
+          (l) =>
+            `<option value="${esc(l.id)}" ${l.id === chosenLesson ? 'selected' : ''}>${esc(l.title)}</option>`
         )
+        .join('');
+    updateCount();
+  }
+  function selection() {
+    return {
+      level: mode,
+      grade: chosenGrade,
+      chapterId: mode === 'grade' ? '' : chosenChapter,
+      lessonId: mode === 'lesson' ? chosenLesson : ''
+    };
+  }
+  function updateCount() {
+    subset = selectQuestions(bank, selection());
+    const content = lessonsFor(chosenGrade, mode === 'grade' ? '' : chosenChapter).filter(
+      (l) => mode !== 'lesson' || l.id === chosenLesson
+    );
+    const title =
+      mode === 'lesson'
+        ? byId('lessons', chosenLesson)?.title
+        : mode === 'chapter'
+          ? byId('chapters', chosenChapter)?.title
+          : 'Tổng hợp Lớp ' + chosenGrade;
+    $('#scope-summary').innerHTML =
+      `<strong>${esc(title || 'Chưa có nội dung')}</strong><span class="sub small">${content.length} bài học · ${[...new Set(content.map((l) => l.chapterId))].length} chương · ${subset.filter((q) => q.type === 'mcq').length} câu lựa chọn · ${subset.filter((q) => q.type === 'tf').length} câu đúng/sai</span><div class="cluster">${Object.entries(
+        difficulties
       )
-        await finish();
-    }
-    $('#submit-exam').onclick = askFinish;
-    show(state.pos);
-    window.scrollTo(0, 0);
-    if (mode === 'exam') {
-      const tick = () => {
-        const left = Math.max(0, LIMIT - elapsed());
-        if (!$('#timer')) {
-          clearInterval(timer);
-          return;
+        .map(([d, label]) => tag(label + ': ' + subset.filter((q) => q.difficulty === d).length))
+        .join('')}</div>`;
+    $('#scope-count').textContent = subset.length + ' câu phù hợp';
+    $('#start-scope').disabled = !subset.length;
+    const query = new URLSearchParams({ mode, grade: String(chosenGrade) });
+    if (mode !== 'grade') query.set('chapterId', chosenChapter);
+    if (mode === 'lesson') query.set('lessonId', chosenLesson);
+    if ($('#quiz-book').value) query.set('book', $('#quiz-book').value);
+    const reading = new URLSearchParams({ view: 'lessons', grade: String(chosenGrade) });
+    if (mode === 'chapter') reading.set('chapterId', chosenChapter);
+    if (mode === 'lesson') reading.set('lessonId', chosenLesson);
+    if ($('#quiz-book').value) reading.set('book', $('#quiz-book').value);
+    $('#scope-read').href = href('student-timeline') + '?' + reading;
+    history.replaceState({}, '', '?' + query);
+  }
+  $('#scope-filters').addEventListener('submit', (e) => e.preventDefault());
+  $('#quiz-grade').addEventListener('change', (e) => {
+    chosenGrade = Number(e.target.value);
+    chosenChapter = '';
+    chosenLesson = '';
+    updateChapters();
+  });
+  $('#quiz-chapter')?.addEventListener('change', (e) => {
+    chosenChapter = e.target.value;
+    chosenLesson = '';
+    updateLessons();
+  });
+  $('#quiz-lesson')?.addEventListener('change', (e) => {
+    chosenLesson = e.target.value;
+    updateCount();
+  });
+  $('#quiz-book').addEventListener('change', updateCount);
+  $('#start-scope').addEventListener('click', () =>
+    begin(mode, subset, {
+      ...selection(),
+      book: $('#quiz-book').value,
+      title:
+        mode === 'lesson'
+          ? byId('lessons', chosenLesson)?.title
+          : mode === 'chapter'
+            ? byId('chapters', chosenChapter)?.title
+            : 'Tổng hợp Lớp ' + chosenGrade
+    })
+  );
+  updateChapters();
+}
+
+// Giới thiệu đề và tổng hợp kết quả thi thử.
+function examMenu(body, exams) {
+  body.innerHTML = `
+    <section class="quiz-hero">
+      <div class="stack">
+        <div class="eyebrow" id="exam-label">Cấp 4 · Đề chính thức năm 2025 · Mã 0801</div>
+        <h2>Sẵn sàng thử sức?</h2>
+        ${field(
+          'exam-kind',
+          'Chọn đề thi 50 phút',
+          'official',
+          [
+            ['official', 'Đề chính thức 2025 · Mã 0801'],
+            ['curriculum', 'Đề tổng hợp GDPT 2018 · Biên soạn']
+          ],
+          ''
+        )}
+        <p>Hoàn thành hai phần trong 50 phút. Bạn có thể đánh dấu câu cần xem lại và quay về bất kỳ câu nào trước khi nộp.</p>
+        <div class="cluster">
+          ${tag('50 phút')}
+          ${tag('28 câu')}
+          ${tag('Thang điểm 10')}
+        </div>
+        <div>
+          ${btn('Bắt đầu thi thử', 'id="begin"', 'play', 'button primary')}
+        </div>
+      </div>
+      <div class="exam-sheet">
+        <div class="rowline">
+          <strong>Cấu trúc bài thi</strong>
+          ${icon('quiz')}
+        </div>
+        <div class="list-item stack-sm">
+          <strong>Phần I · 6 điểm</strong>
+          <p>24 câu chọn một trong bốn phương án. Mỗi câu đúng được 0,25 điểm.</p>
+        </div>
+        <div class="list-item stack-sm">
+          <strong>Phần II · 4 điểm</strong>
+          <p>4 câu đúng/sai. Đúng 1, 2, 3 hoặc 4 ý trong một câu lần lượt được 0,1, 0,25, 0,5 hoặc 1 điểm.</p>
+        </div>
+      </div>
+    </section>
+    <section class="grid3">
+      ${[
+        ['Lượt thi thử', exams.length],
+        ['Điểm cao nhất', exams.length ? Math.max(...exams.map((r) => r.score)) + '/10' : '—'],
+        ['Câu cần ôn', wrongList().length]
+      ]
+        .map(
+          ([k, v]) => `<div class="panel stack-sm"><span class="sub">${k}</span><h2>${v}</h2></div>`
+        )
+        .join('')}
+    </section>
+    <p class="sub small" id="exam-source-note">Đề giữ thứ tự câu và phương án của mã 0801. Đoạn trích và bảng dẫn liệu được lược thuật, có ghi xuất xứ. Đồng hồ tiếp tục chạy khi đóng hoặc tải lại trang.</p>
+    <section class="panel stack">
+      <div class="stack-sm"><h2>Tuyển chọn đề thật 2021–2024 & đề tham khảo</h2><p class="sub">Các bộ dưới đây là những câu đã đối chiếu nguồn, chưa phải toàn bộ đề của từng năm. Chế độ luyện không bấm giờ, giữ đúng đáp án và ghi rõ xuất xứ.</p></div>
+      <div class="grid2">${field('archive-year', 'Nguồn câu hỏi', '2021', [2021, 2022, 2023, 2024].map((y) => [y, 'Đề chính thức ' + y]).concat([['ref', 'Đề tham khảo 2025 · GDPT 2018']]), '')}<div class="stack-sm"><strong id="archive-count" aria-live="polite"></strong>${btn('Luyện bộ tuyển chọn', 'id="begin-archive"', 'play', 'button')}<a id="archive-source" class="text-link" href="#" target="_blank" rel="noopener">Đọc toàn bộ đề tại nguồn ${icon('open')}</a></div></div>
+    </section>
+  `;
+  $('#exam-kind').addEventListener('change', (e) => {
+    const authored = e.target.value === 'curriculum';
+    $('#exam-label').textContent = authored
+      ? 'Cấp 4 · Đề tổng hợp GDPT 2018 · Biên soạn'
+      : 'Cấp 4 · Đề chính thức năm 2025 · Mã 0801';
+    $('#exam-source-note').textContent = authored
+      ? 'Đề do dự án biên soạn từ học liệu Lớp 12, chọn luân phiên các chương. Cấu trúc chấm điểm 24 + 4; không phải đề chính thức của Bộ GD&ĐT. Đồng hồ tiếp tục khi tải lại trang.'
+      : 'Đề giữ thứ tự câu và phương án của mã 0801. Đoạn trích và bảng dẫn liệu được lược thuật, có ghi xuất xứ. Đồng hồ tiếp tục chạy khi đóng hoặc tải lại trang.';
+  });
+  $('#begin').addEventListener('click', () => {
+    const authored = $('#exam-kind').value === 'curriculum';
+    begin('exam', authored ? curriculumExam() : examSet(), {
+      title: authored ? 'Đề tổng hợp GDPT 2018 · Biên soạn' : 'Đề chính thức 2025 · Mã 0801',
+      examCode: authored ? 'CURRICULUM-12' : '0801'
+    });
+  });
+  const archiveRows = () =>
+    bank.filter(
+      (q) =>
+        q.origin !== 'authored' &&
+        ($('#archive-year').value === 'ref'
+          ? q.examCode === 'Tham khảo'
+          : String(q.examYear) === $('#archive-year').value && q.examCode !== 'Tham khảo')
+    );
+  const completeArchive = (rows) =>
+    rows.length === 40 &&
+    rows.every((q) => q.type === 'mcq') &&
+    new Set(rows.map((q) => q.examCode)).size === 1;
+  const archiveCount = () => {
+    const rows = archiveRows(),
+      n = rows.length;
+    $('#archive-count').textContent =
+      n + (completeArchive(rows) ? ' câu · Đề đầy đủ · 50 phút' : ' câu trong bộ tuyển chọn');
+    $('#begin-archive').disabled = !n;
+    $('#begin-archive').innerHTML =
+      icon('play') + (completeArchive(rows) ? 'Thi thử đề đầy đủ' : 'Luyện bộ tuyển chọn');
+    $('#archive-source').hidden = !n;
+    $('#archive-source').href = rows[0]?.sourceUrl || '#';
+  };
+  $('#archive-year').addEventListener('change', archiveCount);
+  $('#begin-archive').addEventListener('click', () => {
+    const rows = archiveRows(),
+      complete = completeArchive(rows);
+    begin(complete ? 'exam' : 'practice', rows, {
+      format: complete ? 'legacy' : '',
+      examCode: rows[0]?.examCode || '',
+      title:
+        $('#archive-year').value === 'ref'
+          ? 'Tuyển chọn đề tham khảo 2025'
+          : (complete ? 'Đề chính thức ' : 'Tuyển chọn đề chính thức ') + $('#archive-year').value
+    });
+  });
+  archiveCount();
+}
+// Đề tham khảo và câu do giáo viên duyệt được lọc riêng với đề chính thức.
+function matchesFilters(question, filters) {
+  const { period, year, type, book } = filters;
+  if (period && question.periodId !== period) return false;
+  if (type && question.type !== type) return false;
+  if (
+    book &&
+    (!question.textbookRefs?.[book] || !byId('periods', question.periodId)?.books.includes(book))
+  )
+    return false;
+  if (!year) return true;
+  if (year === 'ref') return question.examCode === 'Tham khảo';
+  if (year === 'teacher') return question.examCode === 'GV';
+  return String(question.examYear) === year && !['GV', 'Tham khảo'].includes(question.examCode);
+}
+
+// Lọc câu hỏi theo chủ đề, năm, sách và dạng đề.
+function practiceMenu(body) {
+  const practiceBank = bank.filter((q) => q.origin !== 'authored');
+  const years = [
+    ...new Set(practiceBank.filter((q) => q.examCode !== 'GV').map((q) => String(q.examYear)))
+  ]
+    .sort()
+    .reverse();
+  body.innerHTML = `
+    <section class="panel stack">
+      <div class="stack-sm">
+        <h2>Luyện theo nội dung</h2>
+        <p class="sub">Sau khi chọn đủ đáp án, bạn sẽ thấy lời giải và liên kết đến mốc tương ứng.</p>
+      </div>
+      <form id="filters" class="grid2">
+        ${field('period', 'Chủ đề', params.get('period'), [['', 'Tất cả chủ đề'], ...active('periods').map((p) => [p.id, p.short])], '')}
+        ${field('year', 'Năm thi', '', [['', 'Tất cả các năm'], ...years.map((y) => [y, y]), ['ref', 'Đề tham khảo 2025'], ['teacher', 'Câu do giáo viên duyệt']], '')}
+        ${field('book', 'Bộ sách', localStorage.getItem('skn.book.' + current().id), [['', 'Cả ba bộ'], ...books()], '')}
+        ${field(
+          'type',
+          'Dạng câu hỏi',
+          '',
+          [
+            ['', 'Cả hai phần'],
+            ['mcq', 'Nhiều lựa chọn'],
+            ['tf', 'Đúng / Sai']
+          ],
+          ''
+        )}
+      </form>
+      <div class="rowline">
+        <div id="match-count" aria-live="polite"></div>
+        ${btn('Bắt đầu luyện', 'id="practice"', 'play', 'button primary')}
+      </div>
+    </section>
+    <div class="panel stack-sm">
+      <h3>Học theo sách của bạn</h3>
+      <p class="sub">Các bộ có nhiều nội dung chung. Chọn bộ sách sẽ hiển thị đúng số bài của bộ đó bên cạnh lời giải. Các câu trước năm 2025 được nối với bài học tương ứng trong chương trình mới.</p>
+    </div>
+  `;
+  let subset = [];
+  function filter() {
+    const f = Object.fromEntries(new FormData($('#filters')));
+    subset = practiceBank.filter((question) => matchesFilters(question, f));
+    $('#match-count').textContent = subset.length + ' câu phù hợp';
+    $('#practice').disabled = !subset.length;
+  }
+  filter();
+  $('#filters').addEventListener('change', filter);
+  $('#practice').addEventListener('click', () => {
+    const book = $('#book').value;
+    begin('practice', subset);
+    session.book = book;
+    saveAttempt();
+    paint();
+  });
+}
+
+// Mở lại bài đã nộp hoặc luyện những câu sai.
+function historyMenu(body, results) {
+  const missed = wrongList();
+  body.innerHTML = `
+    <section class="panel rowline">
+      <div class="stack-sm">
+        <h2>${missed.length} câu cần ôn lại</h2>
+        <p class="sub">Danh sách tính theo lần trả lời gần nhất của mỗi câu, gồm cả câu bỏ trống.</p>
+      </div>
+      ${btn('Ôn lại câu sai', 'id="review" ' + (!missed.length ? 'disabled' : ''), 'reset', 'button primary')}
+    </section>
+    <section class="panel stack">
+      <h2>Lịch sử làm bài</h2>
+      <div>
+        ${
+          results
+            .map(
+              (r) => `
+                <div class="list-item rowline">
+                  <div class="grow">
+                    <strong>${esc(names[r.mode] || 'Ôn tập')} · ${r.questionIds.length} câu</strong>
+                    ${r.title ? `<p class="small sub">${esc(r.title)}</p>` : ''}
+                    <p class="small sub">${date(r.createdAt)} · ${new Date(r.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</p>
+                  </div>
+                  ${tag(r.score + '/10', r.score >= 8 ? 'good' : 'warn')}
+                  ${btn('Xem kết quả', `data-result="${esc(r.id)}"`, 'right', 'button mini')}
+                </div>
+              `
+            )
+            .join('') || empty('Chưa có kết quả', 'Hãy hoàn thành một bài luyện hoặc thi thử.')
         }
-        $('#timer').textContent = clock(left);
-        $('#timer').classList.toggle('danger', left <= 300);
-        if (!left) finish();
-      };
-      timer = setInterval(tick, 500);
-      tick();
-      $('#leave').onclick = () => {
-        clearInterval(timer);
-        remember();
-        landing();
-      };
-    }
+      </div>
+    </section>
+  `;
+  $('#review').addEventListener('click', () => begin('review', missed));
+}
+
+function source(q, book = '') {
+  const refs = Object.entries(q.textbookRefs || {})
+    .filter(([k]) => !book || k === book)
+    .map(([k, v]) => `<span>${esc(k === 'CD' ? 'Cánh diều' : k)} · ${esc(v)}</span>`)
+    .join('');
+  return `
+    <div class="stack-sm small sub">
+      <div class="cluster">
+        ${refs}
+      </div>
+      <div>
+        ${q.examCode !== 'CURRICULUM' && q.sourceUrl && /^https:\/\//.test(q.sourceUrl) ? `<a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener">${esc(q.source)} ↗</a>` : esc(q.source)}
+      </div>
+    </div>
+  `;
+}
+
+// Liên kết lời giải với nguồn đề và mốc lịch sử.
+function feedback(q, a, book = '') {
+  const lesson = lessonForQuestion(q);
+  return `
+    <section class="notice stack-sm ${perfect(q, a) ? '' : 'problem'}">
+      <strong>${perfect(q, a) ? 'Chính xác' : 'Cần xem lại'} · ${score(q, a)}/${full(q)} điểm</strong>
+      <span>Bạn chọn <b>${answerText(q, a)}</b> · Đáp án <b>${answerText(q, q.answer)}</b></span>
+      <p>${esc(q.explanation)}</p>
+      ${q.type === 'tf' && q.statementExplanations?.length ? `<ol class="stack-sm small">${q.statementExplanations.map((text, i) => `<li><b>${'abcd'[i]}) ${q.answer[i] ? 'Đúng' : 'Sai'}.</b> ${esc(text)}</li>`).join('')}</ol>` : ''}
+      ${source(q, book)}
+      <div class="actions">
+        ${lesson ? link(href('student-timeline') + '?view=lessons&lessonId=' + encodeURIComponent(lesson.id), 'Đọc lại bài học', 'book', 'text-link') : ''}
+        ${q.relatedEventId ? link(href('student-timeline') + '?event=' + encodeURIComponent(q.relatedEventId), 'Xem mốc này trên Trục thời gian', 'arrow', 'text-link') : ''}
+      </div>
+    </section>
+  `;
+}
+
+// Tạo lựa chọn cho câu đơn hoặc nhóm đúng sai.
+function task(q, a, disabled = false) {
+  const option = (value, text, checked, sub = '') => {
+    const id = `ans-${q.id}-${sub}-${value}`;
+    return `
+      <label class="choice" for="${id}"><input id="${id}" type="radio" name="ans-${q.id}-${sub}" data-answer="${sub}" value="${value}" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}><span>${esc(text)}</span>
+      </label>
+    `;
+  };
+  return `
+    <div class="stack">
+      ${q.passage ? `<blockquote class="reading"><p>${esc(q.passage)}</p><cite>${esc(q.citation)}</cite></blockquote>` : ''}
+      <fieldset class="stack">
+        <legend>${esc(q.question)}</legend>
+        ${
+          q.type === 'mcq'
+            ? `<div class="stack-sm">${q.options.map((o, i) => option(i, 'ABCD'[i] + '. ' + o, a === i)).join('')}</div>`
+            : q.options
+                .map(
+                  (o, i) =>
+                    `
+                      <fieldset class="statement">
+                        <legend>${'abcd'[i]}) ${esc(o)}</legend>
+                        <div class="actions">
+                          ${option(1, 'Đúng', a?.[i] === true, i)}
+                          ${option(0, 'Sai', a?.[i] === false, i)}
+                        </div>
+                      </fieldset>
+                    `
+                )
+                .join('')
+        }
+      </fieldset>
+    </div>
+  `;
+}
+
+// Báo trạng thái đã làm và đánh dấu cho cả người dùng trình đọc màn hình.
+function questionButton({ q, i }, index) {
+  const done = answered(q, session.answers[q.id]);
+  const flagged = session.flags.includes(q.id);
+  const label = ['Câu ' + (i + 1), done && 'đã làm', flagged && 'đánh dấu']
+    .filter(Boolean)
+    .join(', ');
+  const classes = [done && 'answered', flagged && 'flagged'].filter(Boolean).join(' ');
+  const current = session.index === i ? 'step' : 'false';
+  return `
+    <button type="button" data-idx="${i}" aria-label="${label}" aria-current="${current}" class="${classes}">${index + 1}</button>
+  `;
+}
+
+function navGrid() {
+  const indexed = questions.map((q, i) => ({ q, i }));
+  return ['mcq', 'tf']
+    .map((type) => {
+      const rows = indexed.filter((item) => item.q.type === type);
+      if (!rows.length) return '';
+      const title = type === 'mcq' ? 'Phần I · Lựa chọn' : 'Phần II · Đúng / Sai';
+      return `
+        <section class="stack-sm">
+          <strong class="small">${title}</strong>
+          <div class="question-grid">${rows.map(questionButton).join('')}</div>
+        </section>
+      `;
+    })
+    .join('');
+}
+
+function completed() {
+  return questions.filter((q) => answered(q, session.answers[q.id])).length;
+}
+
+function paint() {
+  const i = session.index,
+    q = questions[i],
+    a = session.answers[q.id];
+  const reveal = session.mode !== 'exam' && answered(q, a);
+  const flagged = session.flags.includes(q.id);
+  $('#question').innerHTML = `
+    <header class="rowline">
+      <div class="eyebrow">
+        ${q.type === 'mcq' ? 'Phần I' : 'Phần II'} · Câu ${questions.slice(0, i + 1).filter((x) => x.type === q.type).length}
+      </div>
+      ${btn(flagged ? 'Đã đánh dấu' : 'Đánh dấu', `id="flag" aria-pressed="${flagged}"`, 'pin', 'button mini')}
+    </header>
+    <div class="cluster small sub">${q.grade ? tag('Lớp ' + q.grade) : ''}${q.difficulty ? tag(difficulties[q.difficulty] || q.difficulty) : ''}<span>${esc(q.source)}</span></div>
+    ${task(q, a, reveal)}
+    ${reveal ? feedback(q, a, session.book) : ''}
+    <div class="rowline">
+      ${btn('Câu trước', 'id="previous" ' + (i === 0 ? 'disabled' : ''), 'left')}
+      ${i === questions.length - 1 ? btn('Nộp bài', 'data-finish', 'send', 'button primary') : btn('Câu tiếp theo', 'id="next"', 'arrow', 'button primary')}
+    </div>
+  `;
+  $('#numbers').innerHTML = navGrid();
+  $('#progress-text').textContent = completed() + ' / ' + questions.length + ' câu';
+  $('#progress').value = completed();
+}
+
+// Tính thời gian còn lại từ hạn nộp, kể cả sau khi tải lại.
+function tick() {
+  if (!session?.end || locked) return;
+  const left = Math.max(0, Math.ceil((session.end - Date.now()) / 1000));
+  const clock = $('#timer');
+  if (!left) {
+    $('dialog[open]')?.close();
+    finish();
+    return;
   }
-  function report(result) {
-    const rows = result.questionIds.map((id) => byId('quizQuestions', id)).filter(Boolean);
-    const groups = [...new Set(rows.map(period))]
-      .map((id) => {
-        const qs = rows.filter((q) => period(q) === id);
-        return [periodName(id), Math.round(score(qs, result.answers) * 10)];
-      })
-      .sort((a, b) => b[1] - a[1]);
-    const weak = groups
-      .filter(([, v]) => v < 70)
-      .map(([p]) => p)
-      .join(', ');
-    const strong = groups
-      .filter(([, v]) => v >= 80)
-      .map(([p]) => p)
-      .join(', ');
-    main.innerHTML =
-      heading(
-        'Kết quả làm bài',
-        date(result.createdAt) + ' · ' + clock(result.duration || 0),
-        '<button class="action" id="return-quiz">Về phòng luyện thi</button>'
-      ) +
-      `<div class="split"><section class="panel stack"><h2>Điểm theo giai đoạn</h2>${bars(groups, 'Tỉ lệ điểm theo giai đoạn')}</section><aside class="panel stack"><span>Điểm của bạn</span><h2 id="score">${result.score.toFixed(2)} / 10</h2><p>Trọn điểm ${rows.filter((q) => isRight(q, result.answers[q.id])).length}/${rows.length} câu</p><p><strong>Thế mạnh (từ 80%)</strong><br>${esc(strong || 'Chưa có giai đoạn đạt 80%.')}</p><p><strong>Cần ôn thêm (dưới 70%)</strong><br>${esc(weak || 'Không có giai đoạn dưới 70%.')}</p></aside></div>
-    <section class="panel review-block"><h2>Đáp án và giải thích</h2>${rows.map((q) => reviewQuestion(q, result.answers[q.id])).join('')}</section>`;
-    $('#return-quiz').onclick = () => render(main);
+  if (!clock) return;
+  clock.textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60);
+  if (left < 5 * 60) clock.classList.add('red');
+}
+
+// Kết nối các nút điều hướng và trả lời câu hỏi.
+function run() {
+  locked = false;
+  clearInterval(timer);
+  main.innerHTML = `
+    <div class="wrap within">
+      ${heading('Lịch sử · ' + (names[session.mode] || 'Ôn tập'), session.title || (session.mode === 'exam' ? 'Thi thử · Mã 0801' : names[session.mode]), session.mode === 'exam' ? (session.format === 'legacy' ? '40 câu lựa chọn · 50 phút · Cấu trúc trước 2025' : '24 câu lựa chọn · 4 câu đúng/sai · 50 phút') : 'Lời giải kèm nội dung bài học và mốc trục thời gian', session.end ? '<div class="clock flex">' + icon('clock') + '<time id="timer" role="timer"></time></div>' : '')}
+      <div class="exam-layout">
+        <article id="question" class="panel stack"></article>
+        <aside class="panel stack answer-map">
+          <div class="rowline">
+            <strong>Tiến độ</strong>
+            <small id="progress-text"></small>
+          </div>
+          <progress id="progress" max="${questions.length}" value="0"></progress>
+          <div id="numbers" class="stack"></div>
+          <div class="cluster small sub">
+            <span>● Đã làm</span>
+            <span>○ Chưa làm</span>
+            <span class="bronze">◆ Đánh dấu</span>
+          </div>
+          ${btn('Nộp bài', 'data-finish', 'send', 'button primary')}
+          ${btn('Lưu và trở về', 'id="pause"', 'left', 'text-link')}
+        </aside>
+      </div>
+    </div>
+  `;
+  if (session.end) main.classList.add('timed-exam');
+  paint();
+  if (session.end) {
+    timer = setInterval(tick, 500);
+    tick();
+  }
+}
+
+function confirmFinish() {
+  const d = modal(
+    'Nộp bài?',
+    `
+      <p>Bạn đã trả lời đủ ${completed()}/${questions.length} câu và đánh dấu ${session.flags.length} câu. Sau khi nộp, bạn có thể xem lời giải.</p>
+      <div class="actions">
+        ${btn('Làm tiếp', 'data-close')}
+        ${btn('Xác nhận nộp', 'id="yes"', 'check', 'button primary')}
+      </div>
+    `
+  );
+  $('#yes', d).addEventListener('click', () => {
+    d.close();
+    finish();
+  });
+}
+
+// Khóa lượt nộp, chấm điểm và ghi kết quả.
+async function finish() {
+  if (locked) return;
+  locked = true;
+  clearInterval(timer);
+  main.classList.remove('timed-exam');
+  try {
+    let result = db.quizResults.find((r) => r.token === session.token);
+    if (!result)
+      result = await save('quizResults', {
+        token: session.token,
+        questionIds: session.ids,
+        userId: current().id,
+        answers: session.answers,
+        mode: session.mode,
+        title: session.title || names[session.mode],
+        level: session.level || session.mode,
+        grade: session.grade || null,
+        chapterId: session.chapterId || null,
+        lessonId: session.lessonId || null,
+        book: session.book || '',
+        examCode: session.examCode || '',
+        format: session.format || (session.mode === 'exam' ? 'gdpt2018' : ''),
+        breakdown: resultBreakdown(questions, session.answers, score, full),
+        score: grade(questions, session.answers),
+        duration: Math.max(
+          0,
+          Math.round((Math.min(Date.now(), session.end || Date.now()) - session.started) / 1000)
+        )
+      });
+    localStorage.removeItem(key);
+    session = null;
+    report(result);
+  } catch (err) {
+    main.innerHTML = `
+      <div class="wrap within">
+        <h1>Bài làm đã khóa</h1>
+        ${empty('Chưa lưu được kết quả', err.message, btn('Thử lại', 'id="retry-save"'))}
+      </div>
+    `;
+    $('#retry-save').addEventListener('click', () => {
+      locked = false;
+      finish();
+    });
+  }
+}
+
+// Tách kết quả theo chủ đề và hiển thị lời giải.
+function report(r) {
+  const list = r.questionIds.map((id) => byId('quizQuestions', id)).filter(Boolean);
+  const breakdown = resultBreakdown(list, r.answers, score, full);
+  const strong = breakdown.chapters.filter((row) => row.percent >= 75).map((row) => row.title);
+  const weak = breakdown.lessons.filter((row) => row.percent < 75);
+  const analysis = (rows, title) =>
+    `<section class="stack-sm"><h3>${title}</h3>${rows.map((row) => `<div class="list-item stack-sm"><div class="rowline"><span class="small">${esc(row.title)}</span><strong>${row.percent}%</strong></div><progress value="${row.percent}" max="100" aria-label="${esc(row.title + ': ' + row.percent + '%')}"></progress><small class="sub">${row.count} câu · ${Math.round(row.earned * 100) / 100}/${Math.round(row.total * 100) / 100} điểm gốc</small></div>`).join('') || '<p class="small sub">Chưa có dữ liệu phân loại.</p>'}</section>`;
+  main.innerHTML = `
+    <div class="wrap within">
+      ${heading('Kết quả · ' + (names[r.mode] || 'Ôn tập'), 'Bạn đạt ' + r.score + '/10 điểm', date(r.createdAt) + ' · ' + list.filter((q) => perfect(q, r.answers[q.id])).length + ' / ' + list.length + ' câu đúng trọn vẹn' + (r.title ? ' · ' + r.title : ''), tabs('history'))}
+      <div class="stack-lg">
+        <section class="panel grid2">
+          <div class="stack">
+            <h2>Phân tích kiến thức</h2>
+            <p class="small sub">Tỉ lệ điểm đạt được theo khối, chương và bài có câu hỏi trong lượt làm bài. Điểm đúng/sai tính theo số mệnh đề đúng.</p>
+            ${analysis(breakdown.grades, 'Theo khối lớp')}
+            ${analysis(breakdown.chapters, 'Theo chương / Chủ đề')}
+            <details class="list-item"><summary>Phân tích theo bài học · ${breakdown.lessons.length} bài</summary><div class="stack">${analysis(breakdown.lessons, 'Theo bài học')}</div></details>
+          </div>
+          <div class="stack">
+            <div class="inset stack-sm">
+              <h3>Điểm mạnh</h3>
+              <p>${esc(strong.join(' · ') || 'Chưa có chương đạt 75% số điểm.')}</p>
+            </div>
+            <div class="notice stack-sm">
+              <h3>Nên ôn thêm</h3>
+              ${weak.length ? `<ul class="stack-sm">${weak.map((row) => `<li>${link(href('student-timeline') + '?view=lessons&lessonId=' + row.id, row.title + ' · ' + row.percent + '%', '', 'text-link')}</li>`).join('')}</ul>` : '<p>Bạn đã đạt ít nhất 75% ở các bài học có trong đề.</p>'}
+            </div>
+            <div>
+              ${btn('Ôn các câu sai', 'data-tab="history"', 'reset', 'button primary')}
+            </div>
+          </div>
+        </section>
+        <section class="panel stack">
+          <h2>Đáp án và lời giải</h2>
+          <div>
+            ${list
+              .map(
+                (q) => `
+                <details class="list-item review-row">
+                  <summary>${tag(perfect(q, r.answers[q.id]) ? 'Đúng' : 'Xem lại', perfect(q, r.answers[q.id]) ? 'good' : 'warn')} ${esc(q.source)}</summary>
+                  <div class="stack">
+                    ${task(q, r.answers[q.id], true)}
+                    ${feedback(q, r.answers[q.id], r.book)}
+                  </div>
+                </details>
+              `
+              )
+              .join('')}
+          </div>
+        </section>
+      </div>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+// Khôi phục lượt đang làm và kiểm tra hết giờ.
+function resume() {
+  try {
+    session = JSON.parse(localStorage.getItem(key) || 'null');
+  } catch {
+    localStorage.removeItem(key);
+    session = null;
+  }
+  if (!session) return false;
+  if (
+    !Array.isArray(session.ids) ||
+    !session.ids.length ||
+    !session.answers ||
+    !Array.isArray(session.flags)
+  ) {
+    localStorage.removeItem(key);
+    session = null;
+    return false;
+  }
+  const mode = params.get('mode');
+  if (
+    ['lesson', 'chapter', 'grade'].includes(mode) &&
+    (mode !== session.mode ||
+      ['grade', 'chapterId', 'lessonId'].some(
+        (k) => params.get(k) && String(session[k]) !== params.get(k)
+      ))
+  ) {
+    session = null;
+    return false;
+  }
+  questions = session.ids.map((id) => byId('quizQuestions', id)).filter(Boolean);
+  if (questions.length !== session.ids.length) {
+    localStorage.removeItem(key);
+    return false;
+  }
+  session.index = Math.max(0, Math.min(questions.length - 1, Number(session.index) || 0));
+  if (session.end && session.end <= Date.now()) {
+    run();
+    return true;
+  }
+  if (params.get('paused') !== '1') {
+    run();
+    return true;
+  }
+  main.innerHTML = `
+    <div class="wrap within">
+      ${heading('Phiên học', 'Bài đang làm', 'Bạn đã trả lời ' + completed() + '/' + questions.length + ' câu. ' + (session.end ? 'Đồng hồ vẫn đang chạy.' : ''))}
+      <div class="actions">
+        ${btn('Tiếp tục', 'id="resume"', 'play', 'button primary')}
+        ${btn('Nộp bài', 'data-finish', 'send')}
+      </div>
+    </div>
+  `;
+  if (session.end) {
+    const counter = document.createElement('time');
+    counter.id = 'timer';
+    counter.className = 'clock';
+    counter.setAttribute('role', 'timer');
+    $('main .actions').before(counter);
+    timer = setInterval(tick, 500);
+    tick();
+  }
+  $('#resume')?.addEventListener('click', () => {
+    history.replaceState({}, '', '?mode=' + session.mode);
+    run();
+  });
+  return true;
+}
+
+export function render() {
+  key = 'skn.attempt.' + current().id;
+  const ids = new Set(events().map((e) => e.id));
+  bank = active('quizQuestions').filter((q) => ids.has(q.relatedEventId));
+  on(main, 'click', '[data-tab]', (el) => {
+    menu(el.dataset.tab);
     window.scrollTo(0, 0);
-  }
-  const eventId = param('event');
-  if (attempt && Date.now() - attempt.start >= LIMIT * 1000) return start(official, 'exam');
-  if (eventId) {
-    const qs = bank.filter((q) => q.relatedEventId === eventId);
-    if (qs.length) {
-      historyReplace();
-      return start(qs, 'practice');
+  });
+  on(main, 'click', '[data-result]', (el) => report(byId('quizResults', el.dataset.result)));
+  on(main, 'click', '[data-finish]', confirmFinish);
+  on(main, 'click', '#pause', () => {
+    saveAttempt();
+    location.assign('?paused=1');
+  });
+  on(main, 'click', '#previous,#next,[data-idx]', (el) => {
+    session.index =
+      el.dataset.idx !== undefined
+        ? Number(el.dataset.idx)
+        : session.index + (el.id === 'next' ? 1 : -1);
+    saveAttempt();
+    paint();
+    $('#question').scrollIntoView({ block: 'start' });
+  });
+  on(main, 'click', '#flag', () => {
+    const id = questions[session.index].id;
+    session.flags = session.flags.includes(id)
+      ? session.flags.filter((v) => v !== id)
+      : [...session.flags, id];
+    saveAttempt();
+    paint();
+  });
+  on(main, 'change', '[data-answer]', (el) => {
+    if (!session || locked) return;
+    if (session.end && Date.now() >= session.end) {
+      tick();
+      return;
     }
-    const related = bank.filter((q) => period(q) === byId('events', eventId)?.periodId);
-    if (related.length) {
-      historyReplace();
-      toast('Đang luyện các câu cùng giai đoạn.');
-      return start(related.slice(0, 5), 'practice');
-    }
-  }
-  function historyReplace() {
-    window.history.replaceState({}, '', location.pathname);
-  }
-  const mode = param('mode');
-  historyReplace();
-  landing(['practice', 'history'].includes(mode) ? mode : 'exam');
+    const q = questions[session.index];
+    if (q.type === 'tf') {
+      const answers = (session.answers[q.id] ||= Array(4).fill(null));
+      answers[Number(el.dataset.answer)] = el.value === '1';
+    } else session.answers[q.id] = Number(el.value);
+    saveAttempt();
+    const focus = el.id;
+    paint();
+    document.getElementById(focus)?.focus({ preventScroll: true });
+  });
+  if (!resume())
+    menu(
+      ['lesson', 'chapter', 'grade', 'practice', 'history'].includes(params.get('mode'))
+        ? params.get('mode')
+        : 'exam'
+    );
 }
